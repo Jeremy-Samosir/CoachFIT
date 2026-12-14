@@ -1,0 +1,125 @@
+nama_makanan,kategori,porsi_standar,kalori_kkal,protein_g,karbo_g,lemak_g
+Nasi Putih,karbohidrat,1 piring (150 g),204,4.2,44.0,0.4
+Nasi Merah,karbohidrat,1 piring (150 g),167,3.8,35.0,1.3
+Nasi Uduk,karbohidrat,1 porsi (200 g),340,6.5,48.0,13.5
+Nasi Kuning,karbohidrat,1 porsi (200 g),335,6.2,47.0,13.5
+Nasi Goreng Biasa,menu lengkap,1 porsi (250 g),418,9.5,58.0,16.5
+Nasi Goreng Ayam,menu lengkap,1 porsi (280 g),485,18.0,60.0,19.0
+Nasi Goreng Kambing,menu lengkap,1 porsi (280 g),535,20.0,58.0,24.5
+Nasi Padang Rendang,menu lengkap,1 bungkus (350 g),685,26.0,72.0,32.5
+Nasi Padang Ayam Pop,menu lengkap,1 bungkus (350 g),610,28.0,70.0,24.0
+Nasi Pecel,menu lengkap,1 porsi (250 g),385,11.0,56.0,13.0
+Nasi Liwet,karbohidrat,1 porsi (200 g),295,5.8,46.0,9.8
+Nasi Gurih,karbohidrat,1 porsi (200 g),315,6.0,46.5,11.5
+Nasi Jagung,karbohidrat,1 porsi (150 g),185,4.5,39.0,1.2
+Lontong Sayur,menu lengkap,1 mangkok (300 g),365,9.0,52.0,13.5
+Ketupat Sayur,menu lengkap,2 buah (250 g),318,6.5,51.0,9.8
+Bubur Ayam,menu lengkap,1 mangkok (300 g),295,14.0,40.0,8.8
+Bubur Kacang Hijau,karbohidrat,1 mangkok (250 g),265,8.5,44.0,6.0
+Mie Instan Goreng,karbohidrat,1 bungkus (85 g),380,8.0,54.0,14.5
+Mie Instan Kuah,karbohidrat,1 bungkus (75 g),330,7.2,48.0,12.0
+Mie Ayam,menu lengkap,1 mangkok (300 g),420,16.5,55.0,15.0
+Mie Ayam Bakso,menu lengkap,1 mangkok (350 g),495,22.0,58.0,19.5
+Roti Tawar Putih,karbohidrat,2 lembar (70 g),175,5.5,34.0,1.8
+Roti Gandum,karbohidrat,2 lembar (70 g),168,6.8,30.0,2.3
+Roti Bakar Cokelat Keju,karbohidrat,2 lembar (110 g),345,9.5,46.0,13.5
+Kentang Rebus,karbohidrat,2 buah sedang (150 g),130,3.0,29.0,0.2
+Kentang Goreng,karbohidrat,1 porsi (120 g),365,4.2,46.0,18.0
+Singkong Rebus,karbohidrat,2 potong (150 g),218,1.8,52.0,0.4
+Singkong Goreng,karbohidrat,2 potong (120 g),295,1.6,44.0,12.5
+Ubi Jalar Kuning Rebus,karbohidrat,1 buah sedang (150 g),155,2.2,36.0,0.3
+Talas Kukus,karbohidrat,2 potong (150 g),168,2.5,39.0,0.3
+Jagung Rebus,karbohidrat,1 tongkol (130 g),125,4.1,25.0,1.0
+Oatmeal Masak Air,karbohidrat,1 mangkok (200 g),145,5.2,26.0,2.2
+Ayam Geprek Dada,lauk protein,1 potong (150 g),385,34.0,18.0,19.5
+Ayam Geprek Paha,lauk protein,1 potong (150 g),415,28.0,18.0,25.5
+Ayam Goreng Dada,lauk protein,1 potong (120 g),285,31.0,4.0,16.0
+Ayam Goreng Paha,lauk protein,1 potong (120 g),310,25.0,4.0,21.5
+Ayam Bakar Dada,lauk protein,1 potong (120 g),225,32.0,6.0,8.0
+Ayam Bakar Paha,lauk protein,1 potong (120 g),250,26.0,6.5,13.2
+Dada Ayam Rebus Tanpa Kulit,lauk protein,1 potong (100 g),165,31.0,0.0,3.6
+Sate Ayam,lauk protein,10 tusuk + bumbu (150 g),345,28.0,16.0,18.5
+Opor Ayam,lauk protein,1 potong + kuah (150 g),285,22.0,5.5,19.5
+Soto Ayam,lauk protein,1 mangkok (300 g),275,21.0,22.0,11.5
+Bebek Goreng,lauk protein,1 potong (130 g),375,26.0,4.5,28.0
+Telur Ayam Rebus,lauk protein,1 butir (55 g),78,6.3,0.6,5.3
+Telur Ceplok / Mata Sapi,lauk protein,1 butir (60 g),115,6.5,0.8,9.5
+Telur Dadar,lauk protein,1 butir (65 g),135,6.8,1.5,11.2
+Putih Telur Rebus,lauk protein,2 butir (66 g),34,7.2,0.5,0.1
+Telur Balado,lauk protein,1 butir (75 g),130,6.5,4.2,9.6
+Telur Asin,lauk protein,1 butir (65 g),120,8.2,1.0,9.2
+Tempe Goreng,lauk protein,2 potong (60 g),135,9.5,6.5,8.0
+Tempe Bacem,lauk protein,2 potong (70 g),145,9.8,12.0,6.4
+Tempe Orek,lauk protein,3 sdm (60 g),140,8.5,11.5,6.7
+Tahu Putih Goreng,lauk protein,2 potong (80 g),115,7.8,3.5,7.8
+Tahu Bacem,lauk protein,2 potong (90 g),110,7.5,9.5,4.7
+Tahu Isi Goreng,lauk protein,2 buah (100 g),195,7.2,18.0,10.5
+Ikan Lele Goreng,lauk protein,1 ekor (100 g),235,19.5,3.0,16.0
+Ikan Nila Goreng,lauk protein,1 ekor (120 g),245,24.0,2.5,15.5
+Ikan Nila Bakar,lauk protein,1 ekor (120 g),185,25.0,4.0,7.5
+Ikan Kembung Goreng,lauk protein,1 ekor (90 g),205,20.5,1.5,13.0
+Ikan Bandeng Presto,lauk protein,1 potong (100 g),215,21.0,2.0,13.5
+Ikan Tongkol Balado,lauk protein,1 potong (90 g),175,21.5,4.5,7.8
+Ikan Tuna Panggang,lauk protein,1 potong (100 g),145,26.0,0.5,4.2
+Udang Goreng Tepung,lauk protein,5 ekor (100 g),255,18.5,18.0,12.0
+Cumi Goreng Tepung,lauk protein,1 porsi (100 g),265,17.5,19.0,13.2
+Rendang Daging Sapi,lauk protein,1 potong (80 g),225,18.0,5.5,14.5
+Empal Daging Sapi,lauk protein,1 potong (80 g),210,19.5,6.0,12.0
+Bakso Sapi Kuah,lauk protein,1 mangkok (300 g),315,18.0,32.0,12.8
+Rawon Daging Sapi,lauk protein,1 mangkok (300 g),295,22.0,14.0,16.8
+Soto Betawi,lauk protein,1 mangkok (300 g),375,20.0,16.0,25.6
+Gado-Gado,menu warung,1 porsi (280 g),365,14.5,36.0,18.2
+Ketoprak,menu warung,1 porsi (280 g),395,13.0,48.0,16.8
+Karedok,menu warung,1 porsi (250 g),275,9.5,26.0,14.8
+Sayur Asem,menu warung,1 mangkok (200 g),65,2.5,11.0,1.2
+Sayur Sop Ayam,menu warung,1 mangkok (220 g),115,8.5,12.0,3.6
+Sayur Bayam Bening,menu warung,1 mangkok (200 g),45,2.8,7.5,0.5
+Sayur Lodeh,menu warung,1 mangkok (200 g),145,4.2,12.0,8.8
+Capcay Kuah,menu warung,1 porsi (200 g),135,7.5,14.0,5.4
+Tumis Kangkung,menu warung,1 porsi (120 g),95,3.2,7.0,6.0
+Tumis Buncis Tempe,menu warung,1 porsi (130 g),145,7.8,12.0,7.3
+Gudeg Nangka,menu warung,1 porsi (150 g),215,4.5,32.0,7.6
+Seblak Komplit,menu warung,1 mangkok (300 g),410,13.5,48.0,18.2
+Batagor,menu warung,1 porsi (200 g),395,14.0,42.0,19.0
+Siomay Bandung,menu warung,1 porsi (220 g),340,15.5,38.0,14.0
+Pempek Kapal Selam,menu warung,1 buah (180 g),335,14.5,44.0,11.2
+Pempek Lenjer,menu warung,2 potong (120 g),215,9.5,32.0,5.4
+Pisang Goreng,camilan,1 buah (80 g),175,1.8,26.0,7.1
+Bakwan Sayur,camilan,2 buah (100 g),245,4.5,28.0,12.8
+Tempe Mendoan,camilan,2 lembar (90 g),230,9.2,18.0,13.5
+Risol Mayo,camilan,1 buah (85 g),215,6.2,22.0,11.4
+Martabak Manis Cokelat Kacang,camilan,2 potong (140 g),465,8.5,62.0,20.3
+Martabak Telur,camilan,2 potong (120 g),310,13.5,24.0,17.8
+Klepon,camilan,4 butir (80 g),165,2.0,34.0,2.3
+Lemper Ayam,camilan,1 buah (75 g),160,6.5,24.0,4.2
+Kacang Tanah Rebus,camilan,1 genggam (50 g),160,7.5,8.0,10.9
+Edamame Rebus,camilan,1 mangkok kecil (100 g),122,11.2,9.5,4.4
+Pisang Cavendish / Ambon,camilan,1 buah sedang (110 g),98,1.2,23.0,0.3
+Apel Merah,camilan,1 buah sedang (150 g),78,0.4,19.0,0.2
+Pepaya Potong,camilan,1 mangkok (150 g),62,0.8,14.5,0.2
+Semangka Potong,camilan,1 potong besar (180 g),54,1.1,12.2,0.2
+Alpukat Mentega,camilan,1/2 buah (100 g),160,2.0,8.5,13.1
+Mangga Harum Manis,camilan,1/2 buah (150 g),98,1.1,22.8,0.4
+Air Putih / Mineral,minuman,1 gelas (250 ml),0,0.0,0.0,0.0
+Es Teh Manis,minuman,1 gelas (250 ml),90,0.0,22.5,0.0
+Teh Tawar Hangat / Es,minuman,1 gelas (250 ml),2,0.0,0.5,0.0
+Es Jeruk Peras,minuman,1 gelas (250 ml),110,0.8,26.5,0.1
+Kopi Hitam Tanpa Gula,minuman,1 cangkir (200 ml),5,0.3,0.8,0.0
+Es Kopi Susu Gula Aren,minuman,1 cup (250 ml),215,4.2,32.0,7.8
+Susu UHT Full Cream,minuman,1 kotak (250 ml),150,8.0,12.0,7.8
+Susu UHT Low Fat,minuman,1 kotak (250 ml),115,8.5,13.0,3.2
+Susu Kedelai Manis,minuman,1 gelas (250 ml),125,7.5,15.0,3.9
+Es Kelapa Muda Murni,minuman,1 gelas (300 ml),65,0.8,14.5,0.4
+Jus Alpukat Susu Cokelat,minuman,1 gelas (300 ml),320,4.5,38.0,16.7
+Jus Jambu Biji,minuman,1 gelas (250 ml),135,1.2,31.5,0.4
+Boba Brown Sugar Milk Tea,minuman,1 cup (350 ml),365,4.5,64.0,10.1
+Jagung Bose Kupang,menu lengkap,1 mangkuk (250 g),310,11.5,54.0,5.3
+Se'i Sapi Panggang,lauk protein,1 porsi (100 g),245,31.0,1.5,12.8
+Ikan Kuah Asam NTT,lauk protein,1 mangkuk (220 g),185,26.5,4.5,6.8
+Lawar Ikan Teri NTT,lauk protein,1 porsi (120 g),165,21.0,5.5,6.5
+Rumpu Rampe Daun Pepaya,menu warung,1 porsi (150 g),136,4.2,13.5,7.2
+Kolo Nasi Bakar Bambu,karbohidrat,1 porsi (180 g),265,5.2,55.0,2.7
+Ubi Nuabosi Rebus,karbohidrat,1 porsi (200 g),235,2.8,54.5,0.6
+Jagung Titi Flores,camilan,1 mangkuk kecil (60 g),225,5.8,43.5,3.1
+Kacang Turis Rebus,camilan,1 mangkuk (150 g),195,11.5,32.0,2.3
+Kue Rambut Jawada,camilan,2 buah (60 g),260,2.5,40.0,10.0
