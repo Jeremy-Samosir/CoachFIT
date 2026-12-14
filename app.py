@@ -357,8 +357,8 @@ st.markdown(
             padding: 0.8rem 0.85rem;
         }
         .st-key-chat_box {
-            height: clamp(235px, 37dvh, 315px) !important;
-            max-height: clamp(235px, 37dvh, 315px) !important;
+            height: clamp(360px, 56dvh, 520px) !important;
+            max-height: clamp(360px, 56dvh, 520px) !important;
             overflow-y: auto !important;
             overflow-x: hidden !important;
             border: 1px solid var(--fit-border) !important;
