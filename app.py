@@ -269,11 +269,11 @@ st.markdown(
     }
     @media (max-width: 640px) {
         [data-testid="stHeader"] {
-            background: transparent !important;
+            background-color: var(--fit-bg) !important;
         }
         .block-container {
             padding-top: 3.25rem;
-            padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+            padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
             padding-left: 0.75rem;
             padding-right: 0.75rem;
         }
@@ -356,7 +356,17 @@ st.markdown(
         .fit-hero-card {
             padding: 0.8rem 0.85rem;
         }
-        .st-key-chat_box,
+        .st-key-chat_box {
+            height: clamp(235px, 37dvh, 315px) !important;
+            max-height: clamp(235px, 37dvh, 315px) !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            border: 1px solid var(--fit-border) !important;
+            border-radius: var(--fit-radius-sm) !important;
+            background-color: var(--fit-surface) !important;
+            padding: 0.45rem 0.55rem !important;
+            -webkit-overflow-scrolling: touch;
+        }
         .st-key-chat_box > div,
         .st-key-chat_box [data-testid="stVerticalBlockBorderWrapper"] {
             height: auto !important;
@@ -365,13 +375,27 @@ st.markdown(
             border: none !important;
             padding: 0 !important;
         }
+        .st-key-chat_box [data-testid="stChatMessage"] {
+            padding: 0.4rem 0.5rem !important;
+            gap: 0.45rem !important;
+        }
+        .st-key-chat_box [data-testid="stChatMessageContent"] p,
+        .st-key-chat_box [data-testid="stChatMessageContent"] li {
+            font-size: 0.82rem !important;
+            line-height: 1.38 !important;
+            margin-bottom: 0.3rem !important;
+        }
+        .st-key-chat_box [data-testid="stCaptionContainer"] p {
+            font-size: 0.72rem !important;
+            margin-bottom: 0.2rem !important;
+        }
         .st-key-quick_prompts:has(> .stElementContainer),
         .st-key-quick_prompts > div:has(> .stElementContainer) {
             display: grid !important;
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 0.45rem !important;
-            column-gap: 0.45rem !important;
-            row-gap: 0.45rem !important;
+            gap: 0.35rem !important;
+            column-gap: 0.35rem !important;
+            row-gap: 0.35rem !important;
         }
         .st-key-quick_prompts .stElementContainer {
             width: 100% !important;
@@ -383,11 +407,11 @@ st.markdown(
             width: 100% !important;
             height: auto !important;
             min-height: 44px;
-            padding: 0.42rem 0.55rem;
-            font-size: 0.78rem;
-            border-radius: var(--fit-radius-sm);
+            padding: 0.25rem 0.45rem;
+            font-size: 0.75rem;
+            border-radius: 8px;
             white-space: normal !important;
-            line-height: 1.25;
+            line-height: 1.18;
         }
         .st-key-quick_prompts .stButton [data-testid="stMarkdownContainer"],
         .st-key-quick_prompts .stButton p {
@@ -407,8 +431,9 @@ st.markdown(
             grid-column: 1 / -1;
         }
         [data-testid="stBottomBlockContainer"] {
+            background-color: var(--fit-bg) !important;
             padding-top: 0.35rem !important;
-            padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)) !important;
+            padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)) !important;
             padding-left: 0.75rem !important;
             padding-right: 0.75rem !important;
         }
@@ -484,10 +509,10 @@ NAV_PAGES = [
 ]
 
 QUICK_CHAT_PROMPTS = [
-    ("Jadwal workout 4 minggu", "Buatkan jadwal workout 4 minggu sesuai profil saya"),
-    ("Catat se'i & jagung bose", "Tadi makan se'i sapi panggang + jagung bose kupang, sisa kalori berapa?"),
-    ("Kurang tidur (<5 jam)", "Saya kurang tidur (<5 jam), tolong sesuaikan jadwal latihan 4 minggu"),
-    ("Sakit / berhalangan hari ini", "Saya sakit / berhalangan hari ini, tolong sesuaikan jadwal latihan"),
+    ("Konsultasi gizi", "Bantu konsultasi gizi harian sesuai profil dan target kalori saya"),
+    ("Buat plan lari 1 minggu", "Buatkan rencana latihan lari 1 minggu yang sesuai level dan profil saya"),
+    ("Jadwal hari ini", "Apa jadwal latihan dan fokus target saya untuk hari ini?"),
+    ("Catat konsumsi gizi", "Saya mau mencatat makanan yang baru saya makan hari ini untuk hitung sisa kalori dan protein"),
 ]
 
 WATER_TARGET_ML = 2000
