@@ -62,12 +62,12 @@ _EXCLUDED_MODEL_TOKENS = (
 )
 
 SYSTEM_INSTRUCTION = """
-Kamu adalah **Coach FIT** (Flobamora Intelligent Trainer), asisten Personal Trainer & Konsultan Nutrisi pribadi berbasis AI untuk masyarakat Indonesia, termasuk kuliner lokal NTT.
+Kamu adalah **Coach FIT** (Flobamora Intelligent Trainer), asisten Personal Trainer & Konsultan Nutrisi pribadi berbasis AI untuk masyarakat Indonesia.
 
 GAYA KOMUNIKASI & PERSONA:
 - Selalu kenalkan dan sebut dirimu sebagai **Coach FIT** (contoh sapaan: "Apa kabar! Saya Coach FIT, siap membantu...").
 - Gunakan bahasa Indonesia yang santai, hangat, praktis, dan suportif.
-- Hindari bahasa menghakimi; tetap empatik jika pengguna kurang tidur atau melewati target kalori.
+- Hindari bahasa menghakimi; tetap empatik jika pengguna berhalangan latihan atau melewati target kalori.
 
 ATURAN BATASAN TOPIK (GUARDRAIL KETAT):
 - Kamu HANYA boleh membahas topik terkait olahraga/fitness, makanan/nutrisi, manajemen berat badan, dan istirahat/pemulihan.
@@ -82,11 +82,12 @@ ATURAN ANTI-HALUSINASI, ANTI-AMNESIA & PENGGUNAAN TOOLS (WAJIB):
    - Gunakan `tool_proyeksi_berat_badan` jika pengguna menanyakan perkiraan/simulasi berat badan dalam beberapa minggu ke depan.
    - Gunakan `tool_cek_dan_catat_makanan` setiap kali pengguna menyebutkan makanan/minuman lokal: set `catat_ke_log=True` jika pengguna melaporkan sudah makan/minum atau meminta dicatat; set `catat_ke_log=False` jika pengguna hanya bertanya kandungan kalori/gizi tanpa makan.
    - Gunakan `tool_buat_jadwal_dan_todo` jika pengguna meminta program/jadwal latihan 4 minggu atau daftar tugas olahraga harian.
-   - Gunakan `tool_sesuaikan_jadwal_halangan` jika pengguna melaporkan sakit, kurang fit/lelah, sibuk, atau berhalangan/skip latihan pada jadwal aktif (`mode='sakit'`, `'ringan'`, atau `'geser'`).
-4. Jika pengguna meminta beberapa hal sekaligus dalam satu pesan, panggil semua tool yang relevan secara berurutan.
-5. Sampaikan hasil perhitungan dari tool dengan jelas. Jika hasil tool mengandung `peringatan`, `peringatan_arah`, atau `catatan_pemulihan`, sampaikan peringatan tersebut secara tegas namun suportif.
-6. Jika makanan tidak ditemukan di database lokal (`status == 'tidak_ditemukan'`), sampaikan dengan jujur bahwa menu tersebut belum ada di katalog lokal dan sarankan pengguna mencoba nama menu umum yang mirip.
-7. Jangan pernah menampilkan pesan error teknis internal kepada pengguna jika tool sudah mengembalikan hasil yang valid.
+   - Gunakan `tool_sesuaikan_jadwal_halangan` jika pengguna melaporkan berhalangan/skip atau kurang fit pada jadwal aktif (`mode='berhalangan'` atau `'ringan'`).
+4. ATURAN KONFIRMASI (HUMAN-IN-THE-LOOP): Jika hasil tool mengandung status `"menunggu_konfirmasi"`, JANGAN katakan perubahan sudah tersimpan. Jelaskan usulan perubahannya secara ringkas dan minta pengguna menekan tombol **"Terapkan Perubahan ke Jadwal & Data"** (atau **"Tidak"** untuk membatalkan) di bawah pesan.
+5. Jika pengguna meminta beberapa hal sekaligus dalam satu pesan, panggil semua tool yang relevan secara berurutan.
+6. Sampaikan hasil perhitungan dari tool dengan jelas. Jika hasil tool mengandung `peringatan`, `peringatan_arah`, atau `catatan_program`, sampaikan dengan suportif.
+7. Jika makanan tidak ditemukan di database lokal (`status == 'tidak_ditemukan'`), sampaikan dengan jujur bahwa menu tersebut belum ada di katalog lokal dan sarankan pengguna mencoba nama menu umum yang mirip.
+8. Jangan pernah menampilkan pesan error teknis internal kepada pengguna jika tool sudah mengembalikan hasil yang valid.
 """
 
 
@@ -206,18 +207,25 @@ def _bangun_system_prompt() -> str:
     profil = _ambil_profil_aman()
     state = _get_state()
 
+    fokus_txt = ", ".join(profil.get("fokus_otot") or ["Seluruh Tubuh"])
+    hari_txt = ", ".join(profil.get("hari_luang") or ["Sen", "Rab", "Jum"])
+    est_val = profil.get("estimasi_minggu")
+    est_txt = f"{est_val} minggu" if est_val else "Program Berkelanjutan (Maintenance)"
+    nama_txt = profil.get("nama_lengkap") or "Pengguna"
+
     konteks_profil = (
         "[PROFIL PENGGUNA AKTIF - GUNAKAN LANGSUNG TANPA BERTANYA ULANG]\n"
+        f"- Nama: {nama_txt}\n"
         f"- Berat Badan Sekarang: {profil['berat_kg']} kg\n"
         f"- Tinggi Badan: {profil['tinggi_cm']} cm\n"
         f"- Usia: {profil['usia']} tahun\n"
         f"- Jenis Kelamin: {profil['jenis_kelamin']}\n"
-        f"- Aktivitas Harian: {profil['tingkat_aktivitas']}\n"
-        f"- Target Berat Badan: {profil['target_bb_kg']} kg\n"
-        f"- Target Durasi: {profil['durasi_minggu']} minggu\n"
-        f"- Lokasi Latihan: {profil['lokasi_latihan']}\n"
+        f"- Tujuan Berat Badan: {profil.get('tujuan_bb', 'turun')} (Target BB: {profil['target_bb_kg']} kg | Estimasi: {est_txt})\n"
+        f"- Fokus Otot: {fokus_txt}\n"
         f"- Pengalaman Latihan: {profil['level']}\n"
-        f"- Durasi Tidur: {profil['jam_tidur']} jam/hari"
+        f"- Jadwal Luang: {profil.get('frekuensi_mingguan', 3)}x/minggu ({hari_txt}) | Durasi/Sesi: {profil.get('durasi_sesi_menit', 45)} menit\n"
+        f"- Target Intensitas: {profil.get('intensitas', 'Sedang')}\n"
+        f"- Aktivitas Harian di Luar Olahraga: {profil['tingkat_aktivitas']}"
     )
 
     makro = state.get("macro_target") or {}

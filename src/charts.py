@@ -124,7 +124,10 @@ def buat_grafik_eksplorasi_makanan(
         return fig
 
     df = df_makanan.copy()
-    ukuran_std = df["porsi_standar"].map(lambda x: parse_ukuran_porsi(str(x))[0]).replace(0, pd.NA)
+    if "porsi_berat" in df.columns:
+        ukuran_std = pd.to_numeric(df["porsi_berat"], errors="coerce").replace(0, pd.NA)
+    else:
+        ukuran_std = df["porsi_standar"].map(lambda x: parse_ukuran_porsi(str(x))[0]).replace(0, pd.NA)
     df["nilai_per_100"] = (pd.to_numeric(df[kolom_metrik], errors="coerce") / ukuran_std * 100.0).fillna(0.0)
     top10 = df.sort_values("nilai_per_100", ascending=False).head(10).iloc[::-1]
     kat_col = "kategori_label" if "kategori_label" in top10.columns else "kategori"
@@ -168,4 +171,73 @@ def buat_grafik_eksplorasi_makanan(
         ticktext=tick_labels,
         tickfont=dict(size=11),
     )
+    return fig
+
+
+def buat_grafik_progres_berat(
+    riwayat_progres: list[dict] | None,
+    berat_awal: float,
+    target_bb: float,
+) -> go.Figure:
+    """Membuat grafik garis perkembangan berat badan aktual terhadap berat awal dan target."""
+    fig = go.Figure()
+    riwayat = sorted(list(riwayat_progres or []), key=lambda x: str(x.get("tanggal", "")))
+
+    if riwayat:
+        x_labels: list[str] = []
+        counts: dict[str, int] = {}
+        y_vals: list[float] = []
+        for item in riwayat:
+            tgl = str(item.get("tanggal", "-"))
+            counts[tgl] = counts.get(tgl, 0) + 1
+            lbl = tgl if counts[tgl] == 1 else f"{tgl} (#{counts[tgl]})"
+            x_labels.append(lbl)
+            y_vals.append(float(item.get("berat_kg", berat_awal)))
+    else:
+        x_labels = ["Awal"]
+        y_vals = [float(berat_awal)]
+
+    fig.add_trace(
+        go.Scatter(
+            x=x_labels,
+            y=y_vals,
+            mode="lines+markers",
+            name="Berat Aktual",
+            line=dict(color="#0F57A9", width=3),
+            marker=dict(size=8, color="#0F57A9"),
+            hovertemplate="%{x}<br>Berat: <b>%{y:.1f} kg</b><extra></extra>",
+        )
+    )
+
+    fig.add_hline(
+        y=float(berat_awal),
+        line_dash="dot",
+        line_color="#64748B",
+        annotation_text=f"Awal: {float(berat_awal):.1f} kg",
+        annotation_position="bottom left",
+        annotation_font_color="#475569",
+    )
+    fig.add_hline(
+        y=float(target_bb),
+        line_dash="dash",
+        line_color="#007B77",
+        annotation_text=f"Target: {float(target_bb):.1f} kg",
+        annotation_position="top left",
+        annotation_font_color="#006B68",
+    )
+
+    fig.update_layout(
+        title=dict(text="Perkembangan Berat Badan Aktual", font=dict(size=14, color="#002258"), x=0, xanchor="left"),
+        font=dict(color="#002258"),
+        xaxis_title="Tanggal Check-in",
+        yaxis_title="Berat Badan (kg)",
+        hovermode="x unified",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        margin=dict(l=10, r=10, t=44, b=52),
+        height=320,
+        legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5),
+    )
+    fig.update_xaxes(showgrid=True, gridcolor="#E2E8F0", type="category")
+    fig.update_yaxes(showgrid=True, gridcolor="#E2E8F0")
     return fig
