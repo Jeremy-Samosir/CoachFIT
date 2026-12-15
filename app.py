@@ -94,6 +94,55 @@ st.markdown(
         margin: 0 0 0.5rem 0;
         line-height: 1.2;
     }
+    .fit-sidebar-section {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--fit-ink-muted);
+        margin: 0.55rem 0 0.15rem 0.85rem;
+    }
+    .st-key-sb_nav_menu [data-testid="stVerticalBlock"] {
+        gap: 0.2rem !important;
+    }
+    .st-key-sb_nav_menu .stButton > button {
+        justify-content: flex-start !important;
+        padding: 0.45rem 0.85rem !important;
+        border: none !important;
+        border-radius: 999px !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        color: var(--fit-navy) !important;
+        font-weight: 500 !important;
+        gap: 0.65rem !important;
+        transition: background-color 0.15s ease;
+    }
+    .st-key-sb_nav_menu .stButton > button > div {
+        justify-content: flex-start !important;
+        gap: 0.65rem !important;
+        width: 100%;
+    }
+    .st-key-sb_nav_menu .stButton > button [data-testid="stMarkdownContainer"] p {
+        margin: 0;
+        text-align: left;
+    }
+    .st-key-sb_nav_menu .stButton > button:hover {
+        background: rgba(15, 87, 169, 0.07) !important;
+        color: var(--fit-navy) !important;
+    }
+    /* Highlight tipis bergradasi dari biru merek agar status aktif jelas tanpa seberat tombol CTA solid */
+    .st-key-sb_nav_menu .stButton > button[kind="primary"] {
+        background: linear-gradient(90deg, rgba(15, 87, 169, 0.16) 0%, rgba(15, 87, 169, 0.06) 100%) !important;
+        color: var(--fit-navy) !important;
+        font-weight: 600 !important;
+    }
+    .st-key-sb_nav_menu .stButton > button[kind="primary"]:hover {
+        background: linear-gradient(90deg, rgba(15, 87, 169, 0.22) 0%, rgba(15, 87, 169, 0.10) 100%) !important;
+    }
+    .st-key-sb_nav_menu .stButton > button [data-testid="stIconMaterial"] {
+        color: var(--fit-ink-muted);
+    }
+    .st-key-sb_nav_menu .stButton > button[kind="primary"] [data-testid="stIconMaterial"] {
+        color: var(--fit-blue);
+    }
     .stApp {
         background-color: var(--fit-bg);
         color: var(--fit-navy);
@@ -481,6 +530,13 @@ NAV_PAGES = [
     "Katalog",
     "Profil",
 ]
+NAV_ICONS = {
+    "Coach AI": ":material/fitness_center:",
+    "Rencana": ":material/checklist:",
+    "Simulator": ":material/show_chart:",
+    "Katalog": ":material/menu_book:",
+    "Profil": ":material/person:",
+}
 
 QUICK_CHAT_PROMPTS = [
     ("Konsultasi gizi", "Bantu konsultasi gizi harian sesuai profil dan target kalori saya"),
@@ -1755,23 +1811,31 @@ st.markdown(
 with st.sidebar:
     st.markdown('<p class="fit-sidebar-brand">Coach FIT</p>', unsafe_allow_html=True)
     st.caption("Asisten Latihan & Nutrisi Lokal")
-    if st.button("Mulai Sesi Baru", type="primary", width="stretch", key="sb_new_chat"):
-        st.session_state["chat_history"] = []
-        st.session_state["pending_ai_action"] = None
-        st.session_state["active_nav_page"] = "Coach AI"
-        st.rerun()
-
-    st.divider()
-    for page_opt in NAV_PAGES:
-        is_aktif = st.session_state["active_nav_page"] == page_opt
+    with st.container(key="sb_nav_menu"):
         if st.button(
-            page_opt,
-            key=f"sb_nav_{page_opt}",
+            "Mulai Sesi Baru",
+            icon=":material/edit_square:",
+            type="secondary",
             width="stretch",
-            type="primary" if is_aktif else "secondary",
+            key="sb_new_chat",
         ):
-            st.session_state["active_nav_page"] = page_opt
+            st.session_state["chat_history"] = []
+            st.session_state["pending_ai_action"] = None
+            st.session_state["active_nav_page"] = "Coach AI"
             st.rerun()
+
+        st.markdown('<p class="fit-sidebar-section">Menu</p>', unsafe_allow_html=True)
+        for page_opt in NAV_PAGES:
+            is_aktif = st.session_state["active_nav_page"] == page_opt
+            if st.button(
+                page_opt,
+                icon=NAV_ICONS.get(page_opt),
+                key=f"sb_nav_{page_opt}",
+                width="stretch",
+                type="primary" if is_aktif else "secondary",
+            ):
+                st.session_state["active_nav_page"] = page_opt
+                st.rerun()
 
     st.divider()
     _render_sidebar_ai_settings(active_provider, available_models, model_lookup)
@@ -1786,15 +1850,9 @@ if halaman_aktif == "Coach AI":
     total_msgs = len(st.session_state["chat_history"])
 
     if total_msgs == 0:
-        hero_logo = (
-            f'<img src="data:image/png;base64,{logo_b64}" class="fit-hero-welcome-logo" alt="Logo Coach FIT" />'
-            if logo_b64
-            else ""
-        )
         st.markdown(
-            f"""
+            """
             <div class="fit-hero-welcome">
-              {hero_logo}
               <h2 class="fit-hero-welcome-title">Ada yang ingin dibahas dengan Coach FIT?</h2>
               <p class="fit-hero-welcome-sub">
                 Konsultasikan program latihan, target kalori &amp; protein harian, atau catat makanan lokal secara langsung.
@@ -1803,7 +1861,7 @@ if halaman_aktif == "Coach AI":
             """,
             unsafe_allow_html=True,
         )
-        with st.container(horizontal=True, wrap=True, gap="small", key="quick_prompts"):
+        with st.container(horizontal=True, horizontal_alignment="center", wrap=True, gap="small", key="quick_prompts"):
             for qp_idx, (qp_label, qp_prompt) in enumerate(QUICK_CHAT_PROMPTS):
                 if st.button(qp_label, key=f"qp_{qp_idx}"):
                     prompt_terpilih = qp_prompt
