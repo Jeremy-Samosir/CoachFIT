@@ -204,29 +204,44 @@ def ambil_daftar_model(provider: str = "gemini", custom_api_key: str | None = No
 
 
 def _bangun_system_prompt() -> str:
-    profil = _ambil_profil_aman()
     state = _get_state()
-
-    fokus_txt = ", ".join(profil.get("fokus_otot") or ["Seluruh Tubuh"])
-    hari_txt = ", ".join(profil.get("hari_luang") or ["Sen", "Rab", "Jum"])
-    est_val = profil.get("estimasi_minggu")
-    est_txt = f"{est_val} minggu" if est_val else "Program Berkelanjutan (Maintenance)"
-    nama_txt = profil.get("nama_lengkap") or "Pengguna"
-
-    konteks_profil = (
-        "[PROFIL PENGGUNA AKTIF - GUNAKAN LANGSUNG TANPA BERTANYA ULANG]\n"
-        f"- Nama: {nama_txt}\n"
-        f"- Berat Badan Sekarang: {profil['berat_kg']} kg\n"
-        f"- Tinggi Badan: {profil['tinggi_cm']} cm\n"
-        f"- Usia: {profil['usia']} tahun\n"
-        f"- Jenis Kelamin: {profil['jenis_kelamin']}\n"
-        f"- Tujuan Berat Badan: {profil.get('tujuan_bb', 'turun')} (Target BB: {profil['target_bb_kg']} kg | Estimasi: {est_txt})\n"
-        f"- Fokus Otot: {fokus_txt}\n"
-        f"- Pengalaman Latihan: {profil['level']}\n"
-        f"- Jadwal Luang: {profil.get('frekuensi_mingguan', 3)}x/minggu ({hari_txt}) | Durasi/Sesi: {profil.get('durasi_sesi_menit', 45)} menit\n"
-        f"- Target Intensitas: {profil.get('intensitas', 'Sedang')}\n"
-        f"- Aktivitas Harian di Luar Olahraga: {profil['tingkat_aktivitas']}"
+    raw_prof = state.get("user_profile")
+    profil_lengkap = (
+        bool(state.get("onboarding_completed"))
+        and isinstance(raw_prof, dict)
+        and bool(raw_prof.get("berat_kg"))
+        and bool(raw_prof.get("tinggi_cm"))
     )
+
+    if not profil_lengkap:
+        konteks_profil = (
+            "[PROFIL PENGGUNA AKTIF]\n"
+            "- Profil pengguna belum diisi. Jangan mengarang atau mengasumsikan angka berat, tinggi, usia, "
+            "atau target kalori pengguna; jawab secara umum dan sarankan pengguna melengkapi profil 3 langkah "
+            "di menu Profil jika butuh perhitungan personal."
+        )
+    else:
+        profil = _ambil_profil_aman()
+        fokus_txt = ", ".join(profil.get("fokus_otot") or ["Seluruh Tubuh"])
+        hari_txt = ", ".join(profil.get("hari_luang") or ["Sen", "Rab", "Jum"])
+        est_val = profil.get("estimasi_minggu")
+        est_txt = f"{est_val} minggu" if est_val else "Program Berkelanjutan (Maintenance)"
+        nama_txt = profil.get("nama_lengkap") or "Pengguna"
+
+        konteks_profil = (
+            "[PROFIL PENGGUNA AKTIF - GUNAKAN LANGSUNG TANPA BERTANYA ULANG]\n"
+            f"- Nama: {nama_txt}\n"
+            f"- Berat Badan Sekarang: {profil['berat_kg']} kg\n"
+            f"- Tinggi Badan: {profil['tinggi_cm']} cm\n"
+            f"- Usia: {profil['usia']} tahun\n"
+            f"- Jenis Kelamin: {profil['jenis_kelamin']}\n"
+            f"- Tujuan Berat Badan: {profil.get('tujuan_bb', 'turun')} (Target BB: {profil['target_bb_kg']} kg | Estimasi: {est_txt})\n"
+            f"- Fokus Otot: {fokus_txt}\n"
+            f"- Pengalaman Latihan: {profil['level']}\n"
+            f"- Jadwal Luang: {profil.get('frekuensi_mingguan', 3)}x/minggu ({hari_txt}) | Durasi/Sesi: {profil.get('durasi_sesi_menit', 45)} menit\n"
+            f"- Target Intensitas: {profil.get('intensitas', 'Sedang')}\n"
+            f"- Aktivitas Harian di Luar Olahraga: {profil['tingkat_aktivitas']}"
+        )
 
     makro = state.get("macro_target") or {}
     bmi_res = state.get("bmi_result") or {}
@@ -608,16 +623,21 @@ def jalankan_agen_fitpulse(
 
 if __name__ == "__main__":
     state = _get_state()
+    state["onboarding_completed"] = True
     state["user_profile"] = {
+        "nama_lengkap": "Budi Santoso",
         "berat_kg": 80.0,
         "tinggi_cm": 170.0,
         "usia": 22,
         "jenis_kelamin": "Pria",
         "tingkat_aktivitas": "sedang",
+        "tujuan_bb": "turun",
         "target_bb_kg": 65.0,
-        "durasi_minggu": 4,
-        "lokasi_latihan": "Home",
+        "fokus_otot": ["Seluruh Tubuh"],
         "level": "Pemula",
-        "jam_tidur": 5.0,
+        "frekuensi_mingguan": 3,
+        "durasi_sesi_menit": 45,
+        "hari_luang": ["Sen", "Rab", "Jum"],
+        "intensitas": "Sedang",
     }
     print(jalankan_agen_fitpulse("Hitung kalori saya dan catat makan se'i sapi 1 porsi."))

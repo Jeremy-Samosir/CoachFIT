@@ -8,6 +8,7 @@ from src.engine import (
     hitung_bmi,
     hitung_bmr_tdee_makro,
     hitung_kalori_olahraga,
+    sesi_gerakan_selesai,
     sesuaikan_jadwal_halangan,
     simulasi_proyeksi_bb,
 )
@@ -277,7 +278,7 @@ def tool_buat_jadwal_dan_todo(
     fokus = fokus_otot if fokus_otot else profil.get("fokus_otot", ["Seluruh Tubuh"])
     hari_l = hari_luang if hari_luang else profil.get("hari_luang", ["Sen", "Rab", "Jum"])
     frek = max(1, min(7, _safe_int(frekuensi_mingguan, len(hari_l) if hari_l else profil.get("frekuensi_mingguan", 3))))
-    durasi = max(15, min(120, _safe_int(durasi_sesi_menit, profil.get("durasi_sesi_menit", 45))))
+    durasi = max(20, min(120, _safe_int(durasi_sesi_menit, profil.get("durasi_sesi_menit", 45))))
     inten = str(intensitas) if intensitas else str(profil.get("intensitas", "Sedang"))
 
     hasil = buat_jadwal_latihan_4_minggu(
@@ -355,13 +356,20 @@ def tool_sesuaikan_jadwal_halangan(
     if idx_target is None:
         idx_target = 0
 
+    sesi_asal = jadwal[idx_target]
+    sesi_key = f"Minggu {sesi_asal['minggu']} - {sesi_asal['hari']}"
+    todos_target = (state.get("todos_by_session") or {}).get(sesi_key, [])
+    if sesi_gerakan_selesai(todos_target):
+        return {
+            "status": "ditolak",
+            "sesi": sesi_key,
+            "pesan": f"Sesi {sesi_key} sudah selesai seluruh gerakannya sehingga status tidak dapat diubah.",
+        }
+
     try:
         jadwal_baru, pesan = sesuaikan_jadwal_halangan(jadwal, idx_target, mode_norm)
     except ValueError as exc:
         return {"status": "error", "pesan": str(exc)}
-
-    sesi_target = jadwal_baru[idx_target]
-    sesi_key = f"Minggu {sesi_target['minggu']} - {sesi_target['hari']}"
 
     _stage_pending_action(
         action_type="adjust_session",
@@ -392,6 +400,7 @@ def terapkan_pending_ai_action() -> tuple[bool, list[str]]:
     if not isinstance(pending, dict) or not pending.get("actions"):
         return False, []
 
+    applied_any = False
     ringkasan_hasil: list[str] = []
     for act in pending["actions"]:
         atype = act.get("type")
@@ -402,6 +411,7 @@ def terapkan_pending_ai_action() -> tuple[bool, list[str]]:
             if isinstance(makro, dict):
                 state["macro_target"] = makro
                 ringkasan_hasil.append(f"Target harian diperbarui ({makro.get('target_kalori_kkal')} kkal).")
+                applied_any = True
 
         elif atype == "log_food":
             item = payload.get("food_item")
@@ -410,6 +420,7 @@ def terapkan_pending_ai_action() -> tuple[bool, list[str]]:
                     state["daily_intake_log"] = []
                 state["daily_intake_log"].append(item)
                 ringkasan_hasil.append(f"{item.get('nama_makanan', 'Makanan')} dicatat ke log hari ini.")
+                applied_any = True
 
         elif atype == "set_schedule":
             jadwal_baru = payload.get("jadwal")
@@ -423,12 +434,16 @@ def terapkan_pending_ai_action() -> tuple[bool, list[str]]:
                 state["daily_todos"] = list(todos_by_session.values())[0] if todos_by_session else []
                 state["session_status_snapshots"] = {}
                 ringkasan_hasil.append(f"Jadwal latihan 4 minggu diterapkan ({len(jadwal_baru)} sesi).")
+                applied_any = True
 
         elif atype == "adjust_session":
             jadwal_baru = payload.get("jadwal_baru")
             idx_target = int(payload.get("idx_target", 0))
             sesi_key = str(payload.get("sesi_key", ""))
-            if isinstance(jadwal_baru, list) and 0 <= idx_target < len(jadwal_baru):
+            todos_now = (state.get("todos_by_session") or {}).get(sesi_key, [])
+            if sesi_gerakan_selesai(todos_now):
+                ringkasan_hasil.append(f"Perubahan {sesi_key} ditolak karena seluruh gerakan sudah selesai.")
+            elif isinstance(jadwal_baru, list) and 0 <= idx_target < len(jadwal_baru):
                 jadwal_lama = state.get("workout_schedule_4w") or []
                 snapshots = state.setdefault("session_status_snapshots", {})
                 if sesi_key and sesi_key not in snapshots and 0 <= idx_target < len(jadwal_lama):
@@ -444,9 +459,10 @@ def terapkan_pending_ai_action() -> tuple[bool, list[str]]:
                 if idx_target == 0:
                     state["daily_todos"] = state["todos_by_session"][sesi_key]
                 ringkasan_hasil.append(str(payload.get("pesan") or f"Status sesi {sesi_key} diperbarui."))
+                applied_any = True
 
     state["pending_ai_action"] = None
-    return True, ringkasan_hasil
+    return applied_any, ringkasan_hasil
 
 
 def batalkan_pending_ai_action() -> None:
@@ -522,7 +538,7 @@ TOOL_JSON_SCHEMAS = [
                     "description": f"Daftar kode hari dari {HARI_URUT}.",
                 },
                 "frekuensi_mingguan": {"type": "integer", "description": "Jumlah hari latihan per minggu (1-7)."},
-                "durasi_sesi_menit": {"type": "integer", "description": "Waktu per sesi dalam menit (15-120)."},
+                "durasi_sesi_menit": {"type": "integer", "description": "Waktu per sesi dalam menit (20-120)."},
                 "intensitas": {"type": "string", "description": "Ringan, Sedang, atau Berat."},
             },
         },

@@ -1,5 +1,5 @@
 import copy
-from datetime import date
+from datetime import date, timedelta
 from functools import lru_cache
 import json
 import os
@@ -67,6 +67,48 @@ HARI_PENUH_MAP = {
     "Sab": "Sabtu",
     "Min": "Minggu",
 }
+BULAN_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+HARI_INDEX_MAP = {
+    "Sen": 0,
+    "Sel": 1,
+    "Rab": 2,
+    "Kam": 3,
+    "Jum": 4,
+    "Sab": 5,
+    "Min": 6,
+    "Senin": 0,
+    "Selasa": 1,
+    "Rabu": 2,
+    "Kamis": 3,
+    "Jumat": 4,
+    "Sabtu": 5,
+    "Minggu": 6,
+}
+
+
+def hitung_tanggal_sesi(tanggal_mulai: str | None, minggu: int, hari: str) -> date:
+    """Menghitung estimasi tanggal kalender sesi berdasarkan Senin pekan tanggal_mulai."""
+    try:
+        mulai = date.fromisoformat(str(tanggal_mulai)) if tanggal_mulai else date.today()
+    except (TypeError, ValueError):
+        mulai = date.today()
+    senin_m1 = mulai - timedelta(days=mulai.weekday())
+    offset_hari = (max(int(minggu), 1) - 1) * 7 + HARI_INDEX_MAP.get(str(hari).strip(), 0)
+    return senin_m1 + timedelta(days=offset_hari)
+
+
+def format_tanggal_id(tgl: date) -> str:
+    """Memformat objek date menjadi string ringkas berbahasa Indonesia."""
+    return f"{tgl.day} {BULAN_ID[tgl.month - 1]} {tgl.year}"
+
+
+def sesi_gerakan_selesai(todos: list[dict] | None) -> bool:
+    """Mengembalikan True jika seluruh to-do gerakan pada sesi (di luar to-do nutrisi) telah selesai."""
+    todo_latihan = [
+        t for t in (todos or [])
+        if not str(t.get("id", "")).startswith("todo_nutrisi_")
+    ]
+    return bool(todo_latihan) and all(bool(t.get("done")) for t in todo_latihan)
 INTENSITAS_MET_MAP = {"Ringan": 3.5, "Sedang": 5.5, "Berat": 8.0}
 FAKTOR_AKTIVITAS_MAP = {
     "sedenter": 1.2,
@@ -202,7 +244,7 @@ def hitung_bmr_tdee_makro(
     """Menghitung BMR (Mifflin-St Jeor), TDEE, makro anti-negatif, serta guardrail defisit >1.000 kkal."""
     berat_kg = max(float(berat_kg), 30.0)
     tinggi_cm = max(float(tinggi_cm), 100.0)
-    usia = max(int(usia), 14)
+    usia = max(int(usia), 15)
 
     bmr = _hitung_bmr(berat_kg, tinggi_cm, usia, jenis_kelamin)
     pengali = FAKTOR_AKTIVITAS_MAP.get(str(tingkat_aktivitas or "sedang").lower().strip(), 1.375)
@@ -251,14 +293,14 @@ def hitung_rencana_profil(profil: dict) -> dict:
     """Menghitung BMI, TDEE, target kalori/makro berbasis tujuan (-400/0/+300), dan estimasi minggu otomatis."""
     berat_kg = max(float(profil.get("berat_kg") or 65.0), 30.0)
     tinggi_cm = max(float(profil.get("tinggi_cm") or 168.0), 100.0)
-    usia = max(int(profil.get("usia") or 25), 14)
+    usia = max(int(profil.get("usia") or 25), 15)
     jenis_kelamin = str(profil.get("jenis_kelamin") or "Pria")
     tingkat_aktivitas = str(profil.get("tingkat_aktivitas") or "sedang")
     tujuan_bb = str(profil.get("tujuan_bb") or "turun").lower().strip()
 
     target_bb_kg = berat_kg if tujuan_bb == "jaga" else max(float(profil.get("target_bb_kg") or berat_kg), 30.0)
     frekuensi = max(1, min(7, int(profil.get("frekuensi_mingguan") or 3)))
-    durasi_sesi = max(15, min(120, int(profil.get("durasi_sesi_menit") or 45)))
+    durasi_sesi = max(20, min(120, int(profil.get("durasi_sesi_menit") or 45)))
     intensitas = str(profil.get("intensitas") or "Sedang").title()
     met_sesi = INTENSITAS_MET_MAP.get(intensitas, 5.5)
 
@@ -784,6 +826,7 @@ def buat_evaluasi_harian_analitis(
     sesi_aktif: dict | None,
     todos: list[dict],
     water_target_ml: int = 2000,
+    konfirmasi_kosong: bool = False,
 ) -> dict:
     """Menyusun evaluasi harian analitis (3 bagian): analisis gerakan tertunda, neraca energi/hidrasi, dan langkah konkret besok."""
     berat_kg = max(float(profil.get("berat_kg") or 65.0), 30.0)
@@ -908,6 +951,12 @@ def buat_evaluasi_harian_analitis(
     elif tujuan_bb == "naik" and terpakai_kal > 0 and selisih_target_kal < -250:
         langkah.append(
             f"Tambahkan 1 porsi camilan padat gizi (~{min(abs(selisih_target_kal), 350)} kkal) agar target surplus +300 kkal/hari tercapai."
+        )
+    if konfirmasi_kosong and (terpakai_kal == 0 or water_ml == 0):
+        langkah.append(
+            "Karena hari ini terkonfirmasi belum ada asupan makan/minum, prioritaskan rehidrasi bertahap "
+            "dan awali pemulihan dengan makanan ringan bergizi seimbang (protein + karbohidrat kompleks) "
+            "serta hindari latihan intensitas berat sebelum energi pulih."
         )
     if sisa_air > 0:
         langkah.append(f"Siapkan botol minum agar tambahan {sisa_air} ml air putih terpenuhi bertahap sejak pagi.")
