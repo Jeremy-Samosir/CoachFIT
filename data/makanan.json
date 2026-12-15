@@ -3885,18 +3885,5 @@
     "protein_g": 2.0,
     "karbo_g": 14.0,
     "lemak_g": 12.0
-  },
-  {
-    "makanan_id": "FD300",
-    "nama_makanan": "Air Putih Mineral",
-    "nama_cari": "air putih mineral",
-    "kategori": "minuman",
-    "porsi_standar": "1 gelas (250 ml)",
-    "porsi_berat": 250.0,
-    "porsi_satuan": "ml",
-    "kalori_kkal": 0,
-    "protein_g": 0.0,
-    "karbo_g": 0.0,
-    "lemak_g": 0.0
   }
 ]

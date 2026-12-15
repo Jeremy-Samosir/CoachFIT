@@ -1291,10 +1291,10 @@ def _render_popover_tambah_makanan(key_prefix: str) -> None:
         )
         hitung_preview = hitung_nutrisi_per_ukuran(baris_makan, m_jumlah)
         st.caption(
-            f"Estimasi: {fmt_int(hitung_preview['kalori_kkal'])} kkal | "
-            f"P {fmt_dec(hitung_preview['protein_g'])} g | "
-            f"K {fmt_dec(hitung_preview['karbo_g'])} g | "
-            f"L {fmt_dec(hitung_preview['lemak_g'])} g"
+            f"Estimasi: **{fmt_int(hitung_preview['kalori_kkal'])} kkal**  \n"
+            f"Protein: {fmt_dec(hitung_preview['protein_g'])} g  \n"
+            f"Karbohidrat: {fmt_dec(hitung_preview['karbo_g'])} g  \n"
+            f"Lemak: {fmt_dec(hitung_preview['lemak_g'])} g"
         )
         if st.button("Simpan ke Log", type="primary", width="stretch", key=f"{key_prefix}_man_save"):
             st.session_state["daily_intake_log"].append(hitung_preview)
@@ -1755,7 +1755,7 @@ st.markdown(
 with st.sidebar:
     st.markdown('<p class="fit-sidebar-brand">Coach FIT</p>', unsafe_allow_html=True)
     st.caption("Asisten Latihan & Nutrisi Lokal")
-    if st.button("+ Percakapan Baru", type="primary", width="stretch", key="sb_new_chat"):
+    if st.button("Mulai Sesi Baru", type="primary", width="stretch", key="sb_new_chat"):
         st.session_state["chat_history"] = []
         st.session_state["pending_ai_action"] = None
         st.session_state["active_nav_page"] = "Coach AI"
@@ -2087,9 +2087,20 @@ elif halaman_aktif == "Rencana":
                         selesai_cnt = sum(1 for t in todos if t.get("done"))
                         pct_done = round(selesai_cnt / max(len(todos), 1) * 100)
                         st.progress(selesai_cnt / max(len(todos), 1), text=f"Progres: {selesai_cnt}/{len(todos)} ({pct_done}%)")
+                        daftar_gerakan = sesi_aktif.get("daftar_gerakan", [])
                         for idx, todo in enumerate(todos):
                             todo_id = todo.get("id", idx)
-                            st.checkbox(
+                            is_nutrisi = str(todo_id).startswith("todo_nutrisi_")
+                            video_url = (
+                                str(daftar_gerakan[idx].get("video_url") or "").strip()
+                                if not is_nutrisi and idx < len(daftar_gerakan)
+                                else ""
+                            )
+                            target_col = st
+                            if video_url:
+                                target_col, c_vid = st.columns([7.8, 2.2], vertical_alignment="center")
+                                c_vid.link_button("Tonton Video", video_url, width="stretch")
+                            target_col.checkbox(
                                 todo["task"],
                                 value=bool(todo.get("done", False)),
                                 key=f"chk_{sesi_terpilih_lbl}_{todo_id}",

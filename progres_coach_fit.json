@@ -1,0 +1,2434 @@
+{
+  "user_profile": {
+    "nama_lengkap": "budi",
+    "jenis_kelamin": "Wanita",
+    "usia": 25,
+    "tinggi_cm": 170.0,
+    "berat_kg": 60.0,
+    "target_bb_kg": 70.0,
+    "tujuan_bb": "naik",
+    "fokus_otot": [
+      "Kardio & Stamina"
+    ],
+    "level": "Lanjutan",
+    "frekuensi_mingguan": 5,
+    "durasi_sesi_menit": 80,
+    "hari_luang": [
+      "Sen",
+      "Sel",
+      "Kam",
+      "Jum",
+      "Sab"
+    ],
+    "intensitas": "Sedang",
+    "tingkat_aktivitas": "sedenter",
+    "estimasi_minggu": 36.2,
+    "berat_awal_kg": 60.0,
+    "tanggal_mulai": "2026-12-15"
+  },
+  "macro_target": {
+    "bmi": 20.8,
+    "kategori": "Normal (Ideal)",
+    "rekomendasi_intensitas": "Kombinasi latihan kekuatan dan kardio intensitas menengah untuk menjaga komposisi tubuh.",
+    "bmr_kkal": 1376,
+    "tdee_kkal": 1966,
+    "target_kalori_kkal": 2270,
+    "protein_g": 108.0,
+    "karbo_g": 317.5,
+    "lemak_g": 63.1,
+    "selisih_kalori_harian": 304,
+    "kalori_olahraga_harian": 314.3,
+    "estimasi_minggu": 36.2,
+    "estimasi_label": "36.2 minggu",
+    "peringatan": []
+  },
+  "daily_intake_log": [],
+  "water_ml": 0,
+  "workout_schedule_4w": [
+    {
+      "minggu": 1,
+      "hari": "Senin",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX050",
+          "gerakan": "Mesin Dayung (Rowing Machine)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.3,
+          "set": 2,
+          "repetisi": "15 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=ZN0J6qKCIrI"
+        },
+        {
+          "id": "EX028",
+          "gerakan": "Kettlebell Swing",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 9.8,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=sSESeQAir2M"
+        },
+        {
+          "id": "EX044",
+          "gerakan": "Lari Angkat Lutut Tinggi (High Knees)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.5,
+          "set": 3,
+          "repetisi": "30-45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=oDdkytliOqE"
+        },
+        {
+          "id": "EX030",
+          "gerakan": "Farmer's Walk",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "30-45 sec walk",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ"
+        },
+        {
+          "id": "EX012",
+          "gerakan": "Goblet Squat",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 5.0,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=lRYBbchqxtI"
+        },
+        {
+          "id": "EX004",
+          "gerakan": "Incline Press Dumbbell",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=5orOHJL2qS4"
+        },
+        {
+          "id": "EX008",
+          "gerakan": "Barbell Row Membungkuk",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 6.0,
+          "set": 4,
+          "repetisi": "8-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UL8ZcK64KxA"
+        }
+      ]
+    },
+    {
+      "minggu": 1,
+      "hari": "Selasa",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX044",
+          "gerakan": "Lari Angkat Lutut Tinggi (High Knees)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.5,
+          "set": 3,
+          "repetisi": "30-45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=oDdkytliOqE"
+        },
+        {
+          "id": "EX030",
+          "gerakan": "Farmer's Walk",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "30-45 sec walk",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ"
+        },
+        {
+          "id": "EX045",
+          "gerakan": "Pendaki Gunung (Mountain Climbers)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 11.0,
+          "set": 3,
+          "repetisi": "30-45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=cnyTQDSE884"
+        },
+        {
+          "id": "EX029",
+          "gerakan": "Thruster",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UipBcISeiGU"
+        },
+        {
+          "id": "EX015",
+          "gerakan": "Lunge ke Depan (Forward Lunge)",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "10-12 reps/leg",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=1cS-6KsJW9g"
+        },
+        {
+          "id": "EX001",
+          "gerakan": "Bench Press Barbel",
+          "kelompok_otot": "Dada",
+          "nilai_met": 6.0,
+          "set": 4,
+          "repetisi": "8-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=hWbUlkb5Ms4"
+        },
+        {
+          "id": "EX010",
+          "gerakan": "Pull-Up",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "6-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=l6-aIZTbAR0"
+        }
+      ]
+    },
+    {
+      "minggu": 1,
+      "hari": "Kamis",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX045",
+          "gerakan": "Pendaki Gunung (Mountain Climbers)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 11.0,
+          "set": 3,
+          "repetisi": "30-45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=cnyTQDSE884"
+        },
+        {
+          "id": "EX029",
+          "gerakan": "Thruster",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UipBcISeiGU"
+        },
+        {
+          "id": "EX048",
+          "gerakan": "Jalan Cepat / Jogging di Treadmill",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.0,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=EZ7OkjYGhdY"
+        },
+        {
+          "id": "EX027",
+          "gerakan": "Deadlift Konvensional",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "6-8 reps",
+          "istirahat_detik": 120,
+          "video_url": "https://www.youtube.com/watch?v=xNwpvDuZJ3k"
+        },
+        {
+          "id": "EX032",
+          "gerakan": "Glute Bridge",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "12-15 reps",
+          "istirahat_detik": 45,
+          "video_url": "https://www.youtube.com/watch?v=OUgsJ8-Vi0E"
+        },
+        {
+          "id": "EX005",
+          "gerakan": "Dip Dada (Chest Dip)",
+          "kelompok_otot": "Dada",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=yN6Q1UI_xkE"
+        },
+        {
+          "id": "EX006",
+          "gerakan": "Lat Pulldown",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=diBoTD4-uG8"
+        }
+      ]
+    },
+    {
+      "minggu": 1,
+      "hari": "Jumat",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX048",
+          "gerakan": "Jalan Cepat / Jogging di Treadmill",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.0,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=EZ7OkjYGhdY"
+        },
+        {
+          "id": "EX027",
+          "gerakan": "Deadlift Konvensional",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "6-8 reps",
+          "istirahat_detik": 120,
+          "video_url": "https://www.youtube.com/watch?v=xNwpvDuZJ3k"
+        },
+        {
+          "id": "EX049",
+          "gerakan": "Sepeda Statis (Stationary Bike)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.8,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=UuOCJlwkeXA"
+        },
+        {
+          "id": "EX028",
+          "gerakan": "Kettlebell Swing",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 9.8,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=sSESeQAir2M"
+        },
+        {
+          "id": "EX034",
+          "gerakan": "Step-Up",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "10-12 reps/leg",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=elhu-WC1qk4"
+        },
+        {
+          "id": "EX003",
+          "gerakan": "Push-Up",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "10-15 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=_YrJc-kTYA0"
+        },
+        {
+          "id": "EX007",
+          "gerakan": "Dayung Kabel Duduk (Seated Cable Row)",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=vwHG9Jfu4sw"
+        }
+      ]
+    },
+    {
+      "minggu": 1,
+      "hari": "Sabtu",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX049",
+          "gerakan": "Sepeda Statis (Stationary Bike)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.8,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=UuOCJlwkeXA"
+        },
+        {
+          "id": "EX028",
+          "gerakan": "Kettlebell Swing",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 9.8,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=sSESeQAir2M"
+        },
+        {
+          "id": "EX043",
+          "gerakan": "Lompat Bintang (Jumping Jacks)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.5,
+          "set": 3,
+          "repetisi": "45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=nGaXj3kkmrU"
+        },
+        {
+          "id": "EX030",
+          "gerakan": "Farmer's Walk",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "30-45 sec walk",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ"
+        },
+        {
+          "id": "EX013",
+          "gerakan": "Leg Press",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-15 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=6TufuaMvS-E"
+        },
+        {
+          "id": "EX002",
+          "gerakan": "Bench Press Dumbbell",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=mTaiQemkEpU"
+        },
+        {
+          "id": "EX009",
+          "gerakan": "Dumbbell Row Satu Lengan",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps/side",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=qN54-QNO1eQ"
+        }
+      ]
+    },
+    {
+      "minggu": 2,
+      "hari": "Senin",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX044",
+          "gerakan": "Lari Angkat Lutut Tinggi (High Knees)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.5,
+          "set": 3,
+          "repetisi": "30-45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=oDdkytliOqE"
+        },
+        {
+          "id": "EX030",
+          "gerakan": "Farmer's Walk",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "30-45 sec walk",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ"
+        },
+        {
+          "id": "EX045",
+          "gerakan": "Pendaki Gunung (Mountain Climbers)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 11.0,
+          "set": 3,
+          "repetisi": "30-45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=cnyTQDSE884"
+        },
+        {
+          "id": "EX029",
+          "gerakan": "Thruster",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UipBcISeiGU"
+        },
+        {
+          "id": "EX015",
+          "gerakan": "Lunge ke Depan (Forward Lunge)",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "10-12 reps/leg",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=1cS-6KsJW9g"
+        },
+        {
+          "id": "EX001",
+          "gerakan": "Bench Press Barbel",
+          "kelompok_otot": "Dada",
+          "nilai_met": 6.0,
+          "set": 4,
+          "repetisi": "8-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=hWbUlkb5Ms4"
+        },
+        {
+          "id": "EX010",
+          "gerakan": "Pull-Up",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "6-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=l6-aIZTbAR0"
+        }
+      ]
+    },
+    {
+      "minggu": 2,
+      "hari": "Selasa",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX045",
+          "gerakan": "Pendaki Gunung (Mountain Climbers)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 11.0,
+          "set": 3,
+          "repetisi": "30-45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=cnyTQDSE884"
+        },
+        {
+          "id": "EX029",
+          "gerakan": "Thruster",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UipBcISeiGU"
+        },
+        {
+          "id": "EX048",
+          "gerakan": "Jalan Cepat / Jogging di Treadmill",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.0,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=EZ7OkjYGhdY"
+        },
+        {
+          "id": "EX027",
+          "gerakan": "Deadlift Konvensional",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "6-8 reps",
+          "istirahat_detik": 120,
+          "video_url": "https://www.youtube.com/watch?v=xNwpvDuZJ3k"
+        },
+        {
+          "id": "EX032",
+          "gerakan": "Glute Bridge",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "12-15 reps",
+          "istirahat_detik": 45,
+          "video_url": "https://www.youtube.com/watch?v=OUgsJ8-Vi0E"
+        },
+        {
+          "id": "EX005",
+          "gerakan": "Dip Dada (Chest Dip)",
+          "kelompok_otot": "Dada",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=yN6Q1UI_xkE"
+        },
+        {
+          "id": "EX006",
+          "gerakan": "Lat Pulldown",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=diBoTD4-uG8"
+        }
+      ]
+    },
+    {
+      "minggu": 2,
+      "hari": "Kamis",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX048",
+          "gerakan": "Jalan Cepat / Jogging di Treadmill",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.0,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=EZ7OkjYGhdY"
+        },
+        {
+          "id": "EX027",
+          "gerakan": "Deadlift Konvensional",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "6-8 reps",
+          "istirahat_detik": 120,
+          "video_url": "https://www.youtube.com/watch?v=xNwpvDuZJ3k"
+        },
+        {
+          "id": "EX049",
+          "gerakan": "Sepeda Statis (Stationary Bike)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.8,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=UuOCJlwkeXA"
+        },
+        {
+          "id": "EX028",
+          "gerakan": "Kettlebell Swing",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 9.8,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=sSESeQAir2M"
+        },
+        {
+          "id": "EX034",
+          "gerakan": "Step-Up",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "10-12 reps/leg",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=elhu-WC1qk4"
+        },
+        {
+          "id": "EX003",
+          "gerakan": "Push-Up",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "10-15 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=_YrJc-kTYA0"
+        },
+        {
+          "id": "EX007",
+          "gerakan": "Dayung Kabel Duduk (Seated Cable Row)",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=vwHG9Jfu4sw"
+        }
+      ]
+    },
+    {
+      "minggu": 2,
+      "hari": "Jumat",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX049",
+          "gerakan": "Sepeda Statis (Stationary Bike)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.8,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=UuOCJlwkeXA"
+        },
+        {
+          "id": "EX028",
+          "gerakan": "Kettlebell Swing",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 9.8,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=sSESeQAir2M"
+        },
+        {
+          "id": "EX043",
+          "gerakan": "Lompat Bintang (Jumping Jacks)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.5,
+          "set": 3,
+          "repetisi": "45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=nGaXj3kkmrU"
+        },
+        {
+          "id": "EX030",
+          "gerakan": "Farmer's Walk",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "30-45 sec walk",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ"
+        },
+        {
+          "id": "EX013",
+          "gerakan": "Leg Press",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-15 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=6TufuaMvS-E"
+        },
+        {
+          "id": "EX002",
+          "gerakan": "Bench Press Dumbbell",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=mTaiQemkEpU"
+        },
+        {
+          "id": "EX009",
+          "gerakan": "Dumbbell Row Satu Lengan",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps/side",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=qN54-QNO1eQ"
+        }
+      ]
+    },
+    {
+      "minggu": 2,
+      "hari": "Sabtu",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX043",
+          "gerakan": "Lompat Bintang (Jumping Jacks)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.5,
+          "set": 3,
+          "repetisi": "45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=nGaXj3kkmrU"
+        },
+        {
+          "id": "EX030",
+          "gerakan": "Farmer's Walk",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "30-45 sec walk",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ"
+        },
+        {
+          "id": "EX047",
+          "gerakan": "Jalan di Tempat / Langkah Samping Ringan (Low-Impact Step Touch)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 4.8,
+          "set": 2,
+          "repetisi": "15 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=YMwqSd5eCAk"
+        },
+        {
+          "id": "EX029",
+          "gerakan": "Thruster",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UipBcISeiGU"
+        },
+        {
+          "id": "EX031",
+          "gerakan": "Calf Raise (Angkat Betis)",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 45,
+          "video_url": "https://www.youtube.com/watch?v=eMTy3qylqnE"
+        },
+        {
+          "id": "EX004",
+          "gerakan": "Incline Press Dumbbell",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=5orOHJL2qS4"
+        },
+        {
+          "id": "EX008",
+          "gerakan": "Barbell Row Membungkuk",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 6.0,
+          "set": 4,
+          "repetisi": "8-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UL8ZcK64KxA"
+        }
+      ]
+    },
+    {
+      "minggu": 3,
+      "hari": "Senin",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX045",
+          "gerakan": "Pendaki Gunung (Mountain Climbers)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 11.0,
+          "set": 3,
+          "repetisi": "30-45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=cnyTQDSE884"
+        },
+        {
+          "id": "EX029",
+          "gerakan": "Thruster",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UipBcISeiGU"
+        },
+        {
+          "id": "EX048",
+          "gerakan": "Jalan Cepat / Jogging di Treadmill",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.0,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=EZ7OkjYGhdY"
+        },
+        {
+          "id": "EX027",
+          "gerakan": "Deadlift Konvensional",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "6-8 reps",
+          "istirahat_detik": 120,
+          "video_url": "https://www.youtube.com/watch?v=xNwpvDuZJ3k"
+        },
+        {
+          "id": "EX032",
+          "gerakan": "Glute Bridge",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "12-15 reps",
+          "istirahat_detik": 45,
+          "video_url": "https://www.youtube.com/watch?v=OUgsJ8-Vi0E"
+        },
+        {
+          "id": "EX005",
+          "gerakan": "Dip Dada (Chest Dip)",
+          "kelompok_otot": "Dada",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=yN6Q1UI_xkE"
+        },
+        {
+          "id": "EX006",
+          "gerakan": "Lat Pulldown",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=diBoTD4-uG8"
+        }
+      ]
+    },
+    {
+      "minggu": 3,
+      "hari": "Selasa",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX048",
+          "gerakan": "Jalan Cepat / Jogging di Treadmill",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.0,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=EZ7OkjYGhdY"
+        },
+        {
+          "id": "EX027",
+          "gerakan": "Deadlift Konvensional",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "6-8 reps",
+          "istirahat_detik": 120,
+          "video_url": "https://www.youtube.com/watch?v=xNwpvDuZJ3k"
+        },
+        {
+          "id": "EX049",
+          "gerakan": "Sepeda Statis (Stationary Bike)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.8,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=UuOCJlwkeXA"
+        },
+        {
+          "id": "EX028",
+          "gerakan": "Kettlebell Swing",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 9.8,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=sSESeQAir2M"
+        },
+        {
+          "id": "EX034",
+          "gerakan": "Step-Up",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "10-12 reps/leg",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=elhu-WC1qk4"
+        },
+        {
+          "id": "EX003",
+          "gerakan": "Push-Up",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "10-15 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=_YrJc-kTYA0"
+        },
+        {
+          "id": "EX007",
+          "gerakan": "Dayung Kabel Duduk (Seated Cable Row)",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=vwHG9Jfu4sw"
+        }
+      ]
+    },
+    {
+      "minggu": 3,
+      "hari": "Kamis",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX049",
+          "gerakan": "Sepeda Statis (Stationary Bike)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.8,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=UuOCJlwkeXA"
+        },
+        {
+          "id": "EX028",
+          "gerakan": "Kettlebell Swing",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 9.8,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=sSESeQAir2M"
+        },
+        {
+          "id": "EX043",
+          "gerakan": "Lompat Bintang (Jumping Jacks)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.5,
+          "set": 3,
+          "repetisi": "45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=nGaXj3kkmrU"
+        },
+        {
+          "id": "EX030",
+          "gerakan": "Farmer's Walk",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "30-45 sec walk",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ"
+        },
+        {
+          "id": "EX013",
+          "gerakan": "Leg Press",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-15 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=6TufuaMvS-E"
+        },
+        {
+          "id": "EX002",
+          "gerakan": "Bench Press Dumbbell",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=mTaiQemkEpU"
+        },
+        {
+          "id": "EX009",
+          "gerakan": "Dumbbell Row Satu Lengan",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps/side",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=qN54-QNO1eQ"
+        }
+      ]
+    },
+    {
+      "minggu": 3,
+      "hari": "Jumat",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX043",
+          "gerakan": "Lompat Bintang (Jumping Jacks)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.5,
+          "set": 3,
+          "repetisi": "45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=nGaXj3kkmrU"
+        },
+        {
+          "id": "EX030",
+          "gerakan": "Farmer's Walk",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "30-45 sec walk",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ"
+        },
+        {
+          "id": "EX047",
+          "gerakan": "Jalan di Tempat / Langkah Samping Ringan (Low-Impact Step Touch)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 4.8,
+          "set": 2,
+          "repetisi": "15 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=YMwqSd5eCAk"
+        },
+        {
+          "id": "EX029",
+          "gerakan": "Thruster",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UipBcISeiGU"
+        },
+        {
+          "id": "EX031",
+          "gerakan": "Calf Raise (Angkat Betis)",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 45,
+          "video_url": "https://www.youtube.com/watch?v=eMTy3qylqnE"
+        },
+        {
+          "id": "EX004",
+          "gerakan": "Incline Press Dumbbell",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=5orOHJL2qS4"
+        },
+        {
+          "id": "EX008",
+          "gerakan": "Barbell Row Membungkuk",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 6.0,
+          "set": 4,
+          "repetisi": "8-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UL8ZcK64KxA"
+        }
+      ]
+    },
+    {
+      "minggu": 3,
+      "hari": "Sabtu",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX047",
+          "gerakan": "Jalan di Tempat / Langkah Samping Ringan (Low-Impact Step Touch)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 4.8,
+          "set": 2,
+          "repetisi": "15 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=YMwqSd5eCAk"
+        },
+        {
+          "id": "EX029",
+          "gerakan": "Thruster",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UipBcISeiGU"
+        },
+        {
+          "id": "EX046",
+          "gerakan": "Burpee",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 11.0,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 45,
+          "video_url": "https://www.youtube.com/watch?v=qLBImHhCXSw"
+        },
+        {
+          "id": "EX027",
+          "gerakan": "Deadlift Konvensional",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "6-8 reps",
+          "istirahat_detik": 120,
+          "video_url": "https://www.youtube.com/watch?v=xNwpvDuZJ3k"
+        },
+        {
+          "id": "EX033",
+          "gerakan": "Hip Thrust Barbel",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=W86oVlnLqY4"
+        },
+        {
+          "id": "EX001",
+          "gerakan": "Bench Press Barbel",
+          "kelompok_otot": "Dada",
+          "nilai_met": 6.0,
+          "set": 4,
+          "repetisi": "8-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=hWbUlkb5Ms4"
+        },
+        {
+          "id": "EX010",
+          "gerakan": "Pull-Up",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "6-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=l6-aIZTbAR0"
+        }
+      ]
+    },
+    {
+      "minggu": 4,
+      "hari": "Senin",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX048",
+          "gerakan": "Jalan Cepat / Jogging di Treadmill",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.0,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=EZ7OkjYGhdY"
+        },
+        {
+          "id": "EX027",
+          "gerakan": "Deadlift Konvensional",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "6-8 reps",
+          "istirahat_detik": 120,
+          "video_url": "https://www.youtube.com/watch?v=xNwpvDuZJ3k"
+        },
+        {
+          "id": "EX049",
+          "gerakan": "Sepeda Statis (Stationary Bike)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.8,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=UuOCJlwkeXA"
+        },
+        {
+          "id": "EX028",
+          "gerakan": "Kettlebell Swing",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 9.8,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=sSESeQAir2M"
+        },
+        {
+          "id": "EX034",
+          "gerakan": "Step-Up",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "10-12 reps/leg",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=elhu-WC1qk4"
+        },
+        {
+          "id": "EX003",
+          "gerakan": "Push-Up",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.8,
+          "set": 3,
+          "repetisi": "10-15 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=_YrJc-kTYA0"
+        },
+        {
+          "id": "EX007",
+          "gerakan": "Dayung Kabel Duduk (Seated Cable Row)",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=vwHG9Jfu4sw"
+        }
+      ]
+    },
+    {
+      "minggu": 4,
+      "hari": "Selasa",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX049",
+          "gerakan": "Sepeda Statis (Stationary Bike)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 6.8,
+          "set": 2,
+          "repetisi": "20 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=UuOCJlwkeXA"
+        },
+        {
+          "id": "EX028",
+          "gerakan": "Kettlebell Swing",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 9.8,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=sSESeQAir2M"
+        },
+        {
+          "id": "EX043",
+          "gerakan": "Lompat Bintang (Jumping Jacks)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.5,
+          "set": 3,
+          "repetisi": "45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=nGaXj3kkmrU"
+        },
+        {
+          "id": "EX030",
+          "gerakan": "Farmer's Walk",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "30-45 sec walk",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ"
+        },
+        {
+          "id": "EX013",
+          "gerakan": "Leg Press",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-15 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=6TufuaMvS-E"
+        },
+        {
+          "id": "EX002",
+          "gerakan": "Bench Press Dumbbell",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=mTaiQemkEpU"
+        },
+        {
+          "id": "EX009",
+          "gerakan": "Dumbbell Row Satu Lengan",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps/side",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=qN54-QNO1eQ"
+        }
+      ]
+    },
+    {
+      "minggu": 4,
+      "hari": "Kamis",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX043",
+          "gerakan": "Lompat Bintang (Jumping Jacks)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.5,
+          "set": 3,
+          "repetisi": "45 sec",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=nGaXj3kkmrU"
+        },
+        {
+          "id": "EX030",
+          "gerakan": "Farmer's Walk",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "30-45 sec walk",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=NH7Xv-7NQNQ"
+        },
+        {
+          "id": "EX047",
+          "gerakan": "Jalan di Tempat / Langkah Samping Ringan (Low-Impact Step Touch)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 4.8,
+          "set": 2,
+          "repetisi": "15 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=YMwqSd5eCAk"
+        },
+        {
+          "id": "EX029",
+          "gerakan": "Thruster",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UipBcISeiGU"
+        },
+        {
+          "id": "EX031",
+          "gerakan": "Calf Raise (Angkat Betis)",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 45,
+          "video_url": "https://www.youtube.com/watch?v=eMTy3qylqnE"
+        },
+        {
+          "id": "EX004",
+          "gerakan": "Incline Press Dumbbell",
+          "kelompok_otot": "Dada",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=5orOHJL2qS4"
+        },
+        {
+          "id": "EX008",
+          "gerakan": "Barbell Row Membungkuk",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 6.0,
+          "set": 4,
+          "repetisi": "8-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UL8ZcK64KxA"
+        }
+      ]
+    },
+    {
+      "minggu": 4,
+      "hari": "Jumat",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX047",
+          "gerakan": "Jalan di Tempat / Langkah Samping Ringan (Low-Impact Step Touch)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 4.8,
+          "set": 2,
+          "repetisi": "15 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=YMwqSd5eCAk"
+        },
+        {
+          "id": "EX029",
+          "gerakan": "Thruster",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=UipBcISeiGU"
+        },
+        {
+          "id": "EX046",
+          "gerakan": "Burpee",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 11.0,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 45,
+          "video_url": "https://www.youtube.com/watch?v=qLBImHhCXSw"
+        },
+        {
+          "id": "EX027",
+          "gerakan": "Deadlift Konvensional",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "6-8 reps",
+          "istirahat_detik": 120,
+          "video_url": "https://www.youtube.com/watch?v=xNwpvDuZJ3k"
+        },
+        {
+          "id": "EX033",
+          "gerakan": "Hip Thrust Barbel",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=W86oVlnLqY4"
+        },
+        {
+          "id": "EX001",
+          "gerakan": "Bench Press Barbel",
+          "kelompok_otot": "Dada",
+          "nilai_met": 6.0,
+          "set": 4,
+          "repetisi": "8-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=hWbUlkb5Ms4"
+        },
+        {
+          "id": "EX010",
+          "gerakan": "Pull-Up",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "6-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=l6-aIZTbAR0"
+        }
+      ]
+    },
+    {
+      "minggu": 4,
+      "hari": "Sabtu",
+      "fokus": "Kardio & Stamina (Lanjutan • Sedang)",
+      "daftar_gerakan": [
+        {
+          "id": "EX046",
+          "gerakan": "Burpee",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 11.0,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 45,
+          "video_url": "https://www.youtube.com/watch?v=qLBImHhCXSw"
+        },
+        {
+          "id": "EX027",
+          "gerakan": "Deadlift Konvensional",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "6-8 reps",
+          "istirahat_detik": 120,
+          "video_url": "https://www.youtube.com/watch?v=xNwpvDuZJ3k"
+        },
+        {
+          "id": "EX050",
+          "gerakan": "Mesin Dayung (Rowing Machine)",
+          "kelompok_otot": "Kardio",
+          "nilai_met": 7.3,
+          "set": 2,
+          "repetisi": "15 min continuous",
+          "istirahat_detik": 30,
+          "video_url": "https://www.youtube.com/watch?v=ZN0J6qKCIrI"
+        },
+        {
+          "id": "EX028",
+          "gerakan": "Kettlebell Swing",
+          "kelompok_otot": "Seluruh Tubuh",
+          "nilai_met": 9.8,
+          "set": 3,
+          "repetisi": "15-20 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=sSESeQAir2M"
+        },
+        {
+          "id": "EX011",
+          "gerakan": "Squat Barbel Belakang (Barbell Back Squat)",
+          "kelompok_otot": "Kaki",
+          "nilai_met": 5.0,
+          "set": 4,
+          "repetisi": "8-10 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=aOzrA4FgnM0"
+        },
+        {
+          "id": "EX005",
+          "gerakan": "Dip Dada (Chest Dip)",
+          "kelompok_otot": "Dada",
+          "nilai_met": 6.0,
+          "set": 3,
+          "repetisi": "8-12 reps",
+          "istirahat_detik": 90,
+          "video_url": "https://www.youtube.com/watch?v=yN6Q1UI_xkE"
+        },
+        {
+          "id": "EX006",
+          "gerakan": "Lat Pulldown",
+          "kelompok_otot": "Punggung",
+          "nilai_met": 3.5,
+          "set": 3,
+          "repetisi": "10-12 reps",
+          "istirahat_detik": 60,
+          "video_url": "https://www.youtube.com/watch?v=diBoTD4-uG8"
+        }
+      ]
+    }
+  ],
+  "todos_by_session": {
+    "Minggu 1 - Senin": [
+      {
+        "id": "todo_m1_Senin_0_EX050",
+        "task": "Mesin Dayung (Rowing Machine) (2 set x 15 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Senin_1_EX028",
+        "task": "Kettlebell Swing (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Senin_2_EX044",
+        "task": "Lari Angkat Lutut Tinggi (High Knees) (3 set x 30-45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Senin_3_EX030",
+        "task": "Farmer's Walk (3 set x 30-45 sec walk)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Senin_4_EX012",
+        "task": "Goblet Squat (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Senin_5_EX004",
+        "task": "Incline Press Dumbbell (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Senin_6_EX008",
+        "task": "Barbell Row Membungkuk (4 set x 8-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m1_Senin",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 1 - Selasa": [
+      {
+        "id": "todo_m1_Selasa_0_EX044",
+        "task": "Lari Angkat Lutut Tinggi (High Knees) (3 set x 30-45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Selasa_1_EX030",
+        "task": "Farmer's Walk (3 set x 30-45 sec walk)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Selasa_2_EX045",
+        "task": "Pendaki Gunung (Mountain Climbers) (3 set x 30-45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Selasa_3_EX029",
+        "task": "Thruster (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Selasa_4_EX015",
+        "task": "Lunge ke Depan (Forward Lunge) (3 set x 10-12 reps/leg)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Selasa_5_EX001",
+        "task": "Bench Press Barbel (4 set x 8-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Selasa_6_EX010",
+        "task": "Pull-Up (3 set x 6-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m1_Selasa",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 1 - Kamis": [
+      {
+        "id": "todo_m1_Kamis_0_EX045",
+        "task": "Pendaki Gunung (Mountain Climbers) (3 set x 30-45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Kamis_1_EX029",
+        "task": "Thruster (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Kamis_2_EX048",
+        "task": "Jalan Cepat / Jogging di Treadmill (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Kamis_3_EX027",
+        "task": "Deadlift Konvensional (4 set x 6-8 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Kamis_4_EX032",
+        "task": "Glute Bridge (3 set x 12-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Kamis_5_EX005",
+        "task": "Dip Dada (Chest Dip) (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Kamis_6_EX006",
+        "task": "Lat Pulldown (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m1_Kamis",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 1 - Jumat": [
+      {
+        "id": "todo_m1_Jumat_0_EX048",
+        "task": "Jalan Cepat / Jogging di Treadmill (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Jumat_1_EX027",
+        "task": "Deadlift Konvensional (4 set x 6-8 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Jumat_2_EX049",
+        "task": "Sepeda Statis (Stationary Bike) (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Jumat_3_EX028",
+        "task": "Kettlebell Swing (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Jumat_4_EX034",
+        "task": "Step-Up (3 set x 10-12 reps/leg)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Jumat_5_EX003",
+        "task": "Push-Up (3 set x 10-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Jumat_6_EX007",
+        "task": "Dayung Kabel Duduk (Seated Cable Row) (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m1_Jumat",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 1 - Sabtu": [
+      {
+        "id": "todo_m1_Sabtu_0_EX049",
+        "task": "Sepeda Statis (Stationary Bike) (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Sabtu_1_EX028",
+        "task": "Kettlebell Swing (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Sabtu_2_EX043",
+        "task": "Lompat Bintang (Jumping Jacks) (3 set x 45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Sabtu_3_EX030",
+        "task": "Farmer's Walk (3 set x 30-45 sec walk)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Sabtu_4_EX013",
+        "task": "Leg Press (3 set x 10-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Sabtu_5_EX002",
+        "task": "Bench Press Dumbbell (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m1_Sabtu_6_EX009",
+        "task": "Dumbbell Row Satu Lengan (3 set x 10-12 reps/side)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m1_Sabtu",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 2 - Senin": [
+      {
+        "id": "todo_m2_Senin_0_EX044",
+        "task": "Lari Angkat Lutut Tinggi (High Knees) (3 set x 30-45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Senin_1_EX030",
+        "task": "Farmer's Walk (3 set x 30-45 sec walk)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Senin_2_EX045",
+        "task": "Pendaki Gunung (Mountain Climbers) (3 set x 30-45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Senin_3_EX029",
+        "task": "Thruster (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Senin_4_EX015",
+        "task": "Lunge ke Depan (Forward Lunge) (3 set x 10-12 reps/leg)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Senin_5_EX001",
+        "task": "Bench Press Barbel (4 set x 8-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Senin_6_EX010",
+        "task": "Pull-Up (3 set x 6-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m2_Senin",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 2 - Selasa": [
+      {
+        "id": "todo_m2_Selasa_0_EX045",
+        "task": "Pendaki Gunung (Mountain Climbers) (3 set x 30-45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Selasa_1_EX029",
+        "task": "Thruster (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Selasa_2_EX048",
+        "task": "Jalan Cepat / Jogging di Treadmill (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Selasa_3_EX027",
+        "task": "Deadlift Konvensional (4 set x 6-8 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Selasa_4_EX032",
+        "task": "Glute Bridge (3 set x 12-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Selasa_5_EX005",
+        "task": "Dip Dada (Chest Dip) (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Selasa_6_EX006",
+        "task": "Lat Pulldown (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m2_Selasa",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 2 - Kamis": [
+      {
+        "id": "todo_m2_Kamis_0_EX048",
+        "task": "Jalan Cepat / Jogging di Treadmill (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Kamis_1_EX027",
+        "task": "Deadlift Konvensional (4 set x 6-8 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Kamis_2_EX049",
+        "task": "Sepeda Statis (Stationary Bike) (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Kamis_3_EX028",
+        "task": "Kettlebell Swing (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Kamis_4_EX034",
+        "task": "Step-Up (3 set x 10-12 reps/leg)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Kamis_5_EX003",
+        "task": "Push-Up (3 set x 10-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Kamis_6_EX007",
+        "task": "Dayung Kabel Duduk (Seated Cable Row) (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m2_Kamis",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 2 - Jumat": [
+      {
+        "id": "todo_m2_Jumat_0_EX049",
+        "task": "Sepeda Statis (Stationary Bike) (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Jumat_1_EX028",
+        "task": "Kettlebell Swing (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Jumat_2_EX043",
+        "task": "Lompat Bintang (Jumping Jacks) (3 set x 45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Jumat_3_EX030",
+        "task": "Farmer's Walk (3 set x 30-45 sec walk)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Jumat_4_EX013",
+        "task": "Leg Press (3 set x 10-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Jumat_5_EX002",
+        "task": "Bench Press Dumbbell (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Jumat_6_EX009",
+        "task": "Dumbbell Row Satu Lengan (3 set x 10-12 reps/side)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m2_Jumat",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 2 - Sabtu": [
+      {
+        "id": "todo_m2_Sabtu_0_EX043",
+        "task": "Lompat Bintang (Jumping Jacks) (3 set x 45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Sabtu_1_EX030",
+        "task": "Farmer's Walk (3 set x 30-45 sec walk)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Sabtu_2_EX047",
+        "task": "Jalan di Tempat / Langkah Samping Ringan (Low-Impact Step Touch) (2 set x 15 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Sabtu_3_EX029",
+        "task": "Thruster (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Sabtu_4_EX031",
+        "task": "Calf Raise (Angkat Betis) (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Sabtu_5_EX004",
+        "task": "Incline Press Dumbbell (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m2_Sabtu_6_EX008",
+        "task": "Barbell Row Membungkuk (4 set x 8-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m2_Sabtu",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 3 - Senin": [
+      {
+        "id": "todo_m3_Senin_0_EX045",
+        "task": "Pendaki Gunung (Mountain Climbers) (3 set x 30-45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Senin_1_EX029",
+        "task": "Thruster (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Senin_2_EX048",
+        "task": "Jalan Cepat / Jogging di Treadmill (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Senin_3_EX027",
+        "task": "Deadlift Konvensional (4 set x 6-8 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Senin_4_EX032",
+        "task": "Glute Bridge (3 set x 12-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Senin_5_EX005",
+        "task": "Dip Dada (Chest Dip) (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Senin_6_EX006",
+        "task": "Lat Pulldown (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m3_Senin",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 3 - Selasa": [
+      {
+        "id": "todo_m3_Selasa_0_EX048",
+        "task": "Jalan Cepat / Jogging di Treadmill (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Selasa_1_EX027",
+        "task": "Deadlift Konvensional (4 set x 6-8 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Selasa_2_EX049",
+        "task": "Sepeda Statis (Stationary Bike) (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Selasa_3_EX028",
+        "task": "Kettlebell Swing (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Selasa_4_EX034",
+        "task": "Step-Up (3 set x 10-12 reps/leg)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Selasa_5_EX003",
+        "task": "Push-Up (3 set x 10-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Selasa_6_EX007",
+        "task": "Dayung Kabel Duduk (Seated Cable Row) (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m3_Selasa",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 3 - Kamis": [
+      {
+        "id": "todo_m3_Kamis_0_EX049",
+        "task": "Sepeda Statis (Stationary Bike) (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Kamis_1_EX028",
+        "task": "Kettlebell Swing (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Kamis_2_EX043",
+        "task": "Lompat Bintang (Jumping Jacks) (3 set x 45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Kamis_3_EX030",
+        "task": "Farmer's Walk (3 set x 30-45 sec walk)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Kamis_4_EX013",
+        "task": "Leg Press (3 set x 10-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Kamis_5_EX002",
+        "task": "Bench Press Dumbbell (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Kamis_6_EX009",
+        "task": "Dumbbell Row Satu Lengan (3 set x 10-12 reps/side)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m3_Kamis",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 3 - Jumat": [
+      {
+        "id": "todo_m3_Jumat_0_EX043",
+        "task": "Lompat Bintang (Jumping Jacks) (3 set x 45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Jumat_1_EX030",
+        "task": "Farmer's Walk (3 set x 30-45 sec walk)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Jumat_2_EX047",
+        "task": "Jalan di Tempat / Langkah Samping Ringan (Low-Impact Step Touch) (2 set x 15 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Jumat_3_EX029",
+        "task": "Thruster (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Jumat_4_EX031",
+        "task": "Calf Raise (Angkat Betis) (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Jumat_5_EX004",
+        "task": "Incline Press Dumbbell (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Jumat_6_EX008",
+        "task": "Barbell Row Membungkuk (4 set x 8-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m3_Jumat",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 3 - Sabtu": [
+      {
+        "id": "todo_m3_Sabtu_0_EX047",
+        "task": "Jalan di Tempat / Langkah Samping Ringan (Low-Impact Step Touch) (2 set x 15 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Sabtu_1_EX029",
+        "task": "Thruster (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Sabtu_2_EX046",
+        "task": "Burpee (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Sabtu_3_EX027",
+        "task": "Deadlift Konvensional (4 set x 6-8 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Sabtu_4_EX033",
+        "task": "Hip Thrust Barbel (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Sabtu_5_EX001",
+        "task": "Bench Press Barbel (4 set x 8-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m3_Sabtu_6_EX010",
+        "task": "Pull-Up (3 set x 6-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m3_Sabtu",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 4 - Senin": [
+      {
+        "id": "todo_m4_Senin_0_EX048",
+        "task": "Jalan Cepat / Jogging di Treadmill (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Senin_1_EX027",
+        "task": "Deadlift Konvensional (4 set x 6-8 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Senin_2_EX049",
+        "task": "Sepeda Statis (Stationary Bike) (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Senin_3_EX028",
+        "task": "Kettlebell Swing (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Senin_4_EX034",
+        "task": "Step-Up (3 set x 10-12 reps/leg)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Senin_5_EX003",
+        "task": "Push-Up (3 set x 10-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Senin_6_EX007",
+        "task": "Dayung Kabel Duduk (Seated Cable Row) (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m4_Senin",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 4 - Selasa": [
+      {
+        "id": "todo_m4_Selasa_0_EX049",
+        "task": "Sepeda Statis (Stationary Bike) (2 set x 20 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Selasa_1_EX028",
+        "task": "Kettlebell Swing (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Selasa_2_EX043",
+        "task": "Lompat Bintang (Jumping Jacks) (3 set x 45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Selasa_3_EX030",
+        "task": "Farmer's Walk (3 set x 30-45 sec walk)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Selasa_4_EX013",
+        "task": "Leg Press (3 set x 10-15 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Selasa_5_EX002",
+        "task": "Bench Press Dumbbell (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Selasa_6_EX009",
+        "task": "Dumbbell Row Satu Lengan (3 set x 10-12 reps/side)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m4_Selasa",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 4 - Kamis": [
+      {
+        "id": "todo_m4_Kamis_0_EX043",
+        "task": "Lompat Bintang (Jumping Jacks) (3 set x 45 sec)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Kamis_1_EX030",
+        "task": "Farmer's Walk (3 set x 30-45 sec walk)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Kamis_2_EX047",
+        "task": "Jalan di Tempat / Langkah Samping Ringan (Low-Impact Step Touch) (2 set x 15 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Kamis_3_EX029",
+        "task": "Thruster (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Kamis_4_EX031",
+        "task": "Calf Raise (Angkat Betis) (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Kamis_5_EX004",
+        "task": "Incline Press Dumbbell (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Kamis_6_EX008",
+        "task": "Barbell Row Membungkuk (4 set x 8-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m4_Kamis",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 4 - Jumat": [
+      {
+        "id": "todo_m4_Jumat_0_EX047",
+        "task": "Jalan di Tempat / Langkah Samping Ringan (Low-Impact Step Touch) (2 set x 15 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Jumat_1_EX029",
+        "task": "Thruster (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Jumat_2_EX046",
+        "task": "Burpee (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Jumat_3_EX027",
+        "task": "Deadlift Konvensional (4 set x 6-8 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Jumat_4_EX033",
+        "task": "Hip Thrust Barbel (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Jumat_5_EX001",
+        "task": "Bench Press Barbel (4 set x 8-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Jumat_6_EX010",
+        "task": "Pull-Up (3 set x 6-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m4_Jumat",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ],
+    "Minggu 4 - Sabtu": [
+      {
+        "id": "todo_m4_Sabtu_0_EX046",
+        "task": "Burpee (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Sabtu_1_EX027",
+        "task": "Deadlift Konvensional (4 set x 6-8 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Sabtu_2_EX050",
+        "task": "Mesin Dayung (Rowing Machine) (2 set x 15 min continuous)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Sabtu_3_EX028",
+        "task": "Kettlebell Swing (3 set x 15-20 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Sabtu_4_EX011",
+        "task": "Squat Barbel Belakang (Barbell Back Squat) (4 set x 8-10 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Sabtu_5_EX005",
+        "task": "Dip Dada (Chest Dip) (3 set x 8-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_m4_Sabtu_6_EX006",
+        "task": "Lat Pulldown (3 set x 10-12 reps)",
+        "done": false
+      },
+      {
+        "id": "todo_nutrisi_m4_Sabtu",
+        "task": "Penuhi target protein harian & minum 2L air",
+        "done": false
+      }
+    ]
+  },
+  "progress_history": [],
+  "custom_foods": [],
+  "schema_version": 2
+}
