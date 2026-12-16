@@ -1,8 +1,11 @@
 import copy
+import math
 
 from src.engine import (
     HARI_URUT,
     INTENSITAS_MET_MAP,
+    MAX_DURASI_MINGGU,
+    PESAN_BATAS_DURASI,
     buat_jadwal_latihan_4_minggu,
     cari_makanan_fuzzy,
     hitung_bmi,
@@ -151,13 +154,27 @@ def tool_hitung_kalori_dan_makro(
     jk = str(profil.get("jenis_kelamin", "Pria"))
     aktivitas = str(tingkat_aktivitas) if tingkat_aktivitas else str(profil.get("tingkat_aktivitas", "sedang"))
     target_bb = _safe_float(target_bb_kg, profil.get("target_bb_kg", berat))
+    bmi_target_res = hitung_bmi(berat_kg=target_bb, tinggi_cm=tinggi)
+    if bmi_target_res["bmi"] < 18.5:
+        bb_min_aman = math.ceil(18.5 * ((tinggi / 100.0) ** 2) * 10.0) / 10.0
+        return {
+            "status": "ditolak",
+            "bmi_target": bmi_target_res["bmi"],
+            "berat_minimal_sehat_kg": bb_min_aman,
+            "pesan": (
+                f"Target berat badan {target_bb:.1f} kg menghasilkan BMI {bmi_target_res['bmi']:.1f} "
+                f"(< 18,5 / underweight). Batas target minimal yang sehat untuk tinggi {tinggi:.0f} cm "
+                f"adalah {bb_min_aman:.1f} kg (BMI >= 18,5)."
+            ),
+        }
+
     minggu = max(_safe_int(durasi_minggu, profil.get("estimasi_minggu") or 8), 1)
     kal_olahraga = max(_safe_float(kalori_olahraga_harian, 0.0), 0.0)
     if kal_olahraga == 0.0:
         met = INTENSITAS_MET_MAP.get(str(profil.get("intensitas", "Sedang")).title(), 5.5)
         durasi_s = _safe_int(profil.get("durasi_sesi_menit"), 45)
         frek = _safe_int(profil.get("frekuensi_mingguan"), 3)
-        kal_olahraga = (hitung_kalori_olahraga(met, berat, durasi_s) * frek) / 7.0
+        kal_olahraga = (hitung_kalori_olahraga(met, berat, durasi_s, net=True) * frek) / 7.0
 
     hasil_bmi = hitung_bmi(berat_kg=berat, tinggi_cm=tinggi)
     hasil_makro = hitung_bmr_tdee_makro(
@@ -169,6 +186,8 @@ def tool_hitung_kalori_dan_makro(
         target_bb_kg=target_bb,
         durasi_minggu=minggu,
         kalori_olahraga_harian=kal_olahraga,
+        tujuan_bb=str(profil.get("tujuan_bb", "turun")),
+        level=str(profil.get("level", "Pemula")),
     )
 
     gabungan = {**hasil_bmi, **hasil_makro}
@@ -269,9 +288,10 @@ def tool_buat_jadwal_dan_todo(
     frekuensi_mingguan: int | None = None,
     durasi_sesi_menit: int | None = None,
     intensitas: str | None = None,
+    durasi_minggu: float | None = None,
 ) -> dict:
-    """Menyusun usulan jadwal latihan siklus 4 minggu sesuai hari luang & fokus otot (menunggu konfirmasi)."""
-    _log_status("Menyusun usulan jadwal latihan siklus 4 minggu...")
+    """Menyusun usulan jadwal latihan penuh (maksimal 52 minggu) sesuai profil & fokus otot (menunggu konfirmasi)."""
+    _log_status("Menyusun usulan jadwal latihan...")
     profil = _ambil_profil_aman()
     lvl = str(level) if level else str(profil.get("level", "Pemula"))
     akt = str(profil.get("tingkat_aktivitas", "sedang"))
@@ -280,6 +300,7 @@ def tool_buat_jadwal_dan_todo(
     frek = max(1, min(7, _safe_int(frekuensi_mingguan, len(hari_l) if hari_l else profil.get("frekuensi_mingguan", 3))))
     durasi = max(20, min(120, _safe_int(durasi_sesi_menit, profil.get("durasi_sesi_menit", 45))))
     inten = str(intensitas) if intensitas else str(profil.get("intensitas", "Sedang"))
+    est_target = _safe_float(durasi_minggu, 4.0) if durasi_minggu is not None else profil.get("estimasi_minggu")
 
     hasil = buat_jadwal_latihan_4_minggu(
         level=lvl,
@@ -289,13 +310,27 @@ def tool_buat_jadwal_dan_todo(
         frekuensi_mingguan=frek,
         durasi_sesi_menit=durasi,
         intensitas=inten,
+        estimasi_minggu=est_target,
     )
+
+    if hasil.get("status") == "melebihi_batas":
+        _stage_pending_action(
+            action_type="set_schedule",
+            label="Terapkan Jadwal Latihan Baru",
+            detail=f"Usulan durasi {est_target} minggu melebihi batas maksimal {MAX_DURASI_MINGGU} minggu (1 tahun).",
+            payload={"blocked": True, "reason": PESAN_BATAS_DURASI, "durasi_minggu": est_target},
+        )
+        return {
+            "status": "melebihi_batas",
+            "pesan": PESAN_BATAS_DURASI,
+            "pesan_konfirmasi": "Rencana ini melebihi batas 52 minggu dan akan ditolak dengan notifikasi jika pengguna mencoba menerapkannya.",
+        }
 
     if hasil.get("status") == "sukses":
         jadwal_baru = hasil["jadwal"]
         _stage_pending_action(
             action_type="set_schedule",
-            label="Terapkan Jadwal Latihan 4 Minggu Baru",
+            label=f"Terapkan Jadwal Latihan ({hasil.get('durasi_label', 'Baru')})",
             detail=hasil.get("catatan_program", f"{len(jadwal_baru)} sesi tersusun."),
             payload={"jadwal": jadwal_baru},
         )
@@ -307,6 +342,7 @@ def tool_buat_jadwal_dan_todo(
         return {
             "status": "menunggu_konfirmasi",
             "jumlah_sesi": len(jadwal_baru),
+            "durasi_label": hasil.get("durasi_label", ""),
             "catatan_program": hasil.get("catatan_program", ""),
             "ringkasan_minggu_1": minggu_1,
             "pesan_konfirmasi": "Usulan jadwal latihan siap diterapkan setelah pengguna menekan tombol konfirmasi.",
@@ -327,7 +363,7 @@ def tool_sesuaikan_jadwal_halangan(
     if not jadwal:
         return {
             "status": "belum_ada_jadwal",
-            "pesan": "Belum ada jadwal latihan aktif. Susun jadwal 4 minggu terlebih dahulu.",
+            "pesan": "Belum ada jadwal latihan aktif. Susun jadwal terlebih dahulu.",
         }
 
     raw_mode = str(mode or "").strip().lower()
@@ -424,7 +460,11 @@ def terapkan_pending_ai_action() -> tuple[bool, list[str]]:
 
         elif atype == "set_schedule":
             jadwal_baru = payload.get("jadwal")
-            if isinstance(jadwal_baru, list):
+            max_minggu = max((int(s.get("minggu", 0)) for s in jadwal_baru), default=0) if isinstance(jadwal_baru, list) else 0
+            if bool(payload.get("blocked")) or not isinstance(jadwal_baru, list) or max_minggu > MAX_DURASI_MINGGU:
+                state["schedule_limit_dialog_msg"] = str(payload.get("reason") or PESAN_BATAS_DURASI)
+                ringkasan_hasil.append("Rencana jadwal ditolak karena melebihi batas 52 minggu.")
+            else:
                 state["workout_schedule_4w"] = copy.deepcopy(jadwal_baru)
                 todos_by_session = {
                     f"Minggu {s['minggu']} - {s['hari']}": _bangun_todo_sesi(s)
@@ -433,7 +473,7 @@ def terapkan_pending_ai_action() -> tuple[bool, list[str]]:
                 state["todos_by_session"] = todos_by_session
                 state["daily_todos"] = list(todos_by_session.values())[0] if todos_by_session else []
                 state["session_status_snapshots"] = {}
-                ringkasan_hasil.append(f"Jadwal latihan 4 minggu diterapkan ({len(jadwal_baru)} sesi).")
+                ringkasan_hasil.append(f"Jadwal latihan diterapkan ({len(jadwal_baru)} sesi).")
                 applied_any = True
 
         elif atype == "adjust_session":
@@ -480,7 +520,7 @@ FITPULSE_TOOLS = [
 
 TOOL_MAP = {fn.__name__: fn for fn in FITPULSE_TOOLS}
 
-# Skema JSON bersama untuk pemanggilan tool pada OpenAI, DeepSeek, dan Claude.
+# Skema JSON bersama untuk pemanggilan tool pada OpenAI dan Claude.
 TOOL_JSON_SCHEMAS = [
     {
         "name": "tool_hitung_kalori_dan_makro",
@@ -522,7 +562,7 @@ TOOL_JSON_SCHEMAS = [
     },
     {
         "name": "tool_buat_jadwal_dan_todo",
-        "description": "Menyusun usulan jadwal latihan siklus 4 minggu sesuai hari luang, pengalaman, aktivitas harian, dan fokus otot.",
+        "description": "Menyusun usulan jadwal latihan penuh (maksimal 52 minggu / 1 tahun) sesuai hari luang, pengalaman, aktivitas harian, dan fokus otot.",
         "parameters": {
             "type": "object",
             "properties": {
@@ -540,6 +580,10 @@ TOOL_JSON_SCHEMAS = [
                 "frekuensi_mingguan": {"type": "integer", "description": "Jumlah hari latihan per minggu (1-7)."},
                 "durasi_sesi_menit": {"type": "integer", "description": "Waktu per sesi dalam menit (20-120)."},
                 "intensitas": {"type": "string", "description": "Ringan, Sedang, atau Berat."},
+                "durasi_minggu": {
+                    "type": "number",
+                    "description": "Durasi program dalam minggu (opsional; default mengikuti estimasi profil, maksimal 52 minggu).",
+                },
             },
         },
     },

@@ -31,7 +31,7 @@ def buat_grafik_proyeksi_bb(projection_df: pd.DataFrame | None, target_bb: float
     )
 
     fig.update_layout(
-        title=dict(text="Proyeksi Berat Badan Mingguan", font=dict(size=14, color="#002258"), x=0, xanchor="left"),
+        title=dict(text="Proyeksi Berat Badan Mingguan (Estimasi Sederhana)", font=dict(size=14, color="#002258"), x=0, xanchor="left"),
         font=dict(color="#002258"),
         xaxis_title="Minggu Ke",
         yaxis_title="Berat Badan (kg)",

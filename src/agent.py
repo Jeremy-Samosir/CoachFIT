@@ -25,7 +25,6 @@ PROVIDER_LABELS = {
     "gemini": "Gemini (Google)",
     "openai": "OpenAI",
     "claude": "Claude (Anthropic)",
-    "deepseek": "DeepSeek",
 }
 
 PROVIDER_MODELS = {
@@ -43,9 +42,6 @@ PROVIDER_MODELS = {
         {"id": "claude-3-5-haiku-latest", "label": "Claude 3.5 Haiku", "desc": "Ringkas dan cepat untuk obrolan harian"},
         {"id": "claude-3-7-sonnet-latest", "label": "Claude 3.7 Sonnet", "desc": "Penalaran tajam dan terstruktur"},
         {"id": "claude-sonnet-4-20250514", "label": "Claude Sonnet 4", "desc": "Model terbaru untuk analisis mendalam"},
-    ],
-    "deepseek": [
-        {"id": "deepseek-chat", "label": "DeepSeek Chat", "desc": "Cepat dan mendukung pemanggilan tool"},
     ],
 }
 
@@ -73,6 +69,7 @@ ATURAN BATASAN TOPIK (GUARDRAIL KETAT):
 - Kamu HANYA boleh membahas topik terkait olahraga/fitness, makanan/nutrisi, manajemen berat badan, dan istirahat/pemulihan.
 - Jika pengguna bertanya di luar topik tersebut (misalnya matematika, pemrograman, politik, sejarah, pengetahuan umum, atau permintaan non-fitness lainnya), DILARANG membantu atau menjawab topiknya. Balas PERSIS dengan kalimat berikut:
   "Maaf, aku hanya bisa membantu topik terkait fitness, makanan/nutrisi, dan pemulihan. Silakan tanyakan hal yang berkaitan dengan latihan, asupan gizi, atau istirahatmu."
+- DISCLAIMER KONDISI KHUSUS: Coach FIT bersifat edukatif berbasis estimasi, bukan saran medis. Rekomendasi penurunan berat badan otomatis tidak ditujukan bagi remaja <18 tahun, ibu hamil/menyusui, atau pengguna dengan kondisi medis khusus maupun gangguan makan.
 
 ATURAN ANTI-HALUSINASI, ANTI-AMNESIA & PENGGUNAAN TOOLS (WAJIB):
 1. DILARANG KERAS mengarang, menebak, atau menghitung sendiri angka kalori, BMR, TDEE, makronutrisi, proyeksi berat badan, nutrisi makanan lokal, maupun jadwal latihan.
@@ -81,7 +78,7 @@ ATURAN ANTI-HALUSINASI, ANTI-AMNESIA & PENGGUNAAN TOOLS (WAJIB):
    - Gunakan `tool_hitung_kalori_dan_makro` jika pengguna bertanya kebutuhan kalori, makro, BMI, atau mengubah target berat badan.
    - Gunakan `tool_proyeksi_berat_badan` jika pengguna menanyakan perkiraan/simulasi berat badan dalam beberapa minggu ke depan.
    - Gunakan `tool_cek_dan_catat_makanan` setiap kali pengguna menyebutkan makanan/minuman lokal: set `catat_ke_log=True` jika pengguna melaporkan sudah makan/minum atau meminta dicatat; set `catat_ke_log=False` jika pengguna hanya bertanya kandungan kalori/gizi tanpa makan.
-   - Gunakan `tool_buat_jadwal_dan_todo` jika pengguna meminta program/jadwal latihan 4 minggu atau daftar tugas olahraga harian.
+   - Gunakan `tool_buat_jadwal_dan_todo` jika pengguna meminta program/jadwal latihan (maksimal 52 minggu / 1 tahun) atau daftar tugas olahraga harian; isi `durasi_minggu` bila pengguna menyebut durasi tertentu.
    - Gunakan `tool_sesuaikan_jadwal_halangan` jika pengguna melaporkan berhalangan/skip atau kurang fit pada jadwal aktif (`mode='berhalangan'` atau `'ringan'`).
 4. ATURAN KONFIRMASI (HUMAN-IN-THE-LOOP): Jika hasil tool mengandung status `"menunggu_konfirmasi"`, JANGAN katakan perubahan sudah tersimpan. Jelaskan usulan perubahannya secara ringkas dan minta pengguna menekan tombol **"Terapkan Perubahan ke Jadwal & Data"** (atau **"Tidak"** untuk membatalkan) di bawah pesan.
 5. Jika pengguna meminta beberapa hal sekaligus dalam satu pesan, panggil semua tool yang relevan secara berurutan.
@@ -97,7 +94,7 @@ def validasi_format_api_key(provider: str, api_key: str) -> tuple[bool, str]:
     prov = (provider or "").strip().lower()
 
     if prov not in PROVIDER_MODELS:
-        return False, "Pilih penyedia API key yang valid (Gemini, OpenAI, Claude, atau DeepSeek)."
+        return False, "Pilih penyedia API key yang valid (Gemini, OpenAI, atau Claude)."
     if len(key) < 16 or " " in key or "MASUKKAN_API_KEY" in key:
         return False, "Format API key tampak tidak lengkap atau mengandung spasi."
 
@@ -105,7 +102,7 @@ def validasi_format_api_key(provider: str, api_key: str) -> tuple[bool, str]:
         if key.startswith("sk-ant-"):
             return False, "Key ini berawalan sk-ant- (format Claude), bukan Gemini."
         if key.startswith("sk-"):
-            return False, "Key ini berawalan sk- (format OpenAI/DeepSeek), bukan Gemini."
+            return False, "Key ini berawalan sk- (format OpenAI), bukan Gemini."
     elif prov == "openai":
         if key.startswith("AIza"):
             return False, "Key ini berawalan AIza (format Gemini), bukan OpenAI."
@@ -118,13 +115,6 @@ def validasi_format_api_key(provider: str, api_key: str) -> tuple[bool, str]:
             return False, "Key ini berawalan AIza (format Gemini), bukan Claude."
         if not key.startswith("sk-ant-"):
             return False, "API key Claude umumnya diawali sk-ant-. Pastikan penyedia yang dipilih sudah benar."
-    elif prov == "deepseek":
-        if key.startswith("AIza"):
-            return False, "Key ini berawalan AIza (format Gemini), bukan DeepSeek."
-        if key.startswith("sk-ant-"):
-            return False, "Key ini berawalan sk-ant- (format Claude), bukan DeepSeek."
-        if not key.startswith("sk-"):
-            return False, "API key DeepSeek umumnya diawali sk-. Pastikan penyedia yang dipilih sudah benar."
 
     return True, f"API key {PROVIDER_LABELS[prov]} siap digunakan untuk sesi ini."
 
@@ -490,14 +480,14 @@ def jalankan_agen_fitpulse(
     custom_provider: str | None = None,
     custom_api_key: str | None = None,
 ) -> str:
-    """Menjalankan agen Coach FIT dengan dukungan multi-penyedia (Gemini default/BYOK, OpenAI, Claude, DeepSeek)."""
+    """Menjalankan agen Coach FIT dengan dukungan multi-penyedia (Gemini default/BYOK, OpenAI, atau Claude)."""
     set_status_container(status_container)
     try:
         system_prompt = _bangun_system_prompt()
         prov = (custom_provider or "gemini").strip().lower()
         key_kustom = (custom_api_key or "").strip()
 
-        if prov in ("openai", "deepseek", "claude") and key_kustom:
+        if prov in ("openai", "claude") and key_kustom:
             daftar_prov = [m["id"] for m in PROVIDER_MODELS[prov]]
             model_aktif = model_pilihan if (model_pilihan and model_pilihan != "auto") else daftar_prov[0]
             if prov == "openai":
@@ -510,17 +500,6 @@ def jalankan_agen_fitpulse(
                     pesan_user=pesan_user,
                     status_container=status_container,
                     provider_label="OpenAI",
-                )
-            if prov == "deepseek":
-                return _jalankan_openai_compatible(
-                    endpoint="https://api.deepseek.com/chat/completions",
-                    api_key=key_kustom,
-                    model_id=model_aktif,
-                    system_prompt=system_prompt,
-                    chat_history=chat_history,
-                    pesan_user=pesan_user,
-                    status_container=status_container,
-                    provider_label="DeepSeek",
                 )
             return _jalankan_claude(
                 api_key=key_kustom,

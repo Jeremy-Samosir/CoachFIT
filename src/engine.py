@@ -2,6 +2,7 @@ import copy
 from datetime import date, timedelta
 from functools import lru_cache
 import json
+import math
 import os
 import re
 import pandas as pd
@@ -12,6 +13,14 @@ MAKANAN_JSON_PATH = os.path.join(BASE_DIR, "data", "makanan.json")
 OLAHRAGA_JSON_PATH = os.path.join(BASE_DIR, "data", "olahraga.json")
 
 TUJUAN_BB_DELTA = {"turun": -400, "jaga": 0, "naik": 300}
+MAX_DURASI_MINGGU = 52
+MAX_DURASI_HARI = 364
+PESAN_BATAS_DURASI = (
+    "Mohon maaf, rencana latihan ini melampaui batas maksimal program kami (52 minggu / 1 tahun). "
+    "Untuk target jangka panjang seperti ini, kami menyarankan Anda berkonsultasi langsung dengan "
+    "personal trainer bersertifikat, dokter, atau ahli gizi agar mendapatkan pendampingan yang lebih aman dan akurat. "
+    "Sebagai alternatif, Anda dapat membagi target berat badan menjadi beberapa tahap yang lebih pendek (≤ 52 minggu)."
+)
 TUJUAN_BB_LABELS = {
     "turun": "Turun Berat Badan (-400 kkal/hari)",
     "jaga": "Jaga / Bentuk Badan (Seimbang)",
@@ -111,12 +120,11 @@ def sesi_gerakan_selesai(todos: list[dict] | None) -> bool:
     return bool(todo_latihan) and all(bool(t.get("done")) for t in todo_latihan)
 INTENSITAS_MET_MAP = {"Ringan": 3.5, "Sedang": 5.5, "Berat": 8.0}
 FAKTOR_AKTIVITAS_MAP = {
-    "sedenter": 1.2,
-    "sedentary": 1.2,
-    "ringan": 1.375,
-    "sedang": 1.55,
-    "berat": 1.725,
-    "sangat_berat": 1.9,
+    "sedenter": 1.20,
+    "sedentary": 1.20,
+    "ringan": 1.30,
+    "sedang": 1.40,
+    "berat": 1.55,
 }
 
 
@@ -173,6 +181,84 @@ def load_olahraga_list() -> list[dict]:
     return copy.deepcopy(_load_exercises_cached(OLAHRAGA_JSON_PATH, os.path.getmtime(OLAHRAGA_JSON_PATH)))
 
 
+def _fmt_id(val: float, decimals: int = 1) -> str:
+    teks = f"{float(val):.{decimals}f}"
+    if decimals > 0:
+        teks = teks.rstrip("0").rstrip(".")
+    return teks.replace(".", ",")
+
+
+def batas_kalori_minimum(jenis_kelamin: str) -> float:
+    """Mengembalikan batas bawah kalori referensi umum berbasis jenis kelamin (1.500 Pria / 1.200 Wanita)."""
+    jk = str(jenis_kelamin or "Pria").lower().strip()
+    if jk in ["pria", "laki-laki", "male", "l"]:
+        return 1500.0
+    return 1200.0
+
+
+_batas_kalori_minimum = batas_kalori_minimum
+
+
+def validasi_profil_input(
+    nama: str,
+    usia: int | float | None,
+    tinggi_cm: float | None,
+    berat_kg: float | None,
+    target_bb_kg: float | None,
+    durasi_sesi_menit: int | float | None = None,
+) -> list[str]:
+    """Memvalidasi batas antropometri dewasa (18–85 thn), durasi sesi, dan guardrail BMI target (>= 18,5)."""
+    errs: list[str] = []
+    if sum(1 for ch in str(nama or "").strip() if ch.isalpha()) < 2:
+        errs.append("Nama lengkap minimal 2 huruf.")
+
+    try:
+        usia_val = int(usia) if usia is not None else None
+    except (TypeError, ValueError):
+        usia_val = None
+    if usia_val is None or not (18 <= usia_val <= 85):
+        errs.append("Usia harus berada di antara 18–85 tahun (perhitungan diperuntukkan bagi pengguna dewasa).")
+
+    try:
+        tinggi_val = float(tinggi_cm) if tinggi_cm is not None else None
+    except (TypeError, ValueError):
+        tinggi_val = None
+    if tinggi_val is None or not (120.0 <= tinggi_val <= 230.0):
+        errs.append("Tinggi badan harus berada di antara 120–230 cm.")
+
+    try:
+        berat_val = float(berat_kg) if berat_kg is not None else None
+    except (TypeError, ValueError):
+        berat_val = None
+    if berat_val is None or not (30.0 <= berat_val <= 250.0):
+        errs.append("Berat badan harus berada di antara 30–250 kg.")
+
+    try:
+        target_val = float(target_bb_kg) if target_bb_kg is not None else None
+    except (TypeError, ValueError):
+        target_val = None
+    if target_val is None or not (30.0 <= target_val <= 250.0):
+        errs.append("Target berat badan harus berada di antara 30–250 kg.")
+
+    if durasi_sesi_menit is not None:
+        try:
+            durasi_val = int(durasi_sesi_menit)
+        except (TypeError, ValueError):
+            durasi_val = -1
+        if not (20 <= durasi_val <= 120):
+            errs.append("Waktu per sesi harus berada di antara 20–120 menit.")
+
+    if tinggi_val is not None and target_val is not None and 120.0 <= tinggi_val <= 230.0 and 30.0 <= target_val <= 250.0:
+        bmi_target = hitung_bmi(target_val, tinggi_val)["bmi"]
+        if bmi_target < 18.5:
+            bb_min_aman = math.ceil(18.5 * ((tinggi_val / 100.0) ** 2) * 10.0) / 10.0
+            errs.append(
+                f"Target berat badan ({_fmt_id(target_val)} kg) menghasilkan BMI {_fmt_id(bmi_target)} "
+                f"(< 18,5 / underweight). Pilih target minimal {_fmt_id(bb_min_aman)} kg agar tetap dalam rentang sehat."
+            )
+    return errs
+
+
 def hitung_bmi(berat_kg: float, tinggi_cm: float) -> dict:
     """Menghitung BMI, kategori status gizi, dan rekomendasi intensitas awal."""
     if berat_kg <= 0 or tinggi_cm <= 0:
@@ -192,7 +278,10 @@ def hitung_bmi(berat_kg: float, tinggi_cm: float) -> dict:
         rekomendasi = "Mulai dengan kardio berdampak rendah (low-impact) dan latihan beban dasar."
     else:
         kategori = "Obesitas"
-        rekomendasi = "Wajib mulai dari intensitas rendah (jalan cepat, latihan ramah sendi) untuk melindungi lutut."
+        rekomendasi = (
+            "Disarankan memulai secara bertahap dengan latihan ramah sendi (low-impact) sesuai kenyamanan tubuh, "
+            "serta berkonsultasi dengan tenaga kesehatan bila memiliki keluhan sendi atau kondisi medis."
+        )
 
     return {
         "bmi": bmi,
@@ -201,27 +290,69 @@ def hitung_bmi(berat_kg: float, tinggi_cm: float) -> dict:
     }
 
 
-def hitung_pembagian_makro(berat_kg: float, target_kalori: float) -> tuple[float, float, float]:
-    """Menghitung gram Protein, Karbohidrat, dan Lemak agar tidak pernah negatif atau melebihi target kalori."""
+def hitung_pembagian_makro(
+    berat_kg: float,
+    target_kalori: float,
+    tujuan_bb: str = "turun",
+    tingkat_aktivitas: str = "sedang",
+    level: str = "Pemula",
+    tinggi_cm: float | None = None,
+) -> tuple[float, float, float]:
+    """Menghitung gram Protein, Karbohidrat, dan Lemak selaras AMDR (National Academies) & ISSN."""
     kal = max(float(target_kalori), 1200.0)
-    # Batasi protein maksimal 45% kalori agar pengguna berberat badan tinggi tidak overflow di target rendah.
-    protein_g = round(min(max(float(berat_kg), 30.0) * 1.8, (kal * 0.45) / 4.0), 1)
-    lemak_g = round((0.25 * kal) / 9.0, 1)
-    sisa_kalori_karbo = kal - (protein_g * 4.0) - (lemak_g * 9.0)
+    bb = max(float(berat_kg), 30.0)
 
-    if sisa_kalori_karbo < 200.0:
-        karbo_g = 50.0
-        sisa_kalori_lemak = max(kal - (protein_g * 4.0) - (karbo_g * 4.0), 180.0)
-        lemak_g = round(sisa_kalori_lemak / 9.0, 1)
+    # Pengaman BMI >= 30: pakai berat referensi BMI = 25 agar target protein tidak membengkak.
+    bb_ref = bb
+    if tinggi_cm is not None and float(tinggi_cm) > 0:
+        tb_m = float(tinggi_cm) / 100.0
+        if round(bb / (tb_m ** 2), 1) >= 30.0:
+            bb_ref = 25.0 * (tb_m ** 2)
+
+    tujuan = str(tujuan_bb or "turun").lower().strip()
+    akt = str(tingkat_aktivitas or "sedang").lower().strip()
+    lvl = str(level or "Pemula").strip().title()
+
+    if tujuan == "jaga" and akt in ("sedenter", "sedentary", "ringan") and lvl == "Pemula":
+        faktor_p = 1.2
+    elif lvl in ("Menengah", "Lanjutan") and (akt in ("sedang", "berat") or tujuan == "naik"):
+        faktor_p = 1.8
     else:
-        karbo_g = round(sisa_kalori_karbo / 4.0, 1)
+        faktor_p = 1.6
+
+    min_p = math.ceil(((0.10 * kal) / 4.0) * 10.0) / 10.0
+    max_p = math.floor(((0.35 * kal) / 4.0) * 10.0) / 10.0
+    protein_g = round(max(min_p, min(bb_ref * faktor_p, max_p)), 1)
+
+    min_l = math.ceil(((0.20 * kal) / 9.0) * 10.0) / 10.0
+    max_l = math.floor(((0.35 * kal) / 9.0) * 10.0) / 10.0
+    p_pct = (protein_g * 4.0) / kal
+    lemak_pct = 0.25 if (p_pct + 0.25) <= 0.55 else max(0.20, 0.55 - p_pct)
+    lemak_g = round(max(min_l, min((lemak_pct * kal) / 9.0, max_l)), 1)
+
+    # Jika pembulatan ke atas min_l membuat karbohidrat sedikit di bawah 45%, geser protein 0.1 g selama masih >= min_p.
+    if (protein_g * 4.0) + (lemak_g * 9.0) > (0.55 * kal) + 1e-6 and protein_g - 0.1 >= min_p:
+        protein_g = round(protein_g - 0.1, 1)
+
+    sisa_kalori_karbo = max(kal - (protein_g * 4.0) - (lemak_g * 9.0), 0.0)
+    karbo_g = round(sisa_kalori_karbo / 4.0, 1)
 
     return max(protein_g, 0.0), max(karbo_g, 0.0), max(lemak_g, 0.0)
 
 
-def hitung_kalori_olahraga(nilai_met: float, berat_kg: float, durasi_menit: float) -> float:
-    """Menghitung kalori terbakar berdasarkan rumus MET."""
-    return round(max(float(nilai_met), 0.0) * max(float(berat_kg), 0.0) * (max(float(durasi_menit), 0.0) / 60.0), 1)
+def hitung_kalori_olahraga(
+    nilai_met: float,
+    berat_kg: float,
+    durasi_menit: float,
+    net: bool = False,
+) -> float:
+    """Menghitung estimasi energi aktivitas (ACSM MET): Gross (net=False) atau Net (net=True)."""
+    raw_met = float(nilai_met)
+    met = max(raw_met, 1.0) if raw_met > 0 else 0.0
+    bb = max(float(berat_kg), 0.0)
+    menit = max(float(durasi_menit), 0.0)
+    met_efektif = max(met - 1.0, 0.0) if net else met
+    return round(met_efektif * 3.5 * (bb / 200.0) * menit, 1)
 
 
 def _hitung_bmr(berat_kg: float, tinggi_cm: float, usia: int, jenis_kelamin: str) -> float:
@@ -240,14 +371,16 @@ def hitung_bmr_tdee_makro(
     target_bb_kg: float,
     durasi_minggu: int = 4,
     kalori_olahraga_harian: float = 0.0,
+    tujuan_bb: str = "turun",
+    level: str = "Pemula",
 ) -> dict:
-    """Menghitung BMR (Mifflin-St Jeor), TDEE, makro anti-negatif, serta guardrail defisit >1.000 kkal."""
+    """Menghitung BMR (Mifflin-St Jeor), TDEE (NEAT + Net MET), makro AMDR, serta guardrail defisit & floor gender."""
     berat_kg = max(float(berat_kg), 30.0)
     tinggi_cm = max(float(tinggi_cm), 100.0)
-    usia = max(int(usia), 15)
+    usia = max(int(usia), 18)
 
     bmr = _hitung_bmr(berat_kg, tinggi_cm, usia, jenis_kelamin)
-    pengali = FAKTOR_AKTIVITAS_MAP.get(str(tingkat_aktivitas or "sedang").lower().strip(), 1.375)
+    pengali = FAKTOR_AKTIVITAS_MAP.get(str(tingkat_aktivitas or "sedang").lower().strip(), 1.40)
     tdee = (bmr * pengali) + max(float(kalori_olahraga_harian), 0.0)
 
     selisih_bb = float(target_bb_kg) - berat_kg
@@ -259,7 +392,7 @@ def hitung_bmr_tdee_makro(
         nilai_fmt = f"{abs(round(perubahan_kalori_harian)):,}".replace(",", ".")
         peringatan.append(
             f"Defisit kalori mencapai {nilai_fmt} kkal/hari "
-            "(melebihi batas aman 1.000 kkal/hari). Defisit ditahan maksimal pada 1.000 kkal/hari."
+            "(melebihi batas referensi 1.000 kkal/hari). Defisit ditahan maksimal pada 1.000 kkal/hari."
         )
         perubahan_kalori_harian = -1000.0
     elif selisih_bb > 0 and perubahan_kalori_harian > 1000:
@@ -270,12 +403,23 @@ def hitung_bmr_tdee_makro(
         )
         perubahan_kalori_harian = 750.0
 
-    target_kalori = max(tdee + perubahan_kalori_harian, 1200.0)
-    if (tdee + perubahan_kalori_harian) < 1200.0:
-        peringatan.append("Target kalori disesuaikan ke batas aman minimum 1.200 kkal/hari.")
-    target_kalori = max(int(round(target_kalori / 10.0) * 10), 1200)
+    min_kal = batas_kalori_minimum(jenis_kelamin)
+    target_raw = tdee + perubahan_kalori_harian
+    if target_raw < min_kal:
+        peringatan.append(
+            "Target kalori disesuaikan ke batas minimum referensi umum "
+            "(1.200 kkal Wanita / 1.500 kkal Pria). Kebutuhan aman tetap bersifat individual."
+        )
+    target_kalori = max(int(round(max(target_raw, min_kal) / 10.0) * 10), int(min_kal))
 
-    protein_g, karbo_g, lemak_g = hitung_pembagian_makro(berat_kg, target_kalori)
+    protein_g, karbo_g, lemak_g = hitung_pembagian_makro(
+        berat_kg,
+        target_kalori,
+        tujuan_bb=tujuan_bb,
+        tingkat_aktivitas=tingkat_aktivitas,
+        level=level,
+        tinggi_cm=tinggi_cm,
+    )
 
     return {
         "bmr_kkal": round(bmr),
@@ -290,13 +434,14 @@ def hitung_bmr_tdee_makro(
 
 
 def hitung_rencana_profil(profil: dict) -> dict:
-    """Menghitung BMI, TDEE, target kalori/makro berbasis tujuan (-400/0/+300), dan estimasi minggu otomatis."""
+    """Menghitung BMI, TDEE (NEAT + Net MET), target kalori/makro AMDR, dan estimasi minggu otomatis."""
     berat_kg = max(float(profil.get("berat_kg") or 65.0), 30.0)
     tinggi_cm = max(float(profil.get("tinggi_cm") or 168.0), 100.0)
-    usia = max(int(profil.get("usia") or 25), 15)
+    usia = max(int(profil.get("usia") or 25), 18)
     jenis_kelamin = str(profil.get("jenis_kelamin") or "Pria")
     tingkat_aktivitas = str(profil.get("tingkat_aktivitas") or "sedang")
     tujuan_bb = str(profil.get("tujuan_bb") or "turun").lower().strip()
+    level = str(profil.get("level") or "Pemula")
 
     target_bb_kg = berat_kg if tujuan_bb == "jaga" else max(float(profil.get("target_bb_kg") or berat_kg), 30.0)
     frekuensi = max(1, min(7, int(profil.get("frekuensi_mingguan") or 3)))
@@ -304,20 +449,31 @@ def hitung_rencana_profil(profil: dict) -> dict:
     intensitas = str(profil.get("intensitas") or "Sedang").title()
     met_sesi = INTENSITAS_MET_MAP.get(intensitas, 5.5)
 
-    kal_olahraga_harian = (hitung_kalori_olahraga(met_sesi, berat_kg, durasi_sesi) * frekuensi) / 7.0
+    kal_olahraga_harian = (hitung_kalori_olahraga(met_sesi, berat_kg, durasi_sesi, net=True) * frekuensi) / 7.0
     bmi_res = hitung_bmi(berat_kg, tinggi_cm)
     bmr = _hitung_bmr(berat_kg, tinggi_cm, usia, jenis_kelamin)
-    pengali = FAKTOR_AKTIVITAS_MAP.get(tingkat_aktivitas.lower().strip(), 1.375)
+    pengali = FAKTOR_AKTIVITAS_MAP.get(tingkat_aktivitas.lower().strip(), 1.40)
     tdee = (bmr * pengali) + kal_olahraga_harian
 
     delta = TUJUAN_BB_DELTA.get(tujuan_bb, 0)
     peringatan: list[str] = []
+    min_kal = batas_kalori_minimum(jenis_kelamin)
     target_raw = tdee + delta
-    if target_raw < 1200.0:
-        peringatan.append("Target kalori disesuaikan ke batas aman minimum 1.200 kkal/hari.")
-    target_kalori = max(int(round(max(target_raw, 1200.0) / 10.0) * 10), 1200)
+    if target_raw < min_kal:
+        peringatan.append(
+            "Target kalori disesuaikan ke batas minimum referensi umum "
+            "(1.200 kkal Wanita / 1.500 kkal Pria). Kebutuhan aman tetap bersifat individual."
+        )
+    target_kalori = max(int(round(max(target_raw, min_kal) / 10.0) * 10), int(min_kal))
 
-    protein_g, karbo_g, lemak_g = hitung_pembagian_makro(berat_kg, target_kalori)
+    protein_g, karbo_g, lemak_g = hitung_pembagian_makro(
+        berat_kg,
+        target_kalori,
+        tujuan_bb=tujuan_bb,
+        tingkat_aktivitas=tingkat_aktivitas,
+        level=level,
+        tinggi_cm=tinggi_cm,
+    )
     selisih_aktual = round(target_kalori - tdee)
 
     if tujuan_bb == "jaga" or abs(target_bb_kg - berat_kg) < 0.1:
@@ -602,6 +758,49 @@ def _jumlah_gerakan_dari_durasi(durasi_menit: int) -> int:
     return 7
 
 
+def hitung_durasi_jadwal(estimasi_minggu: float | None) -> dict:
+    """Mengonversi estimasi minggu menjadi rincian minggu penuh + sisa hari dengan batas maksimal 52 minggu (364 hari)."""
+    if estimasi_minggu is None:
+        return {
+            "total_hari": 30,
+            "minggu_penuh": 4,
+            "sisa_hari": 2,
+            "total_minggu_tampil": 5,
+            "melebihi_batas": False,
+            "label": "4 minggu + 2 hari (Maintenance)",
+        }
+
+    est = float(estimasi_minggu)
+    if est > MAX_DURASI_MINGGU:
+        return {
+            "total_hari": math.ceil(round(est * 7.0, 6)),
+            "minggu_penuh": int(est),
+            "sisa_hari": 0,
+            "total_minggu_tampil": math.ceil(est),
+            "melebihi_batas": True,
+            "label": f"{est:.1f} minggu",
+        }
+
+    est = max(est, 1.0 / 7.0)
+    minggu_penuh = int(est)
+    sisa_hari = math.ceil(round((est - minggu_penuh) * 7.0, 6))
+    if sisa_hari >= 7:
+        minggu_penuh += 1
+        sisa_hari = 0
+    total_hari = minggu_penuh * 7 + sisa_hari
+    melebihi_batas = total_hari > MAX_DURASI_HARI
+    total_minggu_tampil = minggu_penuh + (1 if sisa_hari > 0 else 0)
+    label = f"{minggu_penuh} minggu + {sisa_hari} hari" if sisa_hari > 0 else f"{minggu_penuh} minggu"
+    return {
+        "total_hari": total_hari,
+        "minggu_penuh": minggu_penuh,
+        "sisa_hari": sisa_hari,
+        "total_minggu_tampil": total_minggu_tampil,
+        "melebihi_batas": melebihi_batas,
+        "label": label,
+    }
+
+
 def buat_jadwal_latihan_4_minggu(
     level: str = "Pemula",
     tingkat_aktivitas: str = "sedang",
@@ -610,8 +809,17 @@ def buat_jadwal_latihan_4_minggu(
     frekuensi_mingguan: int = 3,
     durasi_sesi_menit: int = 45,
     intensitas: str = "Sedang",
+    estimasi_minggu: float | None = None,
 ) -> dict:
-    """Menyusun jadwal siklus 4 minggu aktif dari olahraga.json sesuai hari luang, pengalaman, aktivitas harian, dan fokus otot."""
+    """Menyusun jadwal latihan penuh (hingga 52 minggu) dari olahraga.json sesuai profil dan fokus otot."""
+    dur = hitung_durasi_jadwal(estimasi_minggu)
+    if dur["melebihi_batas"]:
+        return {
+            "status": "melebihi_batas",
+            "pesan": PESAN_BATAS_DURASI,
+            "estimasi_minggu": estimasi_minggu,
+        }
+
     semua_gerakan = load_olahraga_list()
     if not semua_gerakan:
         return {"status": "error", "pesan": "File data/olahraga.json belum terisi data."}
@@ -653,11 +861,15 @@ def buat_jadwal_latihan_4_minggu(
     fokus_label = " + ".join(fokus_list)
     jadwal_4_minggu: list[dict] = []
 
-    for minggu in range(1, 5):
+    for minggu in range(1, dur["total_minggu_tampil"] + 1):
         # Progresi volume ringan di Minggu 3 untuk level Menengah/Lanjutan yang cukup aktif.
         progresi_m3 = 1 if (minggu == 3 and param["level"] in ("Menengah", "Lanjutan") and param["aktivitas"] in ("sedang", "berat")) else 0
+        if dur["sisa_hari"] > 0 and minggu == dur["total_minggu_tampil"]:
+            hari_minggu_ini = [h for h in hari_latihan if HARI_INDEX_MAP.get(h, 0) < dur["sisa_hari"]]
+        else:
+            hari_minggu_ini = hari_latihan
 
-        for idx_hari, hari in enumerate(hari_latihan):
+        for idx_hari, hari in enumerate(hari_minggu_ini):
             terpilih: list[dict] = []
             seen_ids: set[str] = set()
 
@@ -711,8 +923,10 @@ def buat_jadwal_latihan_4_minggu(
 
     return {
         "status": "sukses",
+        "durasi_label": dur["label"],
+        "total_minggu": dur["total_minggu_tampil"],
         "catatan_program": (
-            f"Siklus 4 minggu aktif disusun untuk {len(hari_latihan)} hari/minggu "
+            f"Jadwal {dur['label']} disusun untuk {len(hari_latihan)} hari/minggu "
             f"({', '.join(hari_latihan)}), fokus {fokus_label}, level {param['level']}."
         ),
         "jadwal": jadwal_4_minggu,
@@ -841,7 +1055,7 @@ def buat_evaluasi_harian_analitis(
     if not sesi_aktif:
         analisis_latihan = (
             "Belum ada sesi latihan aktif hari ini. Susun jadwal latihan 4 minggu terlebih dahulu "
-            "agar gerakan dan kalori terbakar dapat dipantau."
+            "agar gerakan dan estimasi energi aktivitas dapat dipantau."
         )
     else:
         daftar_gerakan = sesi_aktif.get("daftar_gerakan") or []

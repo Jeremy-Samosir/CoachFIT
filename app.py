@@ -2,6 +2,7 @@ import base64
 import copy
 from datetime import date
 import html
+import math
 import os
 import pandas as pd
 import streamlit as st
@@ -23,13 +24,17 @@ from src.engine import (
     FOKUS_OTOT_OPTIONS,
     HARI_URUT,
     INTENSITAS_MET_MAP,
+    MAX_DURASI_MINGGU,
+    PESAN_BATAS_DURASI,
     TUJUAN_BB_LABELS,
+    batas_kalori_minimum,
     buat_evaluasi_harian_analitis,
     buat_jadwal_latihan_4_minggu,
     ekspor_progres_json,
     format_tanggal_id,
     hitung_bmi,
     hitung_bmr_tdee_makro,
+    hitung_durasi_jadwal,
     hitung_evaluasi_total,
     hitung_kalori_olahraga,
     hitung_nutrisi_per_ukuran,
@@ -44,6 +49,7 @@ from src.engine import (
     sesuaikan_jadwal_halangan,
     simulasi_proyeksi_bb,
     validasi_impor_progres,
+    validasi_profil_input,
 )
 from src.tools import (
     batalkan_pending_ai_action,
@@ -519,7 +525,6 @@ BYOK_PROVIDER_OPTIONS = {
     "Gemini (Google AI Studio)": "gemini",
     "OpenAI": "openai",
     "Claude (Anthropic)": "claude",
-    "DeepSeek": "deepseek",
 }
 BYOK_PROVIDER_REVERSE = {v: k for k, v in BYOK_PROVIDER_OPTIONS.items()}
 
@@ -678,7 +683,7 @@ def _buat_ringkasan_markdown() -> str:
                 f"{fmt_int(item['kalori_kkal'])} kkal, {fmt_dec(item['protein_g'])} g protein"
             )
 
-    lines.extend(["", "## Jadwal Latihan Siklus 4 Minggu Aktif"])
+    lines.extend(["", "## Jadwal Latihan Aktif"])
     if not jadwal:
         lines.append("- Belum ada jadwal latihan tersusun.")
     else:
@@ -1011,6 +1016,13 @@ def _cari_sesi_aktif_index(jadwal: list[dict]) -> int:
     return 0
 
 
+@st.dialog("Rencana Latihan Melebihi Batas")
+def _tampilkan_dialog_batas_durasi(pesan: str) -> None:
+    st.warning(pesan)
+    if st.button("Mengerti", type="primary", width="stretch", key="btn_close_limit_dialog"):
+        st.rerun()
+
+
 def _susun_jadwal_ke_state() -> tuple[bool, str]:
     prof_cur = _profil_aman()
     res_j = buat_jadwal_latihan_4_minggu(
@@ -1021,14 +1033,21 @@ def _susun_jadwal_ke_state() -> tuple[bool, str]:
         frekuensi_mingguan=prof_cur["frekuensi_mingguan"],
         durasi_sesi_menit=prof_cur["durasi_sesi_menit"],
         intensitas=prof_cur["intensitas"],
+        estimasi_minggu=prof_cur.get("estimasi_minggu"),
     )
+    if res_j.get("status") == "melebihi_batas":
+        st.session_state["workout_schedule_4w"] = None
+        st.session_state["todos_by_session"] = {}
+        st.session_state["daily_todos"] = []
+        st.session_state["session_status_snapshots"] = {}
+        return False, res_j.get("pesan", PESAN_BATAS_DURASI)
     if res_j.get("status") == "sukses":
         st.session_state["workout_schedule_4w"] = res_j["jadwal"]
         todos_map = {_session_key(s): _muat_todo_dari_sesi(s) for s in res_j["jadwal"]}
         st.session_state["todos_by_session"] = todos_map
         st.session_state["daily_todos"] = list(todos_map.values())[0] if todos_map else []
         st.session_state["session_status_snapshots"] = {}
-        return True, res_j.get("catatan_program", "Jadwal siklus 4 minggu aktif berhasil disusun.")
+        return True, res_j.get("catatan_program", "Jadwal latihan berhasil disusun.")
     return False, res_j.get("pesan", "Gagal menyusun jadwal latihan.")
 
 
@@ -1114,29 +1133,15 @@ def _validasi_profil_input(
     target_bb_kg: float | None,
     durasi_sesi_menit: int | float | None = None,
 ) -> list[str]:
-    """Memvalidasi batas antropometri, durasi sesi, dan guardrail BMI target (>= 18,5)."""
-    errs: list[str] = []
-    if sum(1 for ch in str(nama or "").strip() if ch.isalpha()) < 2:
-        errs.append("Nama lengkap minimal 2 huruf.")
-    if usia is None or not (15 <= int(usia) <= 85):
-        errs.append("Usia harus berada di antara 15–85 tahun.")
-    if tinggi_cm is None or not (120.0 <= float(tinggi_cm) <= 230.0):
-        errs.append("Tinggi badan harus berada di antara 120–230 cm.")
-    if berat_kg is None or not (30.0 <= float(berat_kg) <= 250.0):
-        errs.append("Berat badan harus berada di antara 30–250 kg.")
-    if target_bb_kg is None or not (30.0 <= float(target_bb_kg) <= 250.0):
-        errs.append("Target berat badan harus berada di antara 30–250 kg.")
-    if durasi_sesi_menit is not None and not (20 <= int(durasi_sesi_menit) <= 120):
-        errs.append("Waktu per sesi harus berada di antara 20–120 menit.")
-    if tinggi_cm and target_bb_kg and float(tinggi_cm) >= 120.0 and float(target_bb_kg) >= 30.0:
-        bmi_target = hitung_bmi(float(target_bb_kg), float(tinggi_cm))["bmi"]
-        if bmi_target < 18.5:
-            bb_min_aman = round(18.5 * ((float(tinggi_cm) / 100.0) ** 2), 1)
-            errs.append(
-                f"Target berat badan ({fmt_dec(target_bb_kg)} kg) menghasilkan BMI {fmt_dec(bmi_target)} "
-                f"(< 18,5 / underweight). Pilih target minimal {fmt_dec(bb_min_aman)} kg."
-            )
-    return errs
+    """Memvalidasi batas antropometri dewasa (18–85 thn), durasi sesi, dan guardrail BMI target (>= 18,5)."""
+    return validasi_profil_input(
+        nama=nama,
+        usia=usia,
+        tinggi_cm=tinggi_cm,
+        berat_kg=berat_kg,
+        target_bb_kg=target_bb_kg,
+        durasi_sesi_menit=durasi_sesi_menit,
+    )
 
 
 def _render_empty_profile_state(menu_nama: str, key_prefix: str) -> None:
@@ -1430,11 +1435,11 @@ def render_onboarding_wizard() -> None:
             c1, c2 = st.columns(2)
             usia_in = c1.number_input(
                 "Usia (Tahun)",
-                min_value=15,
+                min_value=18,
                 max_value=85,
                 value=draft.get("usia"),
                 step=1,
-                placeholder="15 - 85",
+                placeholder="18 - 85",
                 key="ob_usia",
             )
             tinggi_in = c2.number_input(
@@ -1446,6 +1451,7 @@ def render_onboarding_wizard() -> None:
                 placeholder="120 - 230",
                 key="ob_tinggi",
             )
+            st.caption("Perhitungan BMI, BMR, dan target kalori diperuntukkan bagi pengguna dewasa (18+ tahun).")
 
             c3, c4 = st.columns(2)
             berat_in = c3.number_input(
@@ -1683,9 +1689,9 @@ def render_onboarding_wizard() -> None:
                       <p class="fit-cell-sub">Protein {fmt_dec(rencana_preview['protein_g'])} g | Karbo {fmt_dec(rencana_preview['karbo_g'])} g | Lemak {fmt_dec(rencana_preview['lemak_g'])} g</p>
                     </div>
                     <div class="fit-cell">
-                      <p class="fit-cell-label">Estimasi Tercapai</p>
+                      <p class="fit-cell-label">Estimasi Tercapai (Estimasi Sederhana)</p>
                       <p class="fit-cell-val">{html.escape(rencana_preview['estimasi_label'])}</p>
-                      <p class="fit-cell-sub">Dihitung otomatis dari tujuan &amp; komposisi tubuh Anda</p>
+                      <p class="fit-cell-sub">Pendekatan linear sederhana (7.700 kkal/kg)</p>
                     </div>
                     <div class="fit-cell">
                       <p class="fit-cell-label">Status BMI Awal</p>
@@ -1758,11 +1764,14 @@ def render_onboarding_wizard() -> None:
                     "berat_kg": profil_final["berat_kg"],
                 }
                 _sync_simulator_from_profile(profil_final, rencana_preview)
-                _susun_jadwal_ke_state()
+                ok_j, _ = _susun_jadwal_ke_state()
                 st.session_state["onboarding_completed"] = True
                 st.session_state["prof_edit_ver"] = st.session_state.get("prof_edit_ver", 0) + 1
                 st.session_state["active_nav_page"] = "Profil"
-                st.toast("Profil tersimpan! Rencana pribadi & jadwal 4 minggu berhasil disusun.")
+                if ok_j:
+                    st.toast("Profil tersimpan! Rencana pribadi & jadwal latihan berhasil disusun.")
+                else:
+                    st.toast("Profil tersimpan! Estimasi melebihi 52 minggu sehingga jadwal tidak dibuat.")
                 st.rerun()
 
     with st.expander("Sudah punya file cadangan? Muat Data Progres (.json)", expanded=False):
@@ -1845,6 +1854,9 @@ halaman_aktif = st.session_state["active_nav_page"]
 
 # Menu 1: Coach AI (Beranda Langsung)
 if halaman_aktif == "Coach AI":
+    msg_limit = st.session_state.pop("schedule_limit_dialog_msg", None)
+    if msg_limit:
+        _tampilkan_dialog_batas_durasi(msg_limit)
     prompt_terpilih = None
     pending_action = st.session_state.get("pending_ai_action")
     total_msgs = len(st.session_state["chat_history"])
@@ -2046,15 +2058,19 @@ elif halaman_aktif == "Rencana":
             with st.container(border=True):
                 st.markdown("**Checklist Sesi Aktif**")
                 jadwal = st.session_state.get("workout_schedule_4w")
+                dur_info_hi = hitung_durasi_jadwal(_profil_aman().get("estimasi_minggu"))
                 if not jadwal:
-                    st.caption("Belum ada jadwal latihan siklus 4 minggu. Susun jadwal agar checklist harian terisi.")
-                    if st.button("Susun Jadwal Otomatis (4 Minggu)", type="primary", width="stretch", key="btn_auto_schedule_today"):
-                        ok, msg_j = _susun_jadwal_ke_state()
-                        if ok:
-                            st.toast(msg_j)
-                            st.rerun()
-                        else:
-                            st.error(msg_j)
+                    if dur_info_hi["melebihi_batas"]:
+                        st.warning(PESAN_BATAS_DURASI)
+                    else:
+                        st.caption("Belum ada jadwal latihan. Susun jadwal agar checklist harian terisi.")
+                        if st.button("Susun Jadwal Otomatis", type="primary", width="stretch", key="btn_auto_schedule_today"):
+                            ok, msg_j = _susun_jadwal_ke_state()
+                            if ok:
+                                st.toast(msg_j)
+                                st.rerun()
+                            else:
+                                st.error(msg_j)
                     sesi_aktif = None
                     todos = []
                 else:
@@ -2071,9 +2087,21 @@ elif halaman_aktif == "Rencana":
                         )
                         for s in jadwal
                     }
+                    minggu_tersedia = sorted({s["minggu"] for s in jadwal})
+                    if "todo_week_filter" not in st.session_state or st.session_state["todo_week_filter"] not in minggu_tersedia:
+                        st.session_state["todo_week_filter"] = sesi_obj_awal["minggu"]
+                    minggu_terpilih = st.selectbox(
+                        "Minggu",
+                        options=minggu_tersedia,
+                        format_func=lambda m: f"Minggu {m}",
+                        key="todo_week_filter",
+                    )
+                    opsi_sesi_minggu = [_session_key(s) for s in jadwal if s["minggu"] == minggu_terpilih]
+                    if st.session_state.get("todo_session_select") not in opsi_sesi_minggu:
+                        st.session_state["todo_session_select"] = opsi_sesi_minggu[0]
                     sesi_terpilih_lbl = st.selectbox(
                         "Sesi aktif",
-                        options=opsi_sesi,
+                        options=opsi_sesi_minggu,
                         format_func=lambda k: session_labels.get(k, k),
                         key="todo_session_select",
                     )
@@ -2228,19 +2256,22 @@ elif halaman_aktif == "Rencana":
         with tab_jadwal_4w:
             jadwal = st.session_state.get("workout_schedule_4w")
             prof_j = _profil_aman()
+            dur_info_j = hitung_durasi_jadwal(prof_j.get("estimasi_minggu"))
             est_txt = (
                 f"Estimasi total program: **{fmt_dec(prof_j['estimasi_minggu'])} minggu**."
                 if prof_j.get("estimasi_minggu")
                 else "Mode: **Program Berkelanjutan (Maintenance)**."
             )
             st.caption(
-                f"Menampilkan siklus **4 minggu aktif** sesuai hari luang ({', '.join(prof_j['hari_luang'])}). "
+                f"Menampilkan jadwal **{dur_info_j['label']}** sesuai hari luang ({', '.join(prof_j['hari_luang'])}). "
                 + est_txt
             )
 
-            if not jadwal:
-                st.info("Belum ada jadwal latihan tersusun. Klik tombol di bawah untuk membuat jadwal siklus 4 minggu sesuai profil Anda.")
-                if st.button("Susun Jadwal Otomatis (4 Minggu)", type="primary", width="stretch", key="btn_auto_schedule"):
+            if dur_info_j["melebihi_batas"] and not jadwal:
+                st.warning(PESAN_BATAS_DURASI)
+            elif not jadwal:
+                st.info("Belum ada jadwal latihan tersusun. Klik tombol di bawah untuk membuat jadwal sesuai profil Anda.")
+                if st.button("Susun Jadwal Otomatis", type="primary", width="stretch", key="btn_auto_schedule"):
                     ok, msg_j = _susun_jadwal_ke_state()
                     if ok:
                         st.toast(msg_j)
@@ -2248,18 +2279,52 @@ elif halaman_aktif == "Rencana":
                     else:
                         st.error(msg_j)
             else:
+                if dur_info_j["melebihi_batas"]:
+                    st.warning(PESAN_BATAS_DURASI)
+                semua_minggu = sorted({sesi["minggu"] for sesi in jadwal})
+                total_minggu_j = max(semua_minggu)
+                sesi_aktif_unduh = jadwal[_cari_sesi_aktif_index(jadwal)]
+                blok_aktif = (sesi_aktif_unduh["minggu"] - 1) // 4
+                blok_start = blok_aktif * 4 + 1
+
+                jumlah_blok = math.ceil(total_minggu_j / 4)
+                opsi_periode = [
+                    f"Bulan {b + 1} (Minggu {b * 4 + 1}–{min((b + 1) * 4, total_minggu_j)})"
+                    for b in range(jumlah_blok)
+                ]
+                opsi_semua_lbl = f"Semua ({total_minggu_j} Minggu)"
+                opsi_periode.append(opsi_semua_lbl)
+                if st.session_state.get("jadwal_period_filter") not in opsi_periode:
+                    st.session_state["jadwal_period_filter"] = opsi_periode[min(blok_aktif, len(opsi_periode) - 1)]
+
+                periode_terpilih = st.selectbox(
+                    "Tampilkan Periode",
+                    options=opsi_periode,
+                    key="jadwal_period_filter",
+                )
+                if periode_terpilih == opsi_semua_lbl:
+                    minggu_tampil = semua_minggu
+                else:
+                    idx_blok = opsi_periode.index(periode_terpilih)
+                    m_awal = idx_blok * 4 + 1
+                    minggu_tampil = [m for m in semua_minggu if m_awal <= m < m_awal + 4]
+
+                opsi_unduh = ["Hari Ini", "Minggu Ini", "Bulan Aktif (4 Minggu)", opsi_semua_lbl]
+                if st.session_state.get("jadwal_export_range") not in opsi_unduh:
+                    st.session_state["jadwal_export_range"] = opsi_unduh[2]
                 rentang_unduh = st.radio(
                     "Rentang Unduh Jadwal",
-                    options=["Hari Ini", "Minggu Ini", "Semua (4 Minggu)"],
+                    options=opsi_unduh,
                     index=2,
                     horizontal=True,
                     key="jadwal_export_range",
                 )
-                sesi_aktif_unduh = jadwal[_cari_sesi_aktif_index(jadwal)]
                 if rentang_unduh == "Hari Ini":
                     jadwal_unduh = [sesi_aktif_unduh]
                 elif rentang_unduh == "Minggu Ini":
                     jadwal_unduh = [s for s in jadwal if s["minggu"] == sesi_aktif_unduh["minggu"]]
+                elif rentang_unduh == "Bulan Aktif (4 Minggu)":
+                    jadwal_unduh = [s for s in jadwal if blok_start <= s["minggu"] < blok_start + 4]
                 else:
                     jadwal_unduh = jadwal
 
@@ -2278,9 +2343,9 @@ elif halaman_aktif == "Rencana":
                     mime="text/csv",
                     width="stretch",
                 )
-                for minggu_ke in sorted({sesi["minggu"] for sesi in jadwal}):
+                for idx_m, minggu_ke in enumerate(minggu_tampil):
                     sesi_minggu = [s for s in jadwal if s["minggu"] == minggu_ke]
-                    with st.expander(f"Minggu {minggu_ke}", expanded=(minggu_ke == 1)):
+                    with st.expander(f"Minggu {minggu_ke}", expanded=(idx_m == 0)):
                         for sesi in sesi_minggu:
                             st_kode = sesi.get("status", "")
                             if st_kode == "berhalangan":
@@ -2454,8 +2519,9 @@ elif halaman_aktif == "Simulator":
             sim_intensitas = sr1.selectbox("Intensitas Latihan", list(INTENSITAS_MET_MAP.keys()), key="sim_intensitas")
             sr2.button("Reset ke Profil Asli", width="stretch", key="btn_sim_reset", on_click=_reset_simulator_to_profile)
 
-        kal_per_sesi = hitung_kalori_olahraga(INTENSITAS_MET_MAP[sim_intensitas], sim_berat_awal, sim_durasi)
-        kal_olahraga_harian = (kal_per_sesi * sim_frek) / 7.0
+        kal_sesi_gross = hitung_kalori_olahraga(INTENSITAS_MET_MAP[sim_intensitas], sim_berat_awal, sim_durasi, net=False)
+        kal_sesi_net = hitung_kalori_olahraga(INTENSITAS_MET_MAP[sim_intensitas], sim_berat_awal, sim_durasi, net=True)
+        kal_olahraga_harian = (kal_sesi_net * sim_frek) / 7.0
 
         sim_makro = hitung_bmr_tdee_makro(
             berat_kg=sim_berat_awal,
@@ -2466,6 +2532,8 @@ elif halaman_aktif == "Simulator":
             target_bb_kg=sim_target_bb,
             durasi_minggu=sim_durasi_mgg,
             kalori_olahraga_harian=kal_olahraga_harian,
+            tujuan_bb=profil["tujuan_bb"],
+            level=profil["level"],
         )
         sim_proyeksi = simulasi_proyeksi_bb(
             berat_awal_kg=sim_berat_awal,
@@ -2475,7 +2543,14 @@ elif halaman_aktif == "Simulator":
             durasi_minggu=max(int(sim_durasi_mgg), 4),
         )
         sim_df = pd.DataFrame(sim_proyeksi["proyeksi"])
-        sim_p, sim_k, sim_l = hitung_pembagian_makro(sim_berat_awal, float(sim_kalori))
+        sim_p, sim_k, sim_l = hitung_pembagian_makro(
+            sim_berat_awal,
+            float(sim_kalori),
+            tujuan_bb=profil["tujuan_bb"],
+            tingkat_aktivitas=sim_akt_kode,
+            level=profil["level"],
+            tinggi_cm=profil["tinggi_cm"],
+        )
 
         defisit_sim = sim_makro["tdee_kkal"] - sim_kalori
         surplus_sim = sim_kalori - sim_makro["tdee_kkal"]
@@ -2493,7 +2568,7 @@ elif halaman_aktif == "Simulator":
             <div class="fit-hero-card" role="region" aria-label="Hasil Proyeksi Simulasi">
               <div class="fit-hero-grid">
                 <div class="fit-cell">
-                  <p class="fit-cell-label">Estimasi Waktu Target</p>
+                  <p class="fit-cell-label">Estimasi Waktu Target (Estimasi Sederhana)</p>
                   <p class="fit-cell-val-accent">{html.escape(est_waktu_txt)}</p>
                 </div>
                 <div class="fit-cell">
@@ -2505,8 +2580,8 @@ elif halaman_aktif == "Simulator":
                   <p class="fit-cell-val">{fmt_int(sim_makro['tdee_kkal'])} kkal/hari</p>
                 </div>
                 <div class="fit-cell">
-                  <p class="fit-cell-label">Kalori Terbakar / Sesi</p>
-                  <p class="fit-cell-val">{fmt_int(kal_per_sesi)} kkal</p>
+                  <p class="fit-cell-label">Estimasi Energi / Sesi</p>
+                  <p class="fit-cell-val">{fmt_int(kal_sesi_gross)} kkal</p>
                 </div>
               </div>
             </div>
@@ -2515,30 +2590,29 @@ elif halaman_aktif == "Simulator":
         )
 
         alasan_blokir: list[str] = []
-        if sim_kalori < 1200:
+        min_kal_ref = batas_kalori_minimum(profil["jenis_kelamin"])
+        if sim_kalori < min_kal_ref:
             alasan_blokir.append(
-                f"Asupan simulasi ({fmt_int(sim_kalori)} kkal/hari) berada di bawah batas aman minimum 1.200 kkal/hari."
+                f"Asupan simulasi ({fmt_int(sim_kalori)} kkal/hari) berada di bawah batas minimum referensi umum "
+                f"untuk {profil['jenis_kelamin']} ({fmt_int(min_kal_ref)} kkal/hari; referensi 1.200 kkal Wanita / "
+                "1.500 kkal Pria). Kebutuhan aman tetap bersifat individual—naikkan asupan simulasi agar kebutuhan gizi tercukupi."
             )
         if defisit_sim > 1000:
             alasan_blokir.append(
-                f"Defisit kalori simulasi mencapai {fmt_int(defisit_sim)} kkal/hari (melebihi batas aman 1.000 kkal/hari)."
+                f"Defisit kalori simulasi mencapai {fmt_int(defisit_sim)} kkal/hari (melebihi batas referensi 1.000 kkal/hari)."
             )
         if sim_target_bb < sim_berat_awal - 0.05 and sim_kalori >= sim_makro["tdee_kkal"]:
             alasan_blokir.append(
-                "Arah target tidak sesuai: Target BB lebih rendah dari BB Awal, tetapi kalori simulasi >= TDEE."
+                "Arah target belum sesuai: target berat badan lebih rendah dari berat awal, namun kalori simulasi masih sama atau di atas kebutuhan harian (TDEE)."
             )
         if sim_target_bb > sim_berat_awal + 0.05 and sim_kalori <= sim_makro["tdee_kkal"]:
             alasan_blokir.append(
-                "Arah target tidak sesuai: Target BB lebih tinggi dari BB Awal, tetapi kalori simulasi <= TDEE."
+                "Arah target belum sesuai: target berat badan lebih tinggi dari berat awal, namun kalori simulasi masih sama atau di bawah kebutuhan harian (TDEE)."
             )
 
         for err_msg in alasan_blokir:
             st.error(err_msg)
 
-        if sim_kalori >= 1200 and profil["jenis_kelamin"] == "Pria" and sim_kalori < 1500:
-            st.warning(
-                f"Asupan {fmt_int(sim_kalori)} kkal/hari berada di bawah batas aman umum untuk Pria (1.500 kkal/hari)."
-            )
         if surplus_sim > 750:
             st.warning(
                 f"Surplus kalori ({fmt_int(surplus_sim)} kkal/hari) melebihi +750 kkal/hari sehingga berisiko menambah lemak berlebih."
@@ -2549,6 +2623,14 @@ elif halaman_aktif == "Simulator":
             )
 
         st.plotly_chart(buat_grafik_proyeksi_bb(sim_df, sim_target_bb), width="stretch", config={"displayModeBar": False})
+        st.caption(
+            "Simulasi menggunakan pendekatan linear sederhana (7.700 kkal/kg). "
+            "Hasil aktual dapat berbeda karena adaptasi metabolik, komposisi tubuh, dan konsistensi."
+        )
+        st.caption(
+            "Coach FIT bersifat edukatif berbasis estimasi, bukan saran medis. Rekomendasi penurunan berat badan otomatis "
+            "tidak ditujukan bagi remaja <18 tahun, ibu hamil/menyusui, atau pengguna dengan kondisi medis khusus maupun gangguan makan."
+        )
         st.plotly_chart(buat_grafik_donat_makro(sim_p, sim_k, sim_l), width="stretch", config={"displayModeBar": False})
 
         with st.container(border=True):
@@ -2783,10 +2865,10 @@ elif halaman_aktif == "Katalog":
                     detail = df_latihan_view[df_latihan_view["nama_gerakan"] == gerakan_terpilih].iloc[0]
                     profil_terisi = bool(st.session_state.get("onboarding_completed", False))
                     berat_user = float(_profil_aman()["berat_kg"]) if profil_terisi else 65.0
-                    est_15m = hitung_kalori_olahraga(float(detail["nilai_met"]), berat_user, 15.0)
+                    est_15m = hitung_kalori_olahraga(float(detail["nilai_met"]), berat_user, 15.0, net=False)
                     alat_txt = ", ".join(detail["alat"]) if isinstance(detail["alat"], list) else str(detail["alat"])
 
-                    kpi_est = {"label": "Estimasi 15 Menit", "value": f"{fmt_int(est_15m)} kkal"}
+                    kpi_est = {"label": "Estimasi Energi 15 Menit", "value": f"{fmt_int(est_15m)} kkal"}
                     if not profil_terisi:
                         kpi_est["sub"] = "Asumsi 65 kg"
                     render_kpi_grid(
@@ -2892,9 +2974,13 @@ elif halaman_aktif == "Profil":
             )
 
             st.caption(
-                f"Estimasi durasi target (otomatis): **{est_label}** | "
+                f"Estimasi durasi target (Estimasi Sederhana): **{est_label}** | "
                 f"Asupan hari ini: {fmt_int(kuota['terpakai_kal'])} / {fmt_int(kuota['target_kal'])} kkal | "
                 f"Air Putih {fmt_int(water_ml)} / 2.000 ml"
+            )
+            st.caption(
+                "Simulasi menggunakan pendekatan linear sederhana (7.700 kkal/kg). "
+                "Hasil aktual dapat berbeda karena adaptasi metabolik, komposisi tubuh, dan konsistensi."
             )
 
             st.download_button(
@@ -2904,7 +2990,11 @@ elif halaman_aktif == "Profil":
                 mime="text/markdown",
                 width="stretch",
             )
-            st.caption("Data tersimpan selama sesi aktif. Bersifat edukatif, bukan saran medis.")
+            st.caption(
+                "Data tersimpan selama sesi aktif. Coach FIT bersifat edukatif berbasis estimasi, bukan saran medis. "
+                "Rekomendasi penurunan berat badan otomatis tidak ditujukan bagi remaja <18 tahun, ibu hamil/menyusui, "
+                "atau pengguna dengan kondisi medis khusus maupun gangguan makan."
+            )
 
         with st.container(border=True):
             st.markdown("**Cadangan & Pemulihan Progres (.json)**")
@@ -2924,7 +3014,7 @@ elif halaman_aktif == "Profil":
 
         ver = int(st.session_state.get("prof_edit_ver", 0))
         with st.container(border=True):
-            st.markdown("**Edit Profil & Preferensi Latihan (Single Source of Truth)**")
+            st.markdown("**Edit Profil & Preferensi Latihan**")
             nama_edit = st.text_input("Nama Lengkap", value=prof["nama_lengkap"], key=f"prof_nama_v{ver}")
 
             c_bmi1, c_bmi2 = st.columns(2)
@@ -2968,9 +3058,9 @@ elif halaman_aktif == "Profil":
             c_t1, c_t2 = st.columns(2)
             usia = c_t1.number_input(
                 "Usia (tahun)",
-                min_value=15,
+                min_value=18,
                 max_value=85,
-                value=max(15, min(85, int(prof["usia"]))),
+                value=max(18, min(85, int(prof["usia"]))),
                 step=1,
                 key=f"prof_usia_v{ver}",
             )
@@ -2995,6 +3085,7 @@ elif halaman_aktif == "Profil":
                     step=0.5,
                     key=f"prof_target_bb_v{ver}",
                 )
+            st.caption("Perhitungan BMI, BMR, dan target kalori diperuntukkan bagi pengguna dewasa (18+ tahun).")
 
             st.markdown("**Fokus Otot (maksimal 2)**")
             fokus_edit = st.pills(
@@ -3071,7 +3162,7 @@ elif halaman_aktif == "Profil":
                 f"- **Berat:** {AKTIVITAS_DESKRIPSI['Berat']}"
             )
 
-            st.info(f"Estimasi Durasi Target (dihitung otomatis oleh sistem): **{est_label}**")
+            st.info(f"Estimasi Durasi Target (Estimasi Sederhana): **{est_label}**")
 
             b_save, b_cancel = st.columns([3, 1])
             if b_save.button("Simpan Profil & Sinkronkan Jadwal", type="primary", width="stretch", key=f"btn_cek_simpan_v{ver}"):
@@ -3125,10 +3216,12 @@ elif halaman_aktif == "Profil":
                     }
                     st.session_state["macro_target"] = rencana_baru
                     _sync_simulator_from_profile(profil_baru, rencana_baru)
-                    if st.session_state.get("workout_schedule_4w") is not None:
-                        _susun_jadwal_ke_state()
+                    ok_j, _ = _susun_jadwal_ke_state()
                     st.session_state["prof_edit_ver"] = ver + 1
-                    st.toast("Profil diperbarui; target harian, Simulator, dan jadwal 4 minggu disinkronkan.")
+                    if ok_j:
+                        st.toast("Profil diperbarui; target harian, Simulator, dan jadwal latihan disinkronkan.")
+                    else:
+                        st.toast("Profil & target harian diperbarui; estimasi > 52 minggu sehingga jadwal tidak dibuat.")
                     st.rerun()
 
             if b_cancel.button("Batal", width="stretch", key=f"btn_cancel_prof_v{ver}"):
