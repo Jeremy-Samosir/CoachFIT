@@ -2087,5 +2087,1290 @@
       "EX049",
       "EX048"
     ]
+  },
+  {
+    "exercise_id": "EX051",
+    "name": "Pause Barbell Bench Press",
+    "name_id": "Bench Press Barbel Jeda (Pause Bench Press)",
+    "category": "Chest",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 2,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 4,
+    "default_reps": "5-8 reps",
+    "reps_min": 5,
+    "reps_max": 8,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 120,
+    "durasi_default_menit": 9.0,
+    "youtube_url": "https://www.youtube.com/watch?v=xQ0v1V1z5tQ",
+    "youtube_title": "How to Pause Bench Press for Strength and Control",
+    "instructions_id": "1. Berbaring telentang di bench dengan posisi kaki menapak kuat, punggung atas rapat, dan bahu terkunci ke belakang serta bawah. | 2. Turunkan barbel secara terkontrol ke dada bagian bawah dengan siku sekitar 45 derajat. | 3. Tahan barbel tepat di atas dada selama 1–2 detik penuh tanpa memantulkannya atau mengendurkan ketegangan otot. | 4. Dorong barbel kembali naik ke posisi awal secara eksplosif dan terkontrol.",
+    "form_cues_id": "1. Jaga ketegangan penuh pada dada, punggung atas, dan glutes selama jeda di bawah. | 2. Jangan membiarkan barbel tenggelam atau memantul pada tulang dada.",
+    "contraindications": "Cedera bahu akut atau ketidakstabilan sendi bahu; Nyeri dada atau pergelangan tangan berat",
+    "alat": [
+      "Barbell",
+      "Bench"
+    ],
+    "otot_utama": [
+      "Pectoralis Major"
+    ],
+    "otot_pendukung": [
+      "Anterior Deltoids",
+      "Triceps Brachii"
+    ],
+    "alternatif": [
+      "EX001",
+      "EX002"
+    ]
+  },
+  {
+    "exercise_id": "EX052",
+    "name": "Decline Barbell Bench Press",
+    "name_id": "Decline Bench Press Barbel",
+    "category": "Chest",
+    "difficulty": "Intermediate",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 2,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 3,
+    "default_reps": "8-12 reps",
+    "reps_min": 8,
+    "reps_max": 12,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 7.0,
+    "youtube_url": "https://www.youtube.com/watch?v=LfyQBUJh8SE",
+    "youtube_title": "How to Do a Decline Barbell Bench Press",
+    "instructions_id": "1. Kaitkan kaki pada penyangga bench decline dengan kemiringan ringan (sekitar 15–30 derajat) dan berbaring telentang. | 2. Genggam barbel sedikit lebih lebar dari bahu dan angkat ke posisi awal di atas dada bagian bawah. | 3. Turunkan barbel perlahan ke arah dada bagian bawah dengan siku terkendali. | 4. Dorong kembali ke posisi awal hingga lengan lurus tanpa mengunci siku berlebihan.",
+    "form_cues_id": "1. Jaga kepala dan bahu tetap menempel stabil pada sandaran bench. | 2. Hindari kemiringan terlalu curam yang membuat darah menumpuk di kepala atau mengurangi kenyamanan.",
+    "contraindications": "Hipertensi tidak terkontrol atau glaukoma/tekanan okular tinggi; Cedera bahu atau pergelangan tangan",
+    "alat": [
+      "Barbell",
+      "Decline Bench"
+    ],
+    "otot_utama": [
+      "Pectoralis Major"
+    ],
+    "otot_pendukung": [
+      "Anterior Deltoids",
+      "Triceps Brachii"
+    ],
+    "alternatif": [
+      "EX001",
+      "EX005"
+    ]
+  },
+  {
+    "exercise_id": "EX053",
+    "name": "Weighted Push-Up",
+    "name_id": "Push-Up Berbeban (Weighted Push-Up)",
+    "category": "Chest",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 2,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 4,
+    "default_reps": "8-12 reps",
+    "reps_min": 8,
+    "reps_max": 12,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 7.0,
+    "youtube_url": "https://www.youtube.com/watch?v=4dF1dh0llmo",
+    "youtube_title": "Weighted Push Up Form and Setup Guide",
+    "instructions_id": "1. Pasang weight vest atau letakkan piringan beban secara aman di punggung atas (antar tulang belikat) saat posisi plank tinggi. | 2. Kencangkan otot perut dan glutes agar garis tubuh tetap lurus dari kepala hingga tumit. | 3. Turunkan dada secara terkontrol menuju lantai dengan siku sekitar 45 derajat. | 4. Dorong lantai dengan kuat kembali ke posisi awal tanpa membiarkan pinggul melorot.",
+    "form_cues_id": "1. Pastikan beban berada stabil di punggung atas dan tidak bergeser ke pinggang bawah. | 2. Pertahankan kontrol penuh pada fase turun agar punggung tidak melengkung.",
+    "contraindications": "Nyeri punggung bawah, cedera bahu, atau pergelangan tangan; Belum menguasai push-up tubuh polos dengan form rapi",
+    "alat": [
+      "Bodyweight",
+      "Weight Plate"
+    ],
+    "otot_utama": [
+      "Pectoralis Major"
+    ],
+    "otot_pendukung": [
+      "Anterior Deltoids",
+      "Triceps Brachii",
+      "Core"
+    ],
+    "alternatif": [
+      "EX003",
+      "EX001"
+    ]
+  },
+  {
+    "exercise_id": "EX054",
+    "name": "Archer Push-Up",
+    "name_id": "Archer Push-Up",
+    "category": "Chest",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": true,
+    "jumlah_alat": 1,
+    "met": 7.5,
+    "compendium_code": "02020",
+    "compendium_activity": "Calisthenics (e.g., pushups, sit ups, pull-ups, jumping jacks, burpees, battling ropes), vigorous effort",
+    "default_sets": 3,
+    "default_reps": "6-10 reps/side",
+    "reps_min": 6,
+    "reps_max": 10,
+    "rep_satuan": "rep",
+    "per_sisi": true,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 7.5,
+    "youtube_url": "https://www.youtube.com/watch?v=643L3m2pW0s",
+    "youtube_title": "How to Do Archer Push Ups Properly",
+    "instructions_id": "1. Mulai dalam posisi push-up dengan telapak tangan dibuka lebih lebar dari bahu dan jari tangan sedikit mengarah keluar. | 2. Geser berat badan ke satu sisi sambil menekuk siku sisi tersebut dan meluruskan lengan sisi lainnya. | 3. Turunkan dada mendekati lantai di atas sisi yang menumpu sambil menjaga inti tubuh kencang. | 4. Dorong kembali ke tengah lalu ulangi ke sisi yang berlawanan.",
+    "form_cues_id": "1. Jaga pinggul tetap rata dan tidak berputar atau jatuh ke lantai. | 2. Kendalikan lengan penopang lurus agar tetap aktif membantu keseimbangan.",
+    "contraindications": "Cedera bahu, siku, atau pergelangan tangan; Nyeri punggung bawah",
+    "alat": [
+      "Bodyweight"
+    ],
+    "otot_utama": [
+      "Pectoralis Major"
+    ],
+    "otot_pendukung": [
+      "Anterior Deltoids",
+      "Triceps Brachii",
+      "Core"
+    ],
+    "alternatif": [
+      "EX003",
+      "EX005"
+    ]
+  },
+  {
+    "exercise_id": "EX055",
+    "name": "Weighted Pull-Up",
+    "name_id": "Pull-Up Berbeban (Weighted Pull-Up)",
+    "category": "Back",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 2,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 4,
+    "default_reps": "5-8 reps",
+    "reps_min": 5,
+    "reps_max": 8,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 120,
+    "durasi_default_menit": 9.0,
+    "youtube_url": "https://www.youtube.com/watch?v=5S337e-9L2E",
+    "youtube_title": "How to Do Weighted Pull Ups Properly",
+    "instructions_id": "1. Pasang dip belt dengan beban atau gunakan weight vest secara aman, lalu genggam palang pull-up selebar bahu atau sedikit lebih lebar. | 2. Mulai dari posisi menggantung aktif dengan perut dikencangkan dan tubuh stabil tanpa berayun. | 3. Tarik dada menuju palang hingga dagu melewati batas atas palang sambil mengaktifkan otot punggung samping. | 4. Turunkan tubuh secara perlahan hingga lengan lurus penuh sebelum repetisi berikutnya.",
+    "form_cues_id": "1. Hindari menyentak atau mengayunkan kaki untuk membantu tarikan. | 2. Jaga inti tubuh tetap terkunci agar beban tidak menarik punggung bawah melengkung.",
+    "contraindications": "Cedera bahu, siku, pergelangan tangan, atau punggung bawah; Belum mampu melakukan pull-up standar dengan kontrol penuh",
+    "alat": [
+      "Pull-up Bar",
+      "Dip Belt"
+    ],
+    "otot_utama": [
+      "Latissimus Dorsi"
+    ],
+    "otot_pendukung": [
+      "Biceps Brachii",
+      "Rhomboids",
+      "Trapezius",
+      "Core"
+    ],
+    "alternatif": [
+      "EX010",
+      "EX008"
+    ]
+  },
+  {
+    "exercise_id": "EX056",
+    "name": "Pendlay Row",
+    "name_id": "Pendlay Row",
+    "category": "Back",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 4,
+    "default_reps": "5-8 reps",
+    "reps_min": 5,
+    "reps_max": 8,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 120,
+    "durasi_default_menit": 9.0,
+    "youtube_url": "https://www.youtube.com/watch?v=6G0P03Q0p5o",
+    "youtube_title": "How to Do the Pendlay Row Properly",
+    "instructions_id": "1. Berdiri dengan kaki selebar pinggul dan barbel berada di lantai di atas tengah telapak kaki. | 2. Condongkan pinggul ke belakang hingga torso hampir paralel dengan lantai (sekitar 0–15 derajat) dengan punggung lurus netral. | 3. Tarik barbel secara eksplosif ke arah perut/tulang rusuk bawah sambil menyatukan tulang belikat. | 4. Turunkan barbel kembali menyentuh lantai di setiap repetisi, reset posisi, lalu ulangi.",
+    "form_cues_id": "1. Pertahankan sudut torso tetap stabil dan punggung bawah tidak membulat. | 2. Setiap repetisi dimulai dari posisi diam di lantai dengan tarikan eksplosif terkontrol.",
+    "contraindications": "Nyeri punggung bawah akut, herniasi diskus, atau cedera hamstring berat",
+    "alat": [
+      "Barbell"
+    ],
+    "otot_utama": [
+      "Latissimus Dorsi",
+      "Middle Trapezius",
+      "Rhomboids"
+    ],
+    "otot_pendukung": [
+      "Posterior Deltoids",
+      "Biceps Brachii",
+      "Erector Spinae"
+    ],
+    "alternatif": [
+      "EX008",
+      "EX027"
+    ]
+  },
+  {
+    "exercise_id": "EX057",
+    "name": "T-Bar Row",
+    "name_id": "T-Bar Row",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 3,
+    "default_reps": "8-12 reps",
+    "reps_min": 8,
+    "reps_max": 12,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 7.0,
+    "youtube_url": "https://www.youtube.com/watch?v=j3Igk5vy8L8",
+    "youtube_title": "How to Do a T-Bar Row Properly",
+    "instructions_id": "1. Berdiri mengangkangi tuas T-bar dengan lutut sedikit ditekuk dan pinggul didorong ke belakang hingga torso sekitar 45 derajat. | 2. Genggam pegangan dengan punggung tetap datar dan perut dikencangkan. | 3. Tarik beban ke arah dada bagian bawah/tulang rusuk sambil merapatkan tulang belikat. | 4. Turunkan beban secara perlahan hingga lengan lurus dan punggung meregang terkendali.",
+    "form_cues_id": "1. Jaga tulang belakang netral sepanjang gerakan; jangan membulatkan punggung bawah. | 2. Tarik dengan siku ke belakang dan jaga leher tetap sejajar punggung.",
+    "contraindications": "Nyeri punggung bawah atau cedera cakram tulang belakang; Cedera bahu atau siku",
+    "alat": [
+      "T-Bar Row Machine"
+    ],
+    "otot_utama": [
+      "Latissimus Dorsi",
+      "Rhomboids",
+      "Middle Trapezius"
+    ],
+    "otot_pendukung": [
+      "Posterior Deltoids",
+      "Biceps Brachii",
+      "Erector Spinae"
+    ],
+    "alternatif": [
+      "EX008",
+      "EX007"
+    ]
+  },
+  {
+    "exercise_id": "EX058",
+    "name": "Barbell Front Squat",
+    "name_id": "Front Squat Barbel",
+    "category": "Legs",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 2,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 4,
+    "default_reps": "6-10 reps",
+    "reps_min": 6,
+    "reps_max": 10,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 120,
+    "durasi_default_menit": 9.0,
+    "youtube_url": "https://www.youtube.com/watch?v=uYRTv9G673M",
+    "youtube_title": "How to Front Squat Properly",
+    "instructions_id": "1. Letakkan barbel pada bagian depan bahu (deltoid anterior) dengan front rack grip atau cross grip dan angkat siku tinggi sejajar lantai. | 2. Buka kaki selebar bahu dengan ujung kaki sedikit keluar, lalu kencangkan otot inti. | 3. Turunkan pinggul ke bawah sambil menjaga dada tetap tegak dan siku terangkat agar barbel tidak jatuh ke depan. | 4. Dorong lantai melalui telapak kaki untuk kembali berdiri tegak.",
+    "form_cues_id": "1. Pertahankan siku tetap tinggi sepanjang fase turun dan naik untuk menjaga posisi torso tegak. | 2. Jaga lutut sejajar dengan arah ujung kaki.",
+    "contraindications": "Nyeri lutut, pergelangan tangan, atau punggung bawah; Mobilitas pergelangan tangan atau bahu terbatas tanpa penyesuaian grip",
+    "alat": [
+      "Barbell",
+      "Squat Rack"
+    ],
+    "otot_utama": [
+      "Quadriceps",
+      "Gluteus Maximus"
+    ],
+    "otot_pendukung": [
+      "Core",
+      "Upper Back",
+      "Hamstrings"
+    ],
+    "alternatif": [
+      "EX011",
+      "EX012"
+    ]
+  },
+  {
+    "exercise_id": "EX059",
+    "name": "Bulgarian Split Squat",
+    "name_id": "Bulgarian Split Squat",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 2,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 3,
+    "default_reps": "8-12 reps/leg",
+    "reps_min": 8,
+    "reps_max": 12,
+    "rep_satuan": "rep",
+    "per_sisi": true,
+    "default_rest_sec": 75,
+    "durasi_default_menit": 7.5,
+    "youtube_url": "https://www.youtube.com/watch?v=2C-uNgKwPLE",
+    "youtube_title": "How to Do Bulgarian Split Squats",
+    "instructions_id": "1. Berdiri membelakangi bench dengan satu punggung kaki diletakkan di atas bench dan kaki depan melangkah ke depan dengan jarak nyaman. | 2. Jaga torso tegak dan inti tubuh aktif, lalu tekuk lutut depan untuk menurunkan pinggul secara vertikal. | 3. Turunkan lutut belakang mendekati lantai tanpa membentur keras sambil menjaga lutut depan stabil. | 4. Dorong melalui tumit kaki depan untuk kembali berdiri tegak dan selesaikan satu sisi sebelum berganti.",
+    "form_cues_id": "1. Jaga lutut kaki depan tetap mengarah lurus dan tidak masuk ke dalam. | 2. Hindari melengkungkan punggung bawah saat posisi terbawah.",
+    "contraindications": "Nyeri lutut atau pinggul, gangguan keseimbangan berat, atau cedera pergelangan kaki",
+    "alat": [
+      "Dumbbell",
+      "Bench"
+    ],
+    "otot_utama": [
+      "Quadriceps",
+      "Gluteus Maximus"
+    ],
+    "otot_pendukung": [
+      "Hamstrings",
+      "Adductors",
+      "Core",
+      "Calves"
+    ],
+    "alternatif": [
+      "EX015",
+      "EX034"
+    ]
+  },
+  {
+    "exercise_id": "EX060",
+    "name": "Pistol Squat",
+    "name_id": "Pistol Squat (Single-Leg Squat)",
+    "category": "Legs",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": true,
+    "jumlah_alat": 1,
+    "met": 7.5,
+    "compendium_code": "02020",
+    "compendium_activity": "Calisthenics (e.g., pushups, sit ups, pull-ups, jumping jacks, burpees, battling ropes), vigorous effort",
+    "default_sets": 3,
+    "default_reps": "5-8 reps/leg",
+    "reps_min": 5,
+    "reps_max": 8,
+    "rep_satuan": "rep",
+    "per_sisi": true,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 7.5,
+    "youtube_url": "https://www.youtube.com/watch?v=vq5-vdgJc0I",
+    "youtube_title": "How to Do a Pistol Squat Properly",
+    "instructions_id": "1. Berdiri tegak di atas satu kaki sambil mengangkat kaki lainnya lurus ke depan dan menjulurkan kedua lengan ke depan untuk keseimbangan. | 2. Kencangkan perut lalu dorong pinggul ke belakang dan tekuk lutut kaki tumpu untuk turun perlahan. | 3. Turunkan tubuh hingga paha kaki tumpu menyentuh atau mendekati betis sambil menjaga kaki yang terangkat tidak menyentuh lantai. | 4. Dorong seluruh telapak kaki tumpu untuk kembali berdiri tegak secara terkontrol.",
+    "form_cues_id": "1. Jaga tumit kaki tumpu tetap menempel di lantai dan lutut sejajar dengan jari kaki. | 2. Kendalikan kecepatan turun agar tidak jatuh bebas ke posisi bawah.",
+    "contraindications": "Nyeri lutut, pergelangan kaki, atau pinggul; Keterbatasan mobilitas pergelangan kaki atau keseimbangan yang belum siap",
+    "alat": [
+      "Bodyweight"
+    ],
+    "otot_utama": [
+      "Quadriceps",
+      "Gluteus Maximus"
+    ],
+    "otot_pendukung": [
+      "Hamstrings",
+      "Core",
+      "Calves",
+      "Hip Flexors"
+    ],
+    "alternatif": [
+      "EX059",
+      "EX012"
+    ]
+  },
+  {
+    "exercise_id": "EX061",
+    "name": "Nordic Hamstring Curl",
+    "name_id": "Nordic Hamstring Curl",
+    "category": "Legs",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 2,
+    "met": 7.5,
+    "compendium_code": "02020",
+    "compendium_activity": "Calisthenics (e.g., pushups, sit ups, pull-ups, jumping jacks, burpees, battling ropes), vigorous effort",
+    "default_sets": 3,
+    "default_reps": "5-8 reps",
+    "reps_min": 5,
+    "reps_max": 8,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 7.0,
+    "youtube_url": "https://www.youtube.com/watch?v=8r6j2d3yM4g",
+    "youtube_title": "How to Do Nordic Hamstring Curls Safely",
+    "instructions_id": "1. Berlutut di atas matras empuk dengan tumit/pergelangan kaki terkunci kuat di bawah anchor atau ditahan pasangan. | 2. Jaga garis tubuh lurus dari lutut hingga kepala dengan pinggul terbuka dan perut terkunci. | 3. Condongkan tubuh perlahan ke depan sambil menahan laju jatuhnya tubuh menggunakan otot hamstring. | 4. Gunakan tangan secara ringan untuk menyangga/mendorong kembali ke posisi awal lalu aktifkan hamstring untuk kembali tegak.",
+    "form_cues_id": "1. Pertahankan garis lurus antara paha, pinggul, dan bahu; jangan menekuk pinggul ke belakang saat turun. | 2. Turunkan tubuh selambat dan seterkontrol mungkin sesuai kekuatan hamstring.",
+    "contraindications": "Cedera hamstring akut atau robekan otot paha belakang; Nyeri lutut saat berlutut menumpu",
+    "alat": [
+      "Bodyweight",
+      "Mat"
+    ],
+    "otot_utama": [
+      "Hamstrings"
+    ],
+    "otot_pendukung": [
+      "Gluteus Maximus",
+      "Core",
+      "Calves"
+    ],
+    "alternatif": [
+      "EX014",
+      "EX032"
+    ]
+  },
+  {
+    "exercise_id": "EX062",
+    "name": "Handstand Push-Up",
+    "name_id": "Handstand Push-Up (HSPU)",
+    "category": "Shoulders",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": true,
+    "jumlah_alat": 1,
+    "met": 7.5,
+    "compendium_code": "02020",
+    "compendium_activity": "Calisthenics (e.g., pushups, sit ups, pull-ups, jumping jacks, burpees, battling ropes), vigorous effort",
+    "default_sets": 3,
+    "default_reps": "5-10 reps",
+    "reps_min": 5,
+    "reps_max": 10,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 7.5,
+    "youtube_url": "https://www.youtube.com/watch?v=0w7-7z2b2jM",
+    "youtube_title": "How to Do a Handstand Push Up Properly",
+    "instructions_id": "1. Masuki posisi handstand dengan punggung atau tumit bersandar ringan pada dinding dan tangan selebar bahu dengan jari menghadap ke depan. | 2. Kencangkan otot perut dan glutes agar tubuh tetap lurus dan stabil. | 3. Tekuk siku secara terkontrol untuk menurunkan kepala menuju lantai dengan sudut siku yang aman. | 4. Dorong lantai dengan kuat hingga lengan kembali lurus ke posisi handstand awal.",
+    "form_cues_id": "1. Aktifkan core dan glutes agar punggung bawah tidak melengkung berlebihan. | 2. Hindari membenturkan kepala ke lantai dan gunakan matras tipis jika perlu.",
+    "contraindications": "Cedera bahu, leher, atau pergelangan tangan; Hipertensi tidak terkontrol atau gangguan keseimbangan/tekanan kepala",
+    "alat": [
+      "Bodyweight"
+    ],
+    "otot_utama": [
+      "Anterior Deltoids",
+      "Lateral Deltoids",
+      "Triceps Brachii"
+    ],
+    "otot_pendukung": [
+      "Upper Trapezius",
+      "Core",
+      "Serratus Anterior"
+    ],
+    "alternatif": [
+      "EX016",
+      "EX017"
+    ]
+  },
+  {
+    "exercise_id": "EX063",
+    "name": "Arnold Press",
+    "name_id": "Arnold Press Dumbbell",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "intensitas": "sedang",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 3.5,
+    "compendium_code": "02054",
+    "compendium_activity": "Resistance (weight) training, multiple exercises, 8-15 reps at varied resistance",
+    "default_sets": 3,
+    "default_reps": "10-12 reps",
+    "reps_min": 10,
+    "reps_max": 12,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 60,
+    "durasi_default_menit": 5.5,
+    "youtube_url": "https://www.youtube.com/watch?v=6Z15_WdXmVw",
+    "youtube_title": "How to Do the Arnold Press Properly",
+    "instructions_id": "1. Duduk atau berdiri tegak dengan memegang dumbbell di depan dada/bahu dan telapak tangan menghadap ke arah tubuh. | 2. Sambil mendorong dumbbell ke atas, putar pergelangan tangan hingga telapak tangan menghadap ke depan di posisi puncak. | 3. Luruskan lengan di atas kepala tanpa mengunci siku secara kaku. | 4. Balikkan gerakan secara perlahan sambil memutar telapak tangan kembali menghadap ke tubuh di posisi awal.",
+    "form_cues_id": "1. Lakukan rotasi pergelangan tangan secara halus bersamaan dengan dorongan ke atas. | 2. Jaga perut tetap kencang agar punggung tidak melengkung.",
+    "contraindications": "Nyeri bahu saat rotasi atau elevasi lengan; Cedera pergelangan tangan atau punggung bawah",
+    "alat": [
+      "Dumbbell"
+    ],
+    "otot_utama": [
+      "Anterior Deltoids",
+      "Lateral Deltoids"
+    ],
+    "otot_pendukung": [
+      "Triceps Brachii",
+      "Upper Trapezius",
+      "Core"
+    ],
+    "alternatif": [
+      "EX017",
+      "EX016"
+    ]
+  },
+  {
+    "exercise_id": "EX064",
+    "name": "Close-Grip Bench Press",
+    "name_id": "Bench Press Grip Sempit (Close-Grip Bench Press)",
+    "category": "Arms",
+    "difficulty": "Intermediate",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 2,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 3,
+    "default_reps": "8-12 reps",
+    "reps_min": 8,
+    "reps_max": 12,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 6.5,
+    "youtube_url": "https://www.youtube.com/watch?v=nEF0bv2FW94",
+    "youtube_title": "How to Do a Close Grip Bench Press",
+    "instructions_id": "1. Berbaring telentang di bench dengan genggam barbel selebar bahu atau sedikit lebih sempit dari bahu. | 2. Angkat barbel ke posisi awal di atas dada dengan lengan lurus dan punggung atas stabil. | 3. Turunkan barbel secara terkontrol ke arah dada bagian bawah dengan siku tetap dekat ke sisi tubuh. | 4. Dorong barbel kembali naik hingga lengan lurus dengan mengencangkan otot trisep.",
+    "form_cues_id": "1. Hindari memegang barbel terlalu sempit yang dapat memberi tekanan berlebih pada pergelangan tangan. | 2. Jaga siku mengarah ke belakang/samping tubuh, bukan melebar keluar.",
+    "contraindications": "Cedera pergelangan tangan, siku, atau bahu akut",
+    "alat": [
+      "Barbell",
+      "Bench"
+    ],
+    "otot_utama": [
+      "Triceps Brachii"
+    ],
+    "otot_pendukung": [
+      "Pectoralis Major",
+      "Anterior Deltoids"
+    ],
+    "alternatif": [
+      "EX024",
+      "EX025"
+    ]
+  },
+  {
+    "exercise_id": "EX065",
+    "name": "Chin-Up",
+    "name_id": "Chin-Up (Supinated Grip Pull-Up)",
+    "category": "Arms",
+    "difficulty": "Intermediate",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 3,
+    "default_reps": "6-10 reps",
+    "reps_min": 6,
+    "reps_max": 10,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 6.5,
+    "youtube_url": "https://www.youtube.com/watch?v=brh9Fyz6nAw",
+    "youtube_title": "How to Do a Chin Up Properly",
+    "instructions_id": "1. Genggam palang pull-up dengan pegangan underhand (telapak tangan menghadap ke arahmu) selebar bahu. | 2. Mulai dari posisi menggantung aktif dengan bahu stabil dan perut dikencangkan. | 3. Tarik tubuh ke atas hingga dagu melewati batas atas palang dengan mengaktifkan bisep dan punggung. | 4. Turunkan tubuh secara perlahan hingga lengan lurus penuh.",
+    "form_cues_id": "1. Jaga gerakan tetap terkontrol tanpa menyentak atau mengayun berlebihan. | 2. Pertahankan posisi bahu aktif agar sendi bahu tetap aman.",
+    "contraindications": "Cedera bahu, siku, bisep, atau pergelangan tangan",
+    "alat": [
+      "Pull-up Bar"
+    ],
+    "otot_utama": [
+      "Biceps Brachii",
+      "Latissimus Dorsi"
+    ],
+    "otot_pendukung": [
+      "Brachialis",
+      "Rhomboids",
+      "Core"
+    ],
+    "alternatif": [
+      "EX021",
+      "EX010"
+    ]
+  },
+  {
+    "exercise_id": "EX066",
+    "name": "Barbell Clean and Press",
+    "name_id": "Clean and Press Barbel",
+    "category": "Full Body & Compound",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 4,
+    "default_reps": "5-8 reps",
+    "reps_min": 5,
+    "reps_max": 8,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 120,
+    "durasi_default_menit": 9.0,
+    "youtube_url": "https://www.youtube.com/watch?v=KwYJTpQ_x5A",
+    "youtube_title": "How to Do a Clean and Press",
+    "instructions_id": "1. Berdiri dengan kaki selebar pinggul dan barbel di lantai di atas tengah telapak kaki, lalu pegang barbel dengan punggung rata. | 2. Ekstensikan pinggul, lutut, dan pergelangan kaki secara eksplosif sambil menarik barbel ke atas dan tangkap pada posisi front rack di bahu. | 3. Stabilkan posisi di bahu lalu dorong barbel lurus ke atas kepala hingga lengan lurus. | 4. Turunkan barbel kembali ke bahu lalu ke lantai secara terkontrol.",
+    "form_cues_id": "1. Jaga barbel dekat dengan tubuh saat ditarik ke posisi front rack. | 2. Kencangkan core dan glutes saat mendorong barbel ke atas kepala agar punggung tidak melengkung.",
+    "contraindications": "Nyeri punggung bawah, bahu, lutut, atau pergelangan tangan; Kurang familiar dengan teknik angkatan compound dinamis",
+    "alat": [
+      "Barbell"
+    ],
+    "otot_utama": [
+      "Quadriceps",
+      "Gluteus Maximus",
+      "Anterior Deltoids"
+    ],
+    "otot_pendukung": [
+      "Hamstrings",
+      "Trapezius",
+      "Triceps Brachii",
+      "Core"
+    ],
+    "alternatif": [
+      "EX029",
+      "EX027"
+    ]
+  },
+  {
+    "exercise_id": "EX067",
+    "name": "Devil's Press",
+    "name_id": "Devil's Press Dumbbell",
+    "category": "Full Body & Compound",
+    "difficulty": "Advanced",
+    "intensitas": "sangat berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 11.0,
+    "compendium_code": "02214",
+    "compendium_activity": "High intensity interval exercise, burpees, mountain climbers, squat jumps, Tabata, vigorous effort",
+    "default_sets": 3,
+    "default_reps": "8-12 reps",
+    "reps_min": 8,
+    "reps_max": 12,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 7.0,
+    "youtube_url": "https://www.youtube.com/watch?v=9x2z3W1b5kM",
+    "youtube_title": "How to Do a Dumbbell Devil Press",
+    "instructions_id": "1. Pegang sepasang dumbbell lalu jongkok dan letakkan dumbbell di lantai di depan tubuh sambil melompatkan kaki ke posisi plank. | 2. Turunkan dada mendekati lantai lalu dorong naik ke posisi plank. | 3. Lompatkan kaki ke depan di antara tangan, lalu ayunkan kedua dumbbell ke atas kepala melalui dorongan pinggul dalam satu gerakan mengalir. | 4. Turunkan kembali dumbbell ke lantai secara terkontrol dan ulangi.",
+    "form_cues_id": "1. Gunakan dorongan pinggul (hip hinge) untuk mengayunkan beban ke atas kepala, bukan hanya menarik dengan bahu. | 2. Kunci perut kuat saat posisi plank maupun saat beban di atas kepala.",
+    "contraindications": "Nyeri punggung bawah, bahu, pergelangan tangan, atau lutut; Kondisi kardiovaskular yang tidak cocok untuk HIIT berat",
+    "alat": [
+      "Dumbbell"
+    ],
+    "otot_utama": [
+      "Full Body",
+      "Quadriceps",
+      "Gluteus Maximus",
+      "Shoulders"
+    ],
+    "otot_pendukung": [
+      "Chest",
+      "Back",
+      "Triceps Brachii",
+      "Core"
+    ],
+    "alternatif": [
+      "EX046",
+      "EX029"
+    ]
+  },
+  {
+    "exercise_id": "EX068",
+    "name": "Turkish Get-Up",
+    "name_id": "Turkish Get-Up (Kettlebell/Dumbbell)",
+    "category": "Full Body & Compound",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 2,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 3,
+    "default_reps": "2-4 reps/side",
+    "reps_min": 2,
+    "reps_max": 4,
+    "rep_satuan": "rep",
+    "per_sisi": true,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 8.0,
+    "youtube_url": "https://www.youtube.com/watch?v=0bVyW6y7L0Y",
+    "youtube_title": "How to Do a Turkish Get Up Properly",
+    "instructions_id": "1. Berbaring telentang sambil memegang kettlebell atau dumbbell lurus ke atas dengan satu tangan dan lutut sisi yang sama ditekuk. | 2. Dorong tubuh naik ke siku, lalu ke telapak tangan, angkat pinggul (bridge), dan selipkan kaki belakang ke posisi lunge. | 3. Berdiri tegak sambil menjaga beban tetap lurus vertikal di atas bahu. | 4. Balikkan seluruh urutan langkah secara perlahan hingga kembali berbaring telentang.",
+    "form_cues_id": "1. Selalu arahkan pandangan ke beban selama fase awal hingga berdiri agar bahu tetap terkunci vertikal. | 2. Gerakkan tiap transisi perlahan dan sadar postur, bukan terburu-buru.",
+    "contraindications": "Cedera bahu, pergelangan tangan, lutut, atau punggung bawah; Gangguan keseimbangan",
+    "alat": [
+      "Kettlebell",
+      "Dumbbell"
+    ],
+    "otot_utama": [
+      "Core",
+      "Shoulders",
+      "Gluteus Maximus",
+      "Quadriceps"
+    ],
+    "otot_pendukung": [
+      "Obliques",
+      "Hamstrings",
+      "Triceps Brachii"
+    ],
+    "alternatif": [
+      "EX030",
+      "EX035"
+    ]
+  },
+  {
+    "exercise_id": "EX069",
+    "name": "Ab Wheel Rollout",
+    "name_id": "Ab Wheel Rollout",
+    "category": "Core & Abs",
+    "difficulty": "Advanced",
+    "intensitas": "sedang",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 3.8,
+    "compendium_code": "02022",
+    "compendium_activity": "Calisthenics (e.g., pushups, sit ups, pull-ups, lunges), moderate effort",
+    "default_sets": 3,
+    "default_reps": "8-12 reps",
+    "reps_min": 8,
+    "reps_max": 12,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 60,
+    "durasi_default_menit": 5.5,
+    "youtube_url": "https://www.youtube.com/watch?v=rqiTPdK1c_I",
+    "youtube_title": "How to Do an Ab Wheel Rollout Properly",
+    "instructions_id": "1. Berlutut di atas matras sambil menggenggam pegangan ab wheel tepat di bawah bahu dengan otot perut dan glutes dikencangkan. | 2. Gelindingkan roda ke depan secara perlahan sambil menjaga panggul sedikit masuk (posterior pelvic tilt) dan punggung netral. | 3. Berhenti di batas terjauh yang masih dapat dikontrol tanpa punggung bawah melorot melengkung. | 4. Tarik kembali roda ke posisi awal menggunakan kontraksi otot perut dan lats.",
+    "form_cues_id": "1. Jangan biarkan pinggang melengkung ke bawah (hiperekstensi) saat maju ke depan. | 2. Batasi jarak rollout sesuai kemampuan kontrol inti tubuh.",
+    "contraindications": "Nyeri punggung bawah atau herniasi diskus; Diastasis recti atau kelemahan inti berat",
+    "alat": [
+      "Ab Wheel"
+    ],
+    "otot_utama": [
+      "Rectus Abdominis",
+      "Transverse Abdominis"
+    ],
+    "otot_pendukung": [
+      "Latissimus Dorsi",
+      "Obliques",
+      "Shoulders"
+    ],
+    "alternatif": [
+      "EX035",
+      "EX039"
+    ]
+  },
+  {
+    "exercise_id": "EX070",
+    "name": "Hanging Leg Raise (Toes to Bar)",
+    "name_id": "Angkat Kaki Lurus Menggantung (Hanging Leg Raise)",
+    "category": "Core & Abs",
+    "difficulty": "Advanced",
+    "intensitas": "sedang",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 3.8,
+    "compendium_code": "02022",
+    "compendium_activity": "Calisthenics (e.g., pushups, sit ups, pull-ups, lunges), moderate effort",
+    "default_sets": 3,
+    "default_reps": "8-12 reps",
+    "reps_min": 8,
+    "reps_max": 12,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 60,
+    "durasi_default_menit": 5.5,
+    "youtube_url": "https://www.youtube.com/watch?v=hdng3Plus1k",
+    "youtube_title": "How to Do Hanging Leg Raises Properly",
+    "instructions_id": "1. Genggam palang pull-up selebar bahu dengan bahu aktif dan tubuh menggantung lurus tanpa berayun. | 2. Kencangkan otot perut dan angkat kedua kaki lurus ke atas hingga setinggi pinggul atau lebih tinggi sambil menggulung panggul. | 3. Tahan sejenak di posisi atas tanpa mengayunkan kaki menggunakan momentum. | 4. Turunkan kaki lurus secara perlahan dan terkontrol ke posisi awal.",
+    "form_cues_id": "1. Fokus menggulung tulang panggul ke atas agar otot perut bekerja penuh. | 2. Hindari mengayunkan badan ke depan-belakang saat mengangkat atau menurunkan kaki.",
+    "contraindications": "Cedera bahu, siku, atau pergelangan tangan; Nyeri punggung bawah akut",
+    "alat": [
+      "Pull-up Bar"
+    ],
+    "otot_utama": [
+      "Rectus Abdominis"
+    ],
+    "otot_pendukung": [
+      "Hip Flexors",
+      "Obliques",
+      "Forearms"
+    ],
+    "alternatif": [
+      "EX041",
+      "EX039"
+    ]
+  },
+  {
+    "exercise_id": "EX071",
+    "name": "Dragon Flag",
+    "name_id": "Dragon Flag",
+    "category": "Core & Abs",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 3,
+    "default_reps": "5-8 reps",
+    "reps_min": 5,
+    "reps_max": 8,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 90,
+    "durasi_default_menit": 6.5,
+    "youtube_url": "https://www.youtube.com/watch?v=pvz7k5r3p5w",
+    "youtube_title": "How to Do a Dragon Flag Progression",
+    "instructions_id": "1. Berbaring telentang di bench dengan kedua tangan menggenggam kuat bagian belakang kepala atau sisi bench di dekat kepala. | 2. Angkat seluruh tubuh dari pinggul hingga kaki lurus ke atas sambil bertumpu pada punggung atas/tulang belikat. | 3. Turunkan tubuh lurus seperti papan secara perlahan mendekati bench tanpa menekuk pinggul atau melengkungkan punggung. | 4. Angkat kembali tubuh lurus ke posisi atas dengan kontraksi inti tubuh penuh.",
+    "form_cues_id": "1. Jaga seluruh tubuh dari bahu hingga ujung kaki tetap dalam satu garis lurus. | 2. Jangan memberi beban berlebih pada leher; tumpuan utama berada di punggung atas/tulang belikat.",
+    "contraindications": "Cedera leher, tulang belakang, atau punggung bawah; Kekuatan inti tubuh belum memadai",
+    "alat": [
+      "Bench"
+    ],
+    "otot_utama": [
+      "Rectus Abdominis",
+      "Obliques",
+      "Transverse Abdominis"
+    ],
+    "otot_pendukung": [
+      "Hip Flexors",
+      "Latissimus Dorsi",
+      "Glutes"
+    ],
+    "alternatif": [
+      "EX070",
+      "EX039"
+    ]
+  },
+  {
+    "exercise_id": "EX072",
+    "name": "L-Sit Hold",
+    "name_id": "L-Sit Hold",
+    "category": "Core & Abs",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 6.0,
+    "compendium_code": "02050",
+    "compendium_activity": "Resistance (weight lifting - free weight, nautilus or universal-type), power lifting or body building, vigorous effort",
+    "default_sets": 3,
+    "default_reps": "15-30 sec",
+    "reps_min": 15,
+    "reps_max": 30,
+    "rep_satuan": "detik",
+    "per_sisi": false,
+    "default_rest_sec": 60,
+    "durasi_default_menit": 5.0,
+    "youtube_url": "https://www.youtube.com/watch?v=IUZmvJMNFFk",
+    "youtube_title": "How to Do an L-Sit Properly",
+    "instructions_id": "1. Duduk di antara parallettes, dip bar, atau lantai dengan tangan berada di samping pinggul dan bahu ditekan ke bawah. | 2. Dorong tangan ke bawah untuk mengangkat bokong dari lantai sambil mengencangkan otot perut dan trisep. | 3. Angkat kedua kaki lurus ke depan hingga sejajar lantai membentuk huruf L. | 4. Tahan posisi sesuai durasi dengan napas terkontrol lalu turunkan perlahan.",
+    "form_cues_id": "1. Tekan bahu menjauhi telinga dan jaga lengan tetap lurus kuat. | 2. Kencangkan quadriceps dan perut agar kaki tetap lurus terangkat.",
+    "contraindications": "Cedera pergelangan tangan, bahu, atau siku; Nyeri fleksor pinggul atau punggung bawah",
+    "alat": [
+      "Parallettes"
+    ],
+    "otot_utama": [
+      "Rectus Abdominis",
+      "Hip Flexors",
+      "Triceps Brachii"
+    ],
+    "otot_pendukung": [
+      "Core",
+      "Quadriceps",
+      "Serratus Anterior",
+      "Shoulders"
+    ],
+    "alternatif": [
+      "EX035",
+      "EX041"
+    ]
+  },
+  {
+    "exercise_id": "EX073",
+    "name": "Box Jump",
+    "name_id": "Box Jump (Lompat ke Box)",
+    "category": "Cardio & Conditioning",
+    "difficulty": "Advanced",
+    "intensitas": "sangat berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 11.0,
+    "compendium_code": "02214",
+    "compendium_activity": "High intensity interval exercise, burpees, mountain climbers, squat jumps, Tabata, vigorous effort",
+    "default_sets": 4,
+    "default_reps": "8-12 reps",
+    "reps_min": 8,
+    "reps_max": 12,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 75,
+    "durasi_default_menit": 6.0,
+    "youtube_url": "https://www.youtube.com/watch?v=52r_b5K0hoM",
+    "youtube_title": "How to Do a Box Jump Safely",
+    "instructions_id": "1. Berdiri menghadap plyo box dengan jarak yang nyaman, kaki selebar bahu, dan lutut sedikit ditekuk (quarter squat). | 2. Ayunkan lengan ke belakang lalu ke depan sambil melompat eksplosif ke atas box dengan mendarat lembut menggunakan seluruh telapak kaki. | 3. Serap benturan dengan menekuk lutut dan pinggul secara aman di atas box, lalu berdiri tegak penuh. | 4. Melangkah turun satu kaki per satu ke lantai (jangan melompat mundur dari box tinggi) sebelum repetisi berikutnya.",
+    "form_cues_id": "1. Mendaratlah dengan lembut dan teredam di atas box, bukan mendarat kaku. | 2. Selalu melangkah turun dari box untuk mengurangi risiko cedera tendon Achilles.",
+    "contraindications": "Cedera lutut, pergelangan kaki, tendon Achilles, atau punggung bawah; Gangguan keseimbangan atau pemula plyometric",
+    "alat": [
+      "Plyo Box"
+    ],
+    "otot_utama": [
+      "Quadriceps",
+      "Gluteus Maximus",
+      "Calves"
+    ],
+    "otot_pendukung": [
+      "Hamstrings",
+      "Core",
+      "Hip Flexors"
+    ],
+    "alternatif": [
+      "EX034",
+      "EX043"
+    ]
+  },
+  {
+    "exercise_id": "EX074",
+    "name": "Squat Jump",
+    "name_id": "Squat Jump",
+    "category": "Cardio & Conditioning",
+    "difficulty": "Advanced",
+    "intensitas": "sangat berat",
+    "tanpa_alat": true,
+    "jumlah_alat": 1,
+    "met": 11.0,
+    "compendium_code": "02214",
+    "compendium_activity": "High intensity interval exercise, burpees, mountain climbers, squat jumps, Tabata, vigorous effort",
+    "default_sets": 3,
+    "default_reps": "12-15 reps",
+    "reps_min": 12,
+    "reps_max": 15,
+    "rep_satuan": "rep",
+    "per_sisi": false,
+    "default_rest_sec": 60,
+    "durasi_default_menit": 4.5,
+    "youtube_url": "https://www.youtube.com/watch?v=CV53w5P0h0o",
+    "youtube_title": "How to Do Squat Jumps Properly",
+    "instructions_id": "1. Berdiri dengan kaki selebar bahu dan jari kaki sedikit mengarah keluar, lalu turunkan tubuh ke posisi squat. | 2. Dorong lantai secara eksplosif melalui telapak kaki untuk melompat lurus ke atas sambil mengayunkan lengan. | 3. Mendaratlah dengan lembut menggunakan bagian depan telapak kaki dan langsung meredam ke posisi squat berikutnya. | 4. Jaga ritme stabil dan dada tetap tegak sepanjang set.",
+    "form_cues_id": "1. Redam pendaratan secara halus dengan menekuk lutut dan pinggul; hindari mendarat dengan lutut terkunci lurus. | 2. Jaga lutut sejajar dengan ujung kaki dan tidak masuk ke dalam.",
+    "contraindications": "Nyeri lutut, pinggul, pergelangan kaki, atau punggung bawah; Latihan high-impact tidak disarankan tanpa evaluasi",
+    "alat": [
+      "Bodyweight"
+    ],
+    "otot_utama": [
+      "Quadriceps",
+      "Gluteus Maximus"
+    ],
+    "otot_pendukung": [
+      "Hamstrings",
+      "Calves",
+      "Core"
+    ],
+    "alternatif": [
+      "EX012",
+      "EX043"
+    ]
+  },
+  {
+    "exercise_id": "EX075",
+    "name": "Battle Ropes Alternating Waves",
+    "name_id": "Battle Ropes Gelombang Bergantian",
+    "category": "Cardio & Conditioning",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 7.5,
+    "compendium_code": "02020",
+    "compendium_activity": "Calisthenics (e.g., pushups, sit ups, pull-ups, jumping jacks, burpees, battling ropes), vigorous effort",
+    "default_sets": 4,
+    "default_reps": "30 sec",
+    "reps_min": 30,
+    "reps_max": 30,
+    "rep_satuan": "detik",
+    "per_sisi": false,
+    "default_rest_sec": 45,
+    "durasi_default_menit": 4.5,
+    "youtube_url": "https://www.youtube.com/watch?v=2n4Y5vQ9p5k",
+    "youtube_title": "How to Use Battle Ropes Properly",
+    "instructions_id": "1. Pegang ujung masing-masing tali dengan kaki selebar bahu, lutut sedikit ditekuk, dan pinggul sedikit condong ke depan dengan punggung netral. | 2. Kencangkan otot perut dan gerakkan kedua lengan naik-turun secara bergantian dan cepat. | 3. Pertahankan gelombang tali mengalir hingga ke titik jangkar secara konsisten sepanjang durasi. | 4. Berhenti dengan kontrol saat waktu selesai.",
+    "form_cues_id": "1. Jaga punggung bawah tetap rata dan inti tubuh aktif; hindari membungkuk atau mengayunkan badan berlebihan. | 2. Bernapaslah secara teratur meski detak jantung meningkat cepat.",
+    "contraindications": "Cedera bahu, siku, pergelangan tangan, atau punggung bawah akut",
+    "alat": [
+      "Battle Ropes"
+    ],
+    "otot_utama": [
+      "Shoulders",
+      "Core",
+      "Forearms"
+    ],
+    "otot_pendukung": [
+      "Biceps Brachii",
+      "Triceps Brachii",
+      "Quadriceps",
+      "Glutes"
+    ],
+    "alternatif": [
+      "EX044",
+      "EX045"
+    ]
+  },
+  {
+    "exercise_id": "EX076",
+    "name": "Shuttle Run / Agility Drill",
+    "name_id": "Lari Bolak-Balik (Shuttle Run)",
+    "category": "Cardio & Conditioning",
+    "difficulty": "Advanced",
+    "intensitas": "sangat berat",
+    "tanpa_alat": true,
+    "jumlah_alat": 1,
+    "met": 11.0,
+    "compendium_code": "02078",
+    "compendium_activity": "Shuttle running, forward/backward/lateral",
+    "default_sets": 4,
+    "default_reps": "30 sec",
+    "reps_min": 30,
+    "reps_max": 30,
+    "rep_satuan": "detik",
+    "per_sisi": false,
+    "default_rest_sec": 60,
+    "durasi_default_menit": 5.0,
+    "youtube_url": "https://www.youtube.com/watch?v=9x0v1z2c3v4",
+    "youtube_title": "How to Run a Shuttle Run for Speed and Agility",
+    "instructions_id": "1. Siapkan dua titik penanda pada jarak yang ditentukan dan mulai dari posisi atletis siap lari. | 2. Berlari cepat menuju titik penanda di depan, rendahkan pusat gravitasi dengan menekuk lutut dan pinggul saat melambat. | 3. Sentuh garis/penanda atau balikkan arah dengan langkah cepat, lalu berlari kembali ke titik awal. | 4. Ulangi bolak-balik sesuai durasi atau jumlah putaran yang ditetapkan.",
+    "form_cues_id": "1. Turunkan pusat gravitasi saat berbalik arah agar pergelangan kaki dan lutut tetap stabil. | 2. Jaga pandangan ke depan dan ayunkan lengan secara aktif.",
+    "contraindications": "Cedera pergelangan kaki, lutut, hamstring, atau pangkal paha; Risiko terjatuh pada lantai licin",
+    "alat": [
+      "Bodyweight"
+    ],
+    "otot_utama": [
+      "Quadriceps",
+      "Hamstrings",
+      "Calves",
+      "Gluteus Maximus"
+    ],
+    "otot_pendukung": [
+      "Core",
+      "Hip Flexors"
+    ],
+    "alternatif": [
+      "EX044",
+      "EX048"
+    ]
+  },
+  {
+    "exercise_id": "EX077",
+    "name": "Tabata Interval Sprint / Conditioning",
+    "name_id": "Latihan Interval Tabata (20s Kerja / 10s Istirahat)",
+    "category": "Cardio & Conditioning",
+    "difficulty": "Advanced",
+    "intensitas": "sangat berat",
+    "tanpa_alat": true,
+    "jumlah_alat": 1,
+    "met": 11.0,
+    "compendium_code": "02214",
+    "compendium_activity": "High intensity interval exercise, burpees, mountain climbers, squat jumps, Tabata, vigorous effort",
+    "default_sets": 1,
+    "default_reps": "4 min (8 rounds)",
+    "reps_min": 4,
+    "reps_max": 4,
+    "rep_satuan": "menit",
+    "per_sisi": false,
+    "default_rest_sec": 0,
+    "durasi_default_menit": 4.0,
+    "youtube_url": "https://www.youtube.com/watch?v=3s2d1f4g5h6",
+    "youtube_title": "What is a Tabata Workout and How to Do It",
+    "instructions_id": "1. Lakukan pemanasan dinamis 3–5 menit sebelum memulai sesi Tabata. | 2. Bergerak dengan intensitas tinggi yang terkontrol selama 20 detik (misalnya high knees, squat thrust, atau shadow boxing). | 3. Istirahat aktif atau diam selama 10 detik, lalu ulangi siklus tersebut hingga genap 8 putaran (4 menit). | 4. Lakukan pendinginan setelah selesai untuk menurunkan detak jantung secara bertahap.",
+    "form_cues_id": "1. Prioritaskan kualitas gerak dan postur bahkan saat kelelahan meningkat di putaran akhir. | 2. Atur napas sejak ronde pertama agar tidak kehabisan napas mendadak.",
+    "contraindications": "Penyakit jantung tidak stabil, hipertensi berat tidak terkontrol, atau cedera sendi/otot akut",
+    "alat": [
+      "Bodyweight"
+    ],
+    "otot_utama": [
+      "Full Body",
+      "Quadriceps",
+      "Core"
+    ],
+    "otot_pendukung": [
+      "Glutes",
+      "Calves",
+      "Shoulders"
+    ],
+    "alternatif": [
+      "EX046",
+      "EX045"
+    ]
+  },
+  {
+    "exercise_id": "EX078",
+    "name": "Rowing Ergometer High-Output Intervals",
+    "name_id": "Interval Mesin Dayung Intensitas Tinggi",
+    "category": "Cardio & Conditioning",
+    "difficulty": "Advanced",
+    "intensitas": "sangat berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 14.0,
+    "compendium_code": "02074",
+    "compendium_activity": "Rowing, stationary, ≥ 200 watts, very vigorous effort",
+    "default_sets": 1,
+    "default_reps": "15 min interval",
+    "reps_min": 15,
+    "reps_max": 15,
+    "rep_satuan": "menit",
+    "per_sisi": false,
+    "default_rest_sec": 0,
+    "durasi_default_menit": 15.0,
+    "youtube_url": "https://www.youtube.com/watch?v=1q2w3e4r5t6",
+    "youtube_title": "Rowing Machine Intervals for Power and Cardio",
+    "instructions_id": "1. Atur damper dan pijakan kaki pada mesin dayung lalu mulai mendayung dengan tempo pemanasan ringan. | 2. Tingkatkan tenaga dorongan kaki, ayunan pinggul, dan tarikan lengan pada interval kerja tinggi sesuai target watt/stroke rate. | 3. Turunkan intensitas menjadi kayuhan ringan saat fase pemulihan antar-interval tanpa menghentikan gerakan sepenuhnya. | 4. Akhiri dengan kayuhan lambat untuk pendinginan.",
+    "form_cues_id": "1. Jaga urutan kaki -> pinggul -> lengan saat fase drive dan lengan -> pinggul -> lutut saat recovery. | 2. Hindari membungkukkan punggung bawah saat mengejar kecepatan.",
+    "contraindications": "Nyeri punggung bawah akut, herniasi diskus, atau gangguan kardiovaskular tanpa izin dokter",
+    "alat": [
+      "Rowing Machine"
+    ],
+    "otot_utama": [
+      "Latissimus Dorsi",
+      "Quadriceps",
+      "Rhomboids"
+    ],
+    "otot_pendukung": [
+      "Hamstrings",
+      "Glutes",
+      "Biceps",
+      "Core"
+    ],
+    "alternatif": [
+      "EX050",
+      "EX049"
+    ]
+  },
+  {
+    "exercise_id": "EX079",
+    "name": "Stationary Bike HIIT Sprint",
+    "name_id": "HIIT Sprint Sepeda Statis",
+    "category": "Cardio & Conditioning",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 1,
+    "met": 8.8,
+    "compendium_code": "01305",
+    "compendium_activity": "Bicycling, high intensity interval training",
+    "default_sets": 1,
+    "default_reps": "18 min HIIT",
+    "reps_min": 18,
+    "reps_max": 18,
+    "rep_satuan": "menit",
+    "per_sisi": false,
+    "default_rest_sec": 0,
+    "durasi_default_menit": 18.0,
+    "youtube_url": "https://www.youtube.com/watch?v=7u8i9o0p1a2",
+    "youtube_title": "Stationary Bike HIIT Workout Guide",
+    "instructions_id": "1. Atur tinggi sadel dan setang lalu kayuh dengan resistensi ringan selama 3–5 menit untuk pemanasan. | 2. Naikkan resistensi dan kecepatan kayuhan (RPM tinggi) selama interval kerja cepat sesuai target sesi. | 3. Turunkan resistensi dan kayuh pelan saat interval pemulihan, lalu ulangi siklus interval. | 4. Tutup sesi dengan kayuhan santai selama beberapa menit sebagai pendinginan.",
+    "form_cues_id": "1. Jaga bahu tetap rileks dan hindari menghentakkan tubuh ke kiri-kanan saat sprint. | 2. Pastikan lutut tetap mengarah lurus ke depan.",
+    "contraindications": "Nyeri lutut akut, nyeri punggung bawah berat, atau kondisi kardiovaskular yang membatasi latihan intensitas tinggi",
+    "alat": [
+      "Stationary Bike"
+    ],
+    "otot_utama": [
+      "Quadriceps",
+      "Hamstrings"
+    ],
+    "otot_pendukung": [
+      "Glutes",
+      "Calves",
+      "Core"
+    ],
+    "alternatif": [
+      "EX049",
+      "EX048"
+    ]
+  },
+  {
+    "exercise_id": "EX080",
+    "name": "Circuit Training Kettlebell & Bodyweight",
+    "name_id": "Sirkuit Latihan Kettlebell & Bodyweight",
+    "category": "Full Body & Compound",
+    "difficulty": "Advanced",
+    "intensitas": "berat",
+    "tanpa_alat": false,
+    "jumlah_alat": 2,
+    "met": 7.5,
+    "compendium_code": "02040",
+    "compendium_activity": "Circuit training, including kettlebells, some aerobic movement with minimal rest, general, vigorous intensity",
+    "default_sets": 4,
+    "default_reps": "45 sec/station",
+    "reps_min": 45,
+    "reps_max": 45,
+    "rep_satuan": "detik",
+    "per_sisi": false,
+    "default_rest_sec": 60,
+    "durasi_default_menit": 12.0,
+    "youtube_url": "https://www.youtube.com/watch?v=3e4r5t6y7u8",
+    "youtube_title": "Kettlebell Circuit Training for Conditioning",
+    "instructions_id": "1. Siapkan beberapa stasiun gerakan (misalnya kettlebell swing, goblet squat, push-up, dan mountain climbers) dengan jeda antar-stasiun minimal. | 2. Kerjakan setiap gerakan selama 45 detik dengan teknik yang terjaga sebelum berpindah ke gerakan berikutnya. | 3. Setelah satu putaran penuh selesai, istirahat sekitar 60 detik lalu ulangi hingga 4 putaran. | 4. Lakukan peregangan ringan dan pendinginan setelah seluruh putaran selesai.",
+    "form_cues_id": "1. Utamakan postur punggung netral dan kontrol beban meski waktu perpindahan antar-gerakan singkat. | 2. Sesuaikan beban kettlebell agar kualitas gerak tetap terjaga sampai putaran terakhir.",
+    "contraindications": "Nyeri punggung bawah, bahu, lutut, atau pergelangan tangan; Kelelahan ekstrem tanpa kontrol teknik",
+    "alat": [
+      "Kettlebell",
+      "Bodyweight"
+    ],
+    "otot_utama": [
+      "Full Body",
+      "Gluteus Maximus",
+      "Quadriceps",
+      "Core"
+    ],
+    "otot_pendukung": [
+      "Hamstrings",
+      "Pectoralis Major",
+      "Shoulders",
+      "Calves"
+    ],
+    "alternatif": [
+      "EX028",
+      "EX046"
+    ]
   }
 ]

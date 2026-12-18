@@ -521,7 +521,6 @@ KATEGORI_MAKANAN_MAP = {
 }
 
 BYOK_PROVIDER_OPTIONS = {
-    "Bawaan Aplikasi (Default)": "default",
     "Gemini (Google AI Studio)": "gemini",
     "OpenAI": "openai",
     "Claude (Anthropic)": "claude",
@@ -903,7 +902,7 @@ def init_session_state() -> None:
         st.session_state["selected_model"] = "auto"
 
     if "custom_provider" not in st.session_state:
-        st.session_state["custom_provider"] = "default"
+        st.session_state["custom_provider"] = "gemini"
 
     if "custom_api_key" not in st.session_state:
         st.session_state["custom_api_key"] = ""
@@ -970,7 +969,7 @@ def _reset_simulator_to_profile() -> None:
 
 
 def _clear_byok_session() -> None:
-    st.session_state["custom_provider"] = "default"
+    st.session_state["custom_provider"] = "gemini"
     st.session_state["custom_api_key"] = ""
     st.session_state["selected_model"] = "auto"
     st.session_state["byok_key_input"] = ""
@@ -1240,7 +1239,10 @@ def _render_sidebar_ai_settings(active_provider: str, available_models: list[dic
     prov_tag = PROVIDER_LABELS[active_provider]
 
     with st.expander("Pengaturan AI & API Key", expanded=False):
-        st.caption(f"Penyedia aktif: **{prov_tag}**")
+        if st.session_state["custom_api_key"]:
+            st.caption(f"Penyedia aktif: **{prov_tag}**")
+        else:
+            st.caption("Belum ada API key aktif. Masukkan API key di bawah untuk mulai.")
         with st.popover(f"Model A.I: {cur_label}", width="stretch"):
             st.markdown(f"**Model A.I ({prov_tag})**")
             st.caption("Model yang aktif ditandai warna utama.")
@@ -1276,7 +1278,7 @@ def _render_sidebar_ai_settings(active_provider: str, available_models: list[dic
             "Pilih penyedia API key terlebih dahulu sebelum memasukkan key pribadi (disimpan di sesi browser ini saja)."
         )
         cur_prov_label = BYOK_PROVIDER_REVERSE.get(
-            st.session_state["custom_provider"], "Bawaan Aplikasi (Default)"
+            st.session_state["custom_provider"], "Gemini (Google AI Studio)"
         )
         prov_opsi = list(BYOK_PROVIDER_OPTIONS.keys())
         pilih_prov_label = st.selectbox(
@@ -1287,35 +1289,25 @@ def _render_sidebar_ai_settings(active_provider: str, available_models: list[dic
         )
         prov_kode = BYOK_PROVIDER_OPTIONS[pilih_prov_label]
 
-        if prov_kode == "default":
-            if st.session_state["custom_provider"] != "default" or st.session_state["custom_api_key"]:
-                if st.button("Kembali ke Bawaan Aplikasi", width="stretch", key="btn_byok_reset_def"):
-                    st.session_state["custom_provider"] = "default"
-                    st.session_state["custom_api_key"] = ""
-                    st.session_state["selected_model"] = "auto"
-                    st.rerun()
+        input_key = st.text_input(
+            f"Masukkan API Key {PROVIDER_LABELS[prov_kode]}",
+            type="password",
+            value=st.session_state["custom_api_key"] if st.session_state["custom_provider"] == prov_kode else "",
+            placeholder="Tempel API key pribadi di sini...",
+            key="byok_key_input",
+        )
+        if st.button("Aktifkan API Key", type="primary", width="stretch", key="btn_byok_apply"):
+            valid, pesan_val = validasi_format_api_key(prov_kode, input_key)
+            if not valid:
+                st.error(pesan_val)
             else:
-                st.caption("Saat ini menggunakan API key Gemini bawaan aplikasi.")
-        else:
-            input_key = st.text_input(
-                f"Masukkan API Key {PROVIDER_LABELS[prov_kode]}",
-                type="password",
-                value=st.session_state["custom_api_key"] if st.session_state["custom_provider"] == prov_kode else "",
-                placeholder="Tempel API key pribadi di sini...",
-                key="byok_key_input",
-            )
-            if st.button("Aktifkan API Key", type="primary", width="stretch", key="btn_byok_apply"):
-                valid, pesan_val = validasi_format_api_key(prov_kode, input_key)
-                if not valid:
-                    st.error(pesan_val)
-                else:
-                    st.session_state["custom_provider"] = prov_kode
-                    st.session_state["custom_api_key"] = input_key.strip()
-                    st.session_state["selected_model"] = "auto"
-                    st.success(pesan_val)
-                    st.rerun()
+                st.session_state["custom_provider"] = prov_kode
+                st.session_state["custom_api_key"] = input_key.strip()
+                st.session_state["selected_model"] = "auto"
+                st.success(pesan_val)
+                st.rerun()
 
-            st.button("Hapus Key Sesi", width="stretch", key="btn_byok_clear", on_click=_clear_byok_session)
+        st.button("Hapus Key Sesi", width="stretch", key="btn_byok_clear", on_click=_clear_byok_session)
 
 
 def _render_popover_tambah_makanan(key_prefix: str) -> None:
@@ -1783,7 +1775,7 @@ init_session_state()
 
 active_provider = (
     st.session_state["custom_provider"]
-    if st.session_state["custom_provider"] != "default" and st.session_state["custom_api_key"]
+    if st.session_state["custom_provider"] in PROVIDER_LABELS
     else "gemini"
 )
 active_key_for_list = (
@@ -1934,11 +1926,7 @@ if halaman_aktif == "Coach AI":
                     status_container=status,
                     model_pilihan=st.session_state["selected_model"],
                     fallback_models=[m["id"] for m in available_models],
-                    custom_provider=(
-                        st.session_state["custom_provider"]
-                        if st.session_state["custom_provider"] != "default"
-                        else None
-                    ),
+                    custom_provider=st.session_state["custom_provider"],
                     custom_api_key=st.session_state["custom_api_key"] or None,
                 )
                 status.update(label="Analisis selesai", state="complete", expanded=False)

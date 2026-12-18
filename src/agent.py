@@ -121,20 +121,10 @@ def validasi_format_api_key(provider: str, api_key: str) -> tuple[bool, str]:
 
 def _get_gemini_client(custom_api_key: str | None = None) -> genai.Client:
     api_key = (custom_api_key or "").strip() or None
-    if not api_key:
-        try:
-            import streamlit as st
-            if "GEMINI_API_KEY" in st.secrets:
-                api_key = st.secrets["GEMINI_API_KEY"]
-        except Exception:
-            pass
-    if not api_key:
-        api_key = os.getenv("GEMINI_API_KEY")
-
     if not api_key or "MASUKKAN_API_KEY" in str(api_key):
         raise ValueError(
-            "GEMINI_API_KEY belum diatur. Isi di .streamlit/secrets.toml (lokal), Streamlit Secrets (cloud), "
-            "atau masukkan API key pribadi di panel opsi bawah."
+            "API key belum diatur. Silakan pilih penyedia dan masukkan API key Anda di panel "
+            "Pengaturan AI & API Key di sidebar."
         )
     return genai.Client(api_key=api_key)
 
@@ -308,7 +298,7 @@ def _pesan_http_error(status_code: int, provider_label: str) -> str:
     if status_code in (401, 403):
         return f"API key {provider_label} ditolak ({status_code}). Periksa kembali key dan penyedia yang dipilih."
     if status_code == 402:
-        return f"Saldo kredit API {provider_label} tidak mencukupi (402). Periksa billing akun Anda atau kembali ke bawaan aplikasi."
+        return f"Saldo kredit API {provider_label} tidak mencukupi (402). Periksa billing akun Anda atau ganti API key."
     if status_code == 429:
         return f"Kuota permintaan {provider_label} sedang penuh (429). Tunggu beberapa saat atau ganti model."
     if status_code == 404:
@@ -480,12 +470,17 @@ def jalankan_agen_fitpulse(
     custom_provider: str | None = None,
     custom_api_key: str | None = None,
 ) -> str:
-    """Menjalankan agen Coach FIT dengan dukungan multi-penyedia (Gemini default/BYOK, OpenAI, atau Claude)."""
+    """Menjalankan agen Coach FIT dengan dukungan multi-penyedia (Gemini, OpenAI, atau Claude)."""
     set_status_container(status_container)
     try:
         system_prompt = _bangun_system_prompt()
         prov = (custom_provider or "gemini").strip().lower()
         key_kustom = (custom_api_key or "").strip()
+        if not key_kustom or "MASUKKAN_API_KEY" in key_kustom:
+            raise ValueError(
+                "API key belum diatur. Silakan pilih penyedia dan masukkan API key Anda di panel "
+                "Pengaturan AI & API Key di sidebar."
+            )
 
         if prov in ("openai", "claude") and key_kustom:
             daftar_prov = [m["id"] for m in PROVIDER_MODELS[prov]]
@@ -510,8 +505,8 @@ def jalankan_agen_fitpulse(
                 status_container=status_container,
             )
 
-        # Jalur Gemini (bawaan Secrets/.env atau BYOK Gemini).
-        client = _get_gemini_client(custom_api_key=key_kustom if prov == "gemini" else None)
+        # Jalur Gemini (BYOK).
+        client = _get_gemini_client(custom_api_key=key_kustom)
 
         history_contents = []
         if chat_history:
@@ -585,7 +580,7 @@ def jalankan_agen_fitpulse(
         if kode == 429 or "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
             return (
                 "Antrean konsultasi Coach FIT sedang penuh (Limit Kuota API 429). "
-                "Tunggu sekitar 30 sampai 60 detik, atau masukkan API key pribadi di panel opsi bawah."
+                "Tunggu sekitar 30 sampai 60 detik, atau gunakan API key lain di panel Pengaturan AI & API Key."
             )
         if kode == 503 or "503" in str(e) or "UNAVAILABLE" in str(e):
             return "Server AI sedang mengalami lonjakan trafik sementara (503). Silakan kirim ulang pesan beberapa detik lagi."
